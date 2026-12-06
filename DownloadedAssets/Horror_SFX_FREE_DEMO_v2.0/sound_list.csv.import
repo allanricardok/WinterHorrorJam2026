@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://jxvjgfjcmtuj"
+
+[deps]
+
+files=["res://DownloadedAssets/Horror_SFX_FREE_DEMO_v2.0/sound_list.file.translation", "res://DownloadedAssets/Horror_SFX_FREE_DEMO_v2.0/sound_list.seconds.translation", "res://DownloadedAssets/Horror_SFX_FREE_DEMO_v2.0/sound_list.type.translation"]
+
+source_file="res://DownloadedAssets/Horror_SFX_FREE_DEMO_v2.0/sound_list.csv"
+dest_files=["res://DownloadedAssets/Horror_SFX_FREE_DEMO_v2.0/sound_list.file.translation", "res://DownloadedAssets/Horror_SFX_FREE_DEMO_v2.0/sound_list.seconds.translation", "res://DownloadedAssets/Horror_SFX_FREE_DEMO_v2.0/sound_list.type.translation"]
+
+[params]
+
+compress=true
+delimiter=0

@@ -1,0 +1,18 @@
+LICENSE - Voxel Winter & Christmas Pack
+
+By purchasing or downloading this pack you get a non-exclusive, worldwide, perpetual licence to:
+
+  - use, modify and combine the models and sounds in your own games, apps, videos, renders,
+    animations and other projects, for personal and commercial purposes;
+  - distribute them as part of a finished project (for example inside a compiled game build).
+
+Credit is appreciated but not required.
+
+You may NOT:
+
+  - resell, redistribute, sublicense or share the files themselves (original or modified),
+    alone or as part of another asset pack, template or library;
+  - upload them to asset stores, model libraries or sound libraries;
+  - claim the original assets as your own creation.
+
+The assets are provided "as is", without warranty of any kind.

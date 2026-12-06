@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dn5y18mfxuga7"
+path="res://.godot/imported/pine_snowy.obj-d5a4cf6ec88029ab4c52397debe6262f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/pine_snowy.obj-d5a4cf6ec88029ab4c52397debe6262f.mesh"]
+
+source_file="res://DownloadedAssets/Voxel_Winter_Christmas_Pack_DEMO/Models/OBJ/pine_snowy.obj"
+dest_files=["res://.godot/imported/pine_snowy.obj-d5a4cf6ec88029ab4c52397debe6262f.mesh", "res://.godot/imported/pine_snowy.obj-d5a4cf6ec88029ab4c52397debe6262f.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,12 @@
+CubeForge Asset License
+
+You may use these models and textures in unlimited personal and commercial projects
+(games, apps, videos, renders), modified or unmodified, without credit.
+
+You may not:
+- resell, share or redistribute the model and texture files themselves, on their own or as part of
+  another asset pack or library, modified or unmodified;
+- use them to train AI models or include them in AI training datasets;
+- mint them as NFTs.
+
+Credit ("Models by CubeForge") is appreciated but not required.

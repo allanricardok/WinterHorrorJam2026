@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cvgvnw12hwdak"
+path="res://.godot/imported/fence_snowy.obj-a3e7279080d60acd746bbb990eaee640.mesh"
+
+[deps]
+
+files=["res://.godot/imported/fence_snowy.obj-a3e7279080d60acd746bbb990eaee640.mesh"]
+
+source_file="res://DownloadedAssets/Voxel_Winter_Christmas_Pack_DEMO/Models/OBJ/fence_snowy.obj"
+dest_files=["res://.godot/imported/fence_snowy.obj-a3e7279080d60acd746bbb990eaee640.mesh", "res://.godot/imported/fence_snowy.obj-a3e7279080d60acd746bbb990eaee640.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
