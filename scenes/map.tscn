@@ -1,4 +1,4 @@
-[gd_scene load_steps=156 format=4 uid="uid://twy6pnt6ct6l"]
+[gd_scene load_steps=165 format=4 uid="uid://twy6pnt6ct6l"]
 
 [ext_resource type="Script" uid="uid://j1gptcxv6ava" path="res://scripts/HeightMapTerrain.gd" id="1_gldc4"]
 [ext_resource type="Texture2D" uid="uid://bmxaxuofmqvbk" path="res://assets/Gemini_Generated_Image_6abycm6abycm6aby.jpeg" id="2_0cso3"]
@@ -17,6 +17,14 @@
 [ext_resource type="Texture2D" uid="uid://df0517o6ijicw" path="res://DownloadedAssets/abandoned_city_street_for_games_3.png" id="15_m335s"]
 [ext_resource type="Texture2D" uid="uid://cjsa7rytcu2g6" path="res://DownloadedAssets/abandoned_city_street_for_games_4.png" id="16_sq6bu"]
 [ext_resource type="Texture2D" uid="uid://dkkd6wrx78htv" path="res://DownloadedAssets/abandoned_city_street_for_games_5.png" id="17_4b7dj"]
+[ext_resource type="Script" uid="uid://d2u82vftw17a0" path="res://scripts/survival/WorldPickup.gd" id="18_y2ir2"]
+[ext_resource type="Resource" uid="uid://dkdgl8d5m2o2q" path="res://itens/CannedBeans.tres" id="19_5u2yt"]
+[ext_resource type="ArrayMesh" uid="uid://bw0gjw0tijow5" path="res://DownloadedAssets/Voxel_Winter_Christmas_Pack_DEMO/Models/OBJ/lantern.obj" id="20_30iet"]
+[ext_resource type="Resource" uid="uid://byiuwmqt3o21c" path="res://itens/MurkyWater.tres" id="21_mkblt"]
+[ext_resource type="ArrayMesh" uid="uid://b6miqb3pm6fo7" path="res://DownloadedAssets/PSX_Horror_Props_FREE_DEMO/OBJ/barrel.obj" id="22_4o3w1"]
+[ext_resource type="Resource" uid="uid://dcd7uj1efyjd4" path="res://itens/Penis.tres" id="23_6ek7f"]
+[ext_resource type="ArrayMesh" uid="uid://bgshb0apwpu1m" path="res://DownloadedAssets/Voxel_Winter_Christmas_Pack_DEMO/Models/OBJ/candy_cane.obj" id="24_4qxv8"]
+[ext_resource type="PackedScene" uid="uid://cron2ij77tw7s" path="res://scenes/HeatSource.tscn" id="25_5u2yt"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_2lpho"]
 
@@ -83,6 +91,7 @@ ambient_light_color = Color(0.2673, 0.26919, 0.27, 1)
 ambient_light_sky_contribution = 0.37
 ambient_light_energy = 4.0
 reflected_light_source = 2
+fog_enabled = true
 fog_light_color = Color(0.14, 0.12173001, 0.099400006, 1)
 fog_density = 0.04
 fog_sky_affect = 0.682
@@ -2009,6 +2018,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_ljtl6")
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_go1em"]
+radius = 0.9819437
+
 [node name="Map" type="Node3D"]
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
@@ -2022,8 +2034,6 @@ max_height = 65.0
 resolution_step = 8
 smoothing_radius = 5
 terrain_material = SubResource("ShaderMaterial_6k6j1")
-baked_mesh_path = null
-baked_shape_path = null
 
 [node name="TerrainMesh" type="MeshInstance3D" parent="NavigationRegion3D/Terreno"]
 material_override = SubResource("ShaderMaterial_6k6j1")
@@ -2035,7 +2045,7 @@ mesh = SubResource("ArrayMesh_m335s")
 shape = SubResource("ConcavePolygonShape3D_sq6bu")
 
 [node name="Player" parent="." instance=ExtResource("11_mlgqr")]
-transform = Transform3D(-0.42707375, 0, -0.9042168, 0, 1, 0, 0.9042168, 0, -0.42707375, 416.04138, 20.534409, -493.865)
+transform = Transform3D(-0.42707375, 0, -0.9042168, 0, 1, 0, 0.9042168, 0, -0.42707375, 413.1366, 20.534409, -513.5864)
 walk_speed = 4.0
 sprint_speed = 6.5
 acceleration = 5.0
@@ -3921,3 +3931,47 @@ transform = Transform3D(-307.92096, -67.293785, -185.50146, 2.3227782, 342.54178
 [node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield2/Debri23"]
 mesh = SubResource("ArrayMesh_s8nu7")
 skeleton = NodePath("")
+
+[node name="Items" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 420.09412, 21.832516, -505.8943)
+
+[node name="WorldPickup" type="Area3D" parent="Items"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5318909, -3.2453651, -4.89624)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("19_5u2yt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Items/WorldPickup"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Items/WorldPickup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.54343796, 0)
+mesh = ExtResource("20_30iet")
+
+[node name="WorldPickup2" type="Area3D" parent="Items"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6251526, -3.2453651, 3.3017578)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("21_mkblt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Items/WorldPickup2"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Items/WorldPickup2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.54343796, 0)
+mesh = ExtResource("22_4o3w1")
+
+[node name="WorldPickup3" type="Area3D" parent="Items"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.1310425, -3.9246502, 15.190155)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("23_6ek7f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Items/WorldPickup3"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Items/WorldPickup3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.54343796, 0)
+mesh = ExtResource("24_4qxv8")
+
+[node name="HeatSources" type="Node3D" parent="."]
+
+[node name="HeatSource" parent="HeatSources" instance=ExtResource("25_5u2yt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 434.31857, 18.463682, -498.59338)

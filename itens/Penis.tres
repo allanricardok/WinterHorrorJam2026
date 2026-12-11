@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://dcd7uj1efyjd4"]
+
+[ext_resource type="PackedScene" uid="uid://cl6kl4dg0xq6s" path="res://DownloadedAssets/Voxel_Winter_Christmas_Pack_DEMO/Models/GLB/candy_cane.glb" id="1_hbrff"]
+[ext_resource type="Script" uid="uid://b3whty48474hm" path="res://scripts/survival/ItemData.gd" id="1_j3iex"]
+
+[resource]
+script = ExtResource("1_j3iex")
+item_name = "Penis"
+world_look_text = "Rubber Penis, Used."
+inventory_select_text = "Sometimes we just need a dick, don't we?"
+consume_text = "Oh yeahh mmhhhh"
+energy_change = 10.0
+radiation_change = -15.0
+hand_model_scene = ExtResource("1_hbrff")
+hand_scale = Vector3(0.1, 0.1, 0.1)
+hand_offset = Vector3(0.4, -0.4, -0.5)
+metadata/_custom_type_script = "uid://b3whty48474hm"

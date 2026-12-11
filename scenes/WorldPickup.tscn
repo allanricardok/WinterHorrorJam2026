@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://bk7dqe40wp1f6"]
+
+[ext_resource type="Script" uid="uid://d2u82vftw17a0" path="res://scripts/survival/WorldPickup.gd" id="1_8ankp"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_go1em"]
+radius = 0.9819437
+
+[node name="WorldPickup" type="Area3D"]
+script = ExtResource("1_8ankp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]

@@ -1,10 +1,38 @@
-[gd_scene load_steps=3 format=3 uid="uid://cbtofrx1fe6x0"]
+[gd_scene load_steps=9 format=3 uid="uid://cbtofrx1fe6x0"]
 
 [ext_resource type="Script" uid="uid://ddnxvxrj36nv1" path="res://scripts/PlayerController.gd" id="1_player_script"]
+[ext_resource type="Script" uid="uid://dmbvbylhaqtts" path="res://scripts/survival/SurvivalStats.gd" id="2_v6fml"]
+[ext_resource type="Script" uid="uid://bt25ck2cntv53" path="res://scripts/survival/InventorySystem.gd" id="3_3li8b"]
+[ext_resource type="PackedScene" uid="uid://bl52d5y5r1m0e" path="res://scenes/MonologueUI.tscn" id="4_mdl7e"]
 
 [sub_resource type="CapsuleShape3D" id="1_capsule_shape"]
 radius = 0.35
 height = 1.7
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_p0vlq"]
+emission_shape = 3
+emission_box_extents = Vector3(30, 2, 30)
+direction = Vector3(0.3, -1, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 2.5
+gravity = Vector3(0.2, -2, 0.1)
+scale_min = 0.79999995
+scale_max = 1.1999999
+turbulence_enabled = true
+turbulence_noise_strength = 0.3
+turbulence_noise_scale = 3.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v6fml"]
+shading_mode = 0
+albedo_color = Color(0.5078274, 0.5053849, 0.47118986, 1)
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_3li8b"]
+material = SubResource("StandardMaterial3D_v6fml")
+size = Vector2(0.05, 0.05)
 
 [node name="Player" type="CharacterBody3D"]
 floor_max_angle = 0.87266463
@@ -20,3 +48,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head"]
 fov = 70.0
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.4486732, 0)
+amount = 600
+lifetime = 5.0
+preprocess = 5.0
+visibility_aabb = AABB(-30, -15, -30, 60, 20, 60)
+process_material = SubResource("ParticleProcessMaterial_p0vlq")
+draw_pass_1 = SubResource("QuadMesh_3li8b")
+
+[node name="SurvivalStats" type="Node3D" parent="."]
+script = ExtResource("2_v6fml")
+
+[node name="InventorySystem" type="Node" parent="." node_paths=PackedStringArray("camera", "stats")]
+script = ExtResource("3_3li8b")
+camera = NodePath("../Head/Camera3D")
+stats = NodePath("../SurvivalStats")
+
+[node name="MonologueUI" parent="." instance=ExtResource("4_mdl7e")]

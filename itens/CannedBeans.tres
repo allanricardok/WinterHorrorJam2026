@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://dkdgl8d5m2o2q"]
+
+[ext_resource type="PackedScene" uid="uid://bu63xn7s15xsp" path="res://DownloadedAssets/Voxel_Winter_Christmas_Pack_DEMO/Models/GLB/lantern.glb" id="1_c2r1i"]
+[ext_resource type="Script" uid="uid://b3whty48474hm" path="res://scripts/survival/ItemData.gd" id="1_vvbhw"]
+
+[resource]
+script = ExtResource("1_vvbhw")
+item_name = "Canned Beans"
+food_change = 30.0
+hydration_change = 2.0
+energy_change = 10.0
+radiation_change = 2.0
+hand_model_scene = ExtResource("1_c2r1i")
+hand_offset = Vector3(0.4, -0.4, -0.5)
+metadata/_custom_type_script = "uid://b3whty48474hm"

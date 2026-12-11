@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://byiuwmqt3o21c"]
+
+[ext_resource type="Script" uid="uid://b3whty48474hm" path="res://scripts/survival/ItemData.gd" id="1_epy5h"]
+[ext_resource type="PackedScene" uid="uid://cujwpv1v8w1ky" path="res://DownloadedAssets/PSX_Horror_Props_FREE_DEMO/GLB/barrel.glb" id="1_v0q6l"]
+
+[resource]
+script = ExtResource("1_epy5h")
+item_name = "Murky Water"
+world_look_text = "Murky Water, kind of drinkable I guess..."
+inventory_select_text = "Tastes like ash and rust, but I needed water."
+consume_text = "Uhhhh"
+hydration_change = 35.0
+energy_change = 5.0
+radiation_change = 15.0
+hand_model_scene = ExtResource("1_v0q6l")
+hand_offset = Vector3(0.4, -0.4, -0.5)
+metadata/_custom_type_script = "uid://b3whty48474hm"
