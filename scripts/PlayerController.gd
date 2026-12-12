@@ -6,6 +6,14 @@ extends CharacterBody3D
 @export var acceleration: float = 10.0
 @export var gravity: float = 18.0
 
+@export_group("Subsistema de Sprint (Fôlego)")
+## Tempo máximo correndo continuamente (segundos)
+@export var max_sprint_duration: float = 5.0
+## Tempo necessário para recuperar totalmente (segundos)
+@export var sprint_recovery_duration: float = 5.0
+## Atraso antes de começar a recuperar o fôlego após soltar o Shift
+@export var recovery_delay: float = 0.4
+
 @export_group("Câmera e Mira")
 @export var mouse_sensitivity: float = 0.0022
 @export_range(45.0, 89.0) var max_look_angle: float = 80.0
@@ -23,6 +31,11 @@ extends CharacterBody3D
 var _bob_timer: float = 0.0
 var _camera_pitch: float = 0.0
 var _is_collapsed: bool = false
+
+# Estado do fôlego (0.0 a 100.0)
+var sprint_stamina: float = 100.0
+var is_sprint_exhausted: bool = false
+var _recovery_delay_timer: float = 0.0
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -69,13 +82,20 @@ func _physics_process(delta: float) -> void:
 		input_dir.x += 1.0
 
 	input_dir = input_dir.normalized()
+	var is_moving: bool = input_dir != Vector2.ZERO
 
-	# Só permite correr se houver energia mínima (> 5)
-	var can_sprint: bool = not stats or stats.energy > 5.0
-	var is_sprinting: bool = Input.is_key_pressed(KEY_SHIFT) and input_dir.y < 0.0 and can_sprint
+	# Verifica se pode sprintar (não está bloqueada pela trava de 5s e tem energia geral > 5)
+	var has_general_energy: bool = not stats or stats.energy > 5.0
+	var wants_sprint: bool = Input.is_key_pressed(KEY_SHIFT) and input_dir.y < 0.0
+	var is_sprinting: bool = wants_sprint and not is_sprint_exhausted and has_general_energy and sprint_stamina > 0.0
+
+	_update_sprint_stamina(delta, is_sprinting)
 
 	if stats:
+		stats.is_moving = is_moving
 		stats.is_sprinting = is_sprinting
+		stats.sprint_stamina = sprint_stamina
+		stats.is_sprint_exhausted = is_sprint_exhausted
 
 	var speed_penalty: float = stats.get_speed_multiplier() if stats else 1.0
 	var target_speed: float = (sprint_speed if is_sprinting else walk_speed) * speed_penalty
@@ -91,6 +111,29 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	_update_head_bob(delta)
+
+func _update_sprint_stamina(delta: float, is_sprinting: bool) -> void:
+	var drain_per_sec: float = 100.0 / maxf(0.1, max_sprint_duration)
+	var regen_per_sec: float = 100.0 / maxf(0.1, sprint_recovery_duration)
+
+	if is_sprinting:
+		sprint_stamina = maxf(0.0, sprint_stamina - drain_per_sec * delta)
+		_recovery_delay_timer = recovery_delay
+
+		# Zerou os 5s de corrida: ativa a proibição de sprintar por 5s até encher tudo
+		if sprint_stamina <= 0.0:
+			is_sprint_exhausted = true
+			_recovery_delay_timer = 0.0
+			if stats:
+				stats.monologue_requested.emit("I'm out of breath... I need to slow down.", 2)
+	else:
+		if _recovery_delay_timer > 0.0 and not is_sprint_exhausted:
+			_recovery_delay_timer -= delta
+		else:
+			sprint_stamina = minf(100.0, sprint_stamina + regen_per_sec * delta)
+			# Libera o sprint novamente quando completar os 5s de recuperação
+			if is_sprint_exhausted and sprint_stamina >= 100.0:
+				is_sprint_exhausted = false
 
 func _update_head_bob(delta: float) -> void:
 	if not bob_enabled:
@@ -111,14 +154,12 @@ func _update_head_bob(delta: float) -> void:
 		_bob_timer = 0.0
 		camera.position = camera.position.lerp(Vector3.ZERO, 8.0 * delta)
 
-# Métodos chamados pelo HeatSource da Etapa 1
 func set_near_heat_source(active: bool, warmth_mult: float, energy_mult: float) -> void:
 	if stats:
 		stats.is_near_fire = active
 		stats.fire_warmth_mult = warmth_mult
 		stats.fire_energy_mult = energy_mult
 
-# No PlayerController.gd, mantenha ou ajuste para:
 func trigger_monologue(text: String, priority: int = 2) -> void:
 	if stats:
 		stats.monologue_requested.emit(text, priority)

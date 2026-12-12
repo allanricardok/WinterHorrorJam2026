@@ -9,25 +9,31 @@ signal player_collapsed(reason: String)
 @export_range(0.0, 100.0) var energy: float = 100.0
 @export_range(0.0, 100.0) var food: float = 100.0
 @export_range(0.0, 100.0) var hydration: float = 100.0
-@export_range(0.0, 100.0) var warmth: float = 80.0
+@export_range(0.0, 100.0) var warmth: float = 100.0
 @export_range(0.0, 100.0) var radiation: float = 0.0
 
-@export_group("Taxas Base por Segundo (Parado/Andando)")
+@export_group("Taxas Base por Segundo (Andando)")
 @export var energy_drain_rate: float = 0.14
 @export var food_drain_rate: float = 0.22
 @export var hydration_drain_rate: float = 0.28
-@export var warmth_drain_rate: float = 0.24
+@export var warmth_drain_rate: float = 0.62
 @export var ambient_radiation_rate: float = 0.08
+
+@export_group("Multiplicadores Parado (Sem Input)")
+@export var idle_energy_mult: float = 0.05
+@export var idle_food_mult: float = 0.08
+@export var idle_hydration_mult: float = 0.08
+@export var idle_warmth_mult: float = 1.25
 
 @export_group("Multiplicadores de Corrida (Shift)")
 @export var sprint_energy_mult: float = 2.6
-@export var sprint_food_mult: float = 1.8
-@export var sprint_hydration_mult: float = 2.2
+@export var sprint_food_mult: float = 2.4
+@export var sprint_hydration_mult: float = 3.0
 @export var sprint_warmth_gain_rate: float = 0.45
 
 @export_group("Recuperação em Fogueira / Abrigo")
-@export var base_fire_warmth_rate: float = 3.5
-@export var base_fire_energy_rate: float = 1.2
+@export var base_fire_warmth_rate: float = 3.2
+@export var base_fire_energy_rate: float = 0.35
 
 @export_group("Penalidades Críticas")
 @export var starvation_energy_drain: float = 1.2
@@ -35,14 +41,21 @@ signal player_collapsed(reason: String)
 
 @export_group("Monólogos Automáticos")
 @export var status_monologue_cooldown: float = 18.0
+## Intervalo em segundos para lembrar quando fome ou sede estiverem em 0
+@export var critical_zero_reminder_interval: float = 5.0
 
+var is_moving: bool = false
 var is_sprinting: bool = false
+var sprint_stamina: float = 100.0
+var is_sprint_exhausted: bool = false
 var is_near_fire: bool = false
 var fire_warmth_mult: float = 1.0
 var fire_energy_mult: float = 1.0
 var is_dead: bool = false
 
 var _cooldown_timer: float = 0.0
+var _zero_reminder_timer: float = 0.0
+var _alternate_zero_warning: bool = false
 var _prev_warmth: float = 100.0
 var _warned_flags: Dictionary = {
 	"food_50": false, "food_20": false,
@@ -62,9 +75,17 @@ func _process(delta: float) -> void:
 	if _cooldown_timer > 0.0:
 		_cooldown_timer -= delta
 
+	# Define o multiplicador de acordo com o estado: Correndo > Andando > Parado
+	var f_mult: float = idle_food_mult
+	var h_mult: float = idle_hydration_mult
+	if is_sprinting:
+		f_mult = sprint_food_mult
+		h_mult = sprint_hydration_mult
+	elif is_moving:
+		f_mult = 1.0
+		h_mult = 1.0
+
 	# 1. Alimentação e Hidratação
-	var f_mult: float = sprint_food_mult if is_sprinting else 1.0
-	var h_mult: float = sprint_hydration_mult if is_sprinting else 1.0
 	food = clampf(food - (food_drain_rate * f_mult * delta), 0.0, 100.0)
 	hydration = clampf(hydration - (hydration_drain_rate * h_mult * delta), 0.0, 100.0)
 
@@ -74,7 +95,8 @@ func _process(delta: float) -> void:
 	elif is_sprinting:
 		warmth = clampf(warmth + (sprint_warmth_gain_rate * delta), 0.0, 100.0)
 	else:
-		warmth = clampf(warmth - (warmth_drain_rate * delta), 0.0, 100.0)
+		var w_mult: float = 1.0 if is_moving else idle_warmth_mult
+		warmth = clampf(warmth - (warmth_drain_rate * w_mult * delta), 0.0, 100.0)
 
 	_check_warmth_transitions()
 
@@ -82,10 +104,16 @@ func _process(delta: float) -> void:
 	radiation = clampf(radiation + (ambient_radiation_rate * delta), 0.0, 100.0)
 
 	# 4. Energia
-	if is_near_fire and not is_sprinting:
+	if is_near_fire and not is_moving:
 		energy = clampf(energy + (base_fire_energy_rate * fire_energy_mult * delta), 0.0, 100.0)
 	else:
-		var e_drain: float = energy_drain_rate * (sprint_energy_mult if is_sprinting else 1.0)
+		var e_mult: float = idle_energy_mult
+		if is_sprinting:
+			e_mult = sprint_energy_mult
+		elif is_moving:
+			e_mult = 1.0
+
+		var e_drain: float = energy_drain_rate * e_mult
 		if food <= 0.0:
 			e_drain += starvation_energy_drain
 		if hydration <= 0.0:
@@ -99,6 +127,7 @@ func _process(delta: float) -> void:
 	if _check_collapse():
 		return
 
+	_evaluate_zero_reminders(delta)
 	_evaluate_monologues()
 
 func apply_item(item: ItemData) -> void:
@@ -154,14 +183,38 @@ func _check_collapse() -> bool:
 		return true
 	return false
 
+func _evaluate_zero_reminders(delta: float) -> void:
+	var is_starving: bool = food <= 0.0
+	var is_dehydrated: bool = hydration <= 0.0
+
+	if not is_starving and not is_dehydrated:
+		# Mantém zerado para disparar imediatamente na hora que algum bater 0
+		_zero_reminder_timer = 0.0
+		return
+
+	_zero_reminder_timer -= delta
+	if _zero_reminder_timer <= 0.0:
+		_zero_reminder_timer = critical_zero_reminder_interval
+
+		if is_starving and is_dehydrated:
+			_alternate_zero_warning = not _alternate_zero_warning
+			if _alternate_zero_warning:
+				monologue_requested.emit("I'm completely dehydrated... I need water now.", 2)
+			else:
+				monologue_requested.emit("I'm completely starving... my body is shutting down.", 2)
+		elif is_dehydrated:
+			monologue_requested.emit("I'm completely dehydrated... I need water now.", 2)
+		elif is_starving:
+			monologue_requested.emit("I'm completely starving... my body is shutting down.", 2)
+
 func _evaluate_monologues() -> void:
 	if _cooldown_timer > 0.0:
 		return
 
-	if hydration <= 20.0 and not _warned_flags["hyd_20"]:
+	if hydration <= 20.0 and hydration > 0.0 and not _warned_flags["hyd_20"]:
 		_warned_flags["hyd_20"] = true
 		_emit_status_line("My throat is completely dry... I need water soon.", 3)
-	elif food <= 20.0 and not _warned_flags["food_20"]:
+	elif food <= 20.0 and food > 0.0 and not _warned_flags["food_20"]:
 		_warned_flags["food_20"] = true
 		_emit_status_line("I'm very hungry, I think I'll pass out.", 3)
 	elif warmth <= 20.0 and not _warned_flags["warm_20"]:
@@ -173,10 +226,10 @@ func _evaluate_monologues() -> void:
 	elif energy <= 30.0 and not _warned_flags["eng_30"]:
 		_warned_flags["eng_30"] = true
 		_emit_status_line("I'm exhausted. Every step feels heavier.", 3)
-	elif hydration <= 50.0 and not _warned_flags["hyd_50"]:
+	elif hydration <= 50.0 and hydration > 20.0 and not _warned_flags["hyd_50"]:
 		_warned_flags["hyd_50"] = true
 		_emit_status_line("I'm getting thirsty.", 3)
-	elif food <= 50.0 and not _warned_flags["food_50"]:
+	elif food <= 50.0 and food > 20.0 and not _warned_flags["food_50"]:
 		_warned_flags["food_50"] = true
 		_emit_status_line("I'm hungry.", 3)
 	elif radiation >= 40.0 and not _warned_flags["rad_40"]:

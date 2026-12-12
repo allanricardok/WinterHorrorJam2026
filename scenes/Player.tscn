@@ -60,6 +60,19 @@ draw_pass_1 = SubResource("QuadMesh_3li8b")
 
 [node name="SurvivalStats" type="Node3D" parent="."]
 script = ExtResource("2_v6fml")
+warmth = 80.0
+energy_drain_rate = 0.3
+food_drain_rate = 0.6
+hydration_drain_rate = 0.8
+warmth_drain_rate = 0.7
+ambient_radiation_rate = 0.1
+idle_hydration_mult = 0.1
+sprint_energy_mult = 3.2
+sprint_food_mult = 3.0
+sprint_hydration_mult = 3.6
+sprint_warmth_gain_rate = 0.1
+base_fire_warmth_rate = 3.0
+base_fire_energy_rate = 0.3
 
 [node name="InventorySystem" type="Node" parent="." node_paths=PackedStringArray("camera", "stats")]
 script = ExtResource("3_3li8b")

@@ -1,0 +1,40 @@
+[gd_resource type="ArrayMesh" load_steps=4 format=4 uid="uid://p8e5tan3v13i"]
+
+[ext_resource type="Texture2D" uid="uid://dvw03lojhu5yq" path="res://DownloadedAssets/assets/Food/Materials/food_canned_soup_2.png" id="1_s6aej"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_he3ps"]
+resource_name = "Food_Canned_Soup_2"
+cull_mode = 2
+albedo_texture = ExtResource("1_s6aej")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_y3mbn"]
+_surfaces = [{
+"aabb": AABB(-0.0508, -0.0635, -0.05237943, 0.1016, 0.127, 0.10159999),
+"format": 34896613377,
+"index_count": 96,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIABQADAAAABQACAAYAAwAHAAQACAAFAAYACAADAAUAAgAJAAYACAAGAAkACgACAAQABwAKAAQAAgALAAkAAgAKAAsADAAIAAkADAAJAA0ACQALAA0ADgAIAAwADgAMAA0AAwAIAA4ADgANAAsAAwAPAAcAAwAOAA8ABwAPAAoAEAAOAAsADwAOABAAEAALABEADwAQABEACwAKABEADwARAAoA"),
+"name": "Food_Canned_Soup_2",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 18,
+"vertex_data": PackedByteArray("/38AAAAAAACK0///4B4AAP9///8AAAAAitMAAOAeAAD/////D20AAHQsAADgHgAAdCz//+AeAAD//wAAD20AAAAAAAAPbQAAAAD//w9tAACO8P//98UAAItT/////wAAcA8AAPfFAABwD///98UAAItTAAD//wAAjvAAAPfFAABzrAAA//8AAHOs/////wAA")
+}]
+blend_shape_mode = 0
+
+[resource]
+resource_name = "food_canned_soup_2_Cylinder"
+_surfaces = [{
+"aabb": AABB(-0.0508, -0.0635, -0.05237943, 0.1016, 0.127, 0.10159999),
+"attribute_data": PackedByteArray("8PH+/+LjYrbw8WK24uP+/+Lj/v+x1WK24uNitrHV/v+x1f7/dMditrHVYrZ0x/7/dMf+/1a5YrZ0x2K2Vrn+/1a5/v9Oq2K2Vrlitk6r//9Oq///MJ1itk6rYrYwnf//MJ3///OOYrYwnWK2847//7TG1ol759aJGNfpg/y92ZhfzhC1A8HrqSzt66nQ3xC1M/DZmP///v/w8WK2/v9itvDx/v/zjv//wYBitvOOYrbBgP//zYsBibWsAYlBnA6DDIMUmICTaLQWhjipbLI4qQKlaLR3tRSY"),
+"format": 34896613399,
+"index_count": 96,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHwAdABwAHQAfACAAIAAfACEAHQAgACIAIgAgACMAHQAiACQAJQAmACcAJQAoACYAKQAqACsAKQAsACoALQAuAC8AMAAuAC0ALgAwADEAMQAwADIALgAxADMAMwAxADQALgAzADUA"),
+"material": SubResource("StandardMaterial3D_he3ps"),
+"name": "Food_Canned_Soup_2",
+"primitive": 3,
+"uv_scale": Vector4(1.988205, 2.0002837, 0, 0),
+"vertex_count": 54,
+"vertex_data": PackedByteArray("/38AAAAAkvGK0///4B6S8f9///8AAJLxitMAAOAekvGK0wAA4B4P1f////8PbQ/VitP//+AeD9X//wAAD20P1f//AAAPbf24jvD///fF/bj/////D239uI7wAAD3xf24jvAAAPfFwJxzrP/////AnI7w///3xcCcc6wAAP//wJxzrAAA//8AgItT/////wCAc6z/////AICLUwAA//8AgItTAAD//8CccA////fFwJyLU//////AnHAPAAD3xcCccA8AAPfF/bgAAP//D239uHAP///3xf24AAAAAA9t/bj/////D20dFP9///8AAB0UitP//+AeHRSO8P//98UdFItT/////x0Uc6z/////HRQAAP//D20dFHAP///3xR0UdCz//+AeHRR0LAAA4B6S8f9///8AAJLxdCz//+AekvH/fwAAAACS8QAAAAAPbQ/VdCz//+AeD9UAAP//D20P1XQsAADgHg/VdCwAAOAe/z+K0wAA4B7/P/9/AAAAAP8/AAAAAA9t/z+LUwAA////P3APAAD3xf8/jvAAAPfF/z9zrAAA////P///AAAPbf8//38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/////f////3////9/////f/7//3/+//9//v//f////3////9//v//f/7//3////LJ5xPyyecT8snnE/LJ5xPyyecT8snnE/LJ5xPyyecT8snnE/9//v//f/7//3/+//9//v//f////3////9/////f///AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_y3mbn")

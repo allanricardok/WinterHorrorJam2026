@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3 uid="uid://cron2ij77tw7s"]
 
 [ext_resource type="Script" uid="uid://ec1w8m15nabc" path="res://scripts/survival/HeatSource.gd" id="1_o5ovy"]
-[ext_resource type="ArrayMesh" uid="uid://b6miqb3pm6fo7" path="res://DownloadedAssets/PSX_Horror_Props_FREE_DEMO/OBJ/barrel.obj" id="1_ocaww"]
+[ext_resource type="ArrayMesh" uid="uid://0ooqp2qbudf1" path="res://itens/Barrel.tres" id="2_o5ovy"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_5ouch"]
 height = 3.0
@@ -59,7 +59,7 @@ shape = SubResource("CylinderShape3D_5ouch")
 
 [node name="PropMesh" type="MeshInstance3D" parent="CollisionShape3D"]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, -1.1881754, 0)
-mesh = ExtResource("1_ocaww")
+mesh = ExtResource("2_o5ovy")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="CollisionShape3D/PropMesh"]
 transform = Transform3D(0.33333334, 0, 0, 0, 0.33333334, 0, 0, 0, 0.33333334, 0, 1.3262929, 0)

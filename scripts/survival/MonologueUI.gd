@@ -172,13 +172,20 @@ func _on_stats_updated(energy: float, food: float, hydration: float, warmth: flo
 		var flags: Array[String] = []
 		if stats.is_sprinting:
 			flags.append("CORRENDO")
+		elif stats.is_moving:
+			flags.append("ANDANDO")
+		else:
+			flags.append("PARADO")
+
+		if stats.is_sprint_exhausted:
+			flags.append("SEM FÔLEGO (BLOQUEADO)")
 		if stats.is_near_fire:
 			flags.append("FOGUEIRA")
-		if flags.is_empty():
-			flags.append("Normal")
-		var speed_pct: int = int(stats.get_speed_multiplier() * 100.0)
-		_debug_state_label.text = "Estado: %s | Vel: %d%%" % [", ".join(flags), speed_pct]
 
+		var speed_pct: int = int(stats.get_speed_multiplier() * 100.0)
+		var stam_pct: int = int(stats.sprint_stamina)
+		_debug_state_label.text = "Estado: %s\nFôlego Sprint: %d%% | Vel: %d%%" % [", ".join(flags), stam_pct, speed_pct]
+		
 func show_monologue(text: String, priority: int = 2) -> void:
 	if text.strip_edges() == "":
 		return

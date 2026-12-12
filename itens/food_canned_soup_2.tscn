@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://cbj7eafnfe4rs"]
+
+[ext_resource type="PackedScene" uid="uid://cr1io0516h6rm" path="res://DownloadedAssets/assets/Food/food_canned_soup_2.blend" id="1_un2ok"]
+[ext_resource type="Texture2D" uid="uid://dvw03lojhu5yq" path="res://DownloadedAssets/assets/Food/Materials/food_canned_soup_2.png" id="2_4hjtu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nsrli"]
+albedo_texture = ExtResource("2_4hjtu")
+
+[node name="food_canned_soup_2" instance=ExtResource("1_un2ok")]
+
+[node name="Food_Canned_Soup_2" parent="." index="0"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_nsrli")
