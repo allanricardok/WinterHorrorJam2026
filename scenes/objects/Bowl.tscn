@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://e1gl121qa1cm"]
+
+[ext_resource type="Material" uid="uid://dn5syuxoweabo" path="res://scenes/objects/bowl_Material.tres" id="1_yutyl"]
+[ext_resource type="ArrayMesh" uid="uid://2chl365po0oo" path="res://DownloadedAssets/assets/Food/Materials/bowl.obj" id="2_wecbs"]
+
+[node name="MeshInstance3D" type="MeshInstance3D"]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+material_override = ExtResource("1_yutyl")
+mesh = ExtResource("2_wecbs")

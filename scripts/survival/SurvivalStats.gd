@@ -35,13 +35,16 @@ signal player_collapsed(reason: String)
 @export var base_fire_warmth_rate: float = 3.2
 @export var base_fire_energy_rate: float = 0.35
 
-@export_group("Penalidades Críticas")
+@export_group("Penalidades Críticas & Hipotermia")
 @export var starvation_energy_drain: float = 1.2
 @export var radiation_sickness_drain: float = 0.8
+## Multiplicador de velocidade quando o calor chega a 0 (0.20 = 20% da velocidade)
+@export_range(0.05, 1.0) var zero_warmth_speed_mult: float = 0.20
+## Tempo máximo (segundos) abaixo de 10% após atingir 0% antes do colapso
+@export var hypothermia_grace_duration: float = 10.0
 
 @export_group("Monólogos Automáticos")
 @export var status_monologue_cooldown: float = 18.0
-## Intervalo em segundos para lembrar quando fome ou sede estiverem em 0
 @export var critical_zero_reminder_interval: float = 5.0
 
 var is_moving: bool = false
@@ -57,6 +60,11 @@ var _cooldown_timer: float = 0.0
 var _zero_reminder_timer: float = 0.0
 var _alternate_zero_warning: bool = false
 var _prev_warmth: float = 100.0
+
+# Controle de hipotermia extrema após atingir 0
+var _has_hit_zero_warmth: bool = false
+var _hypothermia_death_timer: float = 0.0
+
 var _warned_flags: Dictionary = {
 	"food_50": false, "food_20": false,
 	"hyd_50": false, "hyd_20": false,
@@ -75,7 +83,7 @@ func _process(delta: float) -> void:
 	if _cooldown_timer > 0.0:
 		_cooldown_timer -= delta
 
-	# Define o multiplicador de acordo com o estado: Correndo > Andando > Parado
+	# 1. Alimentação e Hidratação
 	var f_mult: float = idle_food_mult
 	var h_mult: float = idle_hydration_mult
 	if is_sprinting:
@@ -85,7 +93,6 @@ func _process(delta: float) -> void:
 		f_mult = 1.0
 		h_mult = 1.0
 
-	# 1. Alimentação e Hidratação
 	food = clampf(food - (food_drain_rate * f_mult * delta), 0.0, 100.0)
 	hydration = clampf(hydration - (hydration_drain_rate * h_mult * delta), 0.0, 100.0)
 
@@ -99,6 +106,7 @@ func _process(delta: float) -> void:
 		warmth = clampf(warmth - (warmth_drain_rate * w_mult * delta), 0.0, 100.0)
 
 	_check_warmth_transitions()
+	_update_hypothermia_state(delta)
 
 	# 3. Radiação
 	radiation = clampf(radiation + (ambient_radiation_rate * delta), 0.0, 100.0)
@@ -130,6 +138,21 @@ func _process(delta: float) -> void:
 	_evaluate_zero_reminders(delta)
 	_evaluate_monologues()
 
+func _update_hypothermia_state(delta: float) -> void:
+	if warmth <= 0.0 and not _has_hit_zero_warmth:
+		_has_hit_zero_warmth = true
+		_hypothermia_death_timer = 0.0
+		monologue_requested.emit("My body is stiffening from the cold... I have to warm up immediately!", 2)
+
+	if _has_hit_zero_warmth:
+		if warmth < 10.0:
+			_hypothermia_death_timer += delta
+		else:
+			# Jogador conseguiu se aquecer acima de 10%
+			_has_hit_zero_warmth = false
+			_hypothermia_death_timer = 0.0
+			monologue_requested.emit("Some feeling is coming back to my limbs...", 2)
+
 func apply_item(item: ItemData) -> void:
 	if not item or is_dead:
 		return
@@ -141,6 +164,7 @@ func apply_item(item: ItemData) -> void:
 	radiation = clampf(radiation + item.radiation_change, 0.0, 100.0)
 
 	_check_warmth_transitions()
+	_update_hypothermia_state(0.0)
 	_reset_recovered_flags()
 	stats_updated.emit(energy, food, hydration, warmth, radiation)
 	_check_collapse()
@@ -156,6 +180,10 @@ func _check_warmth_transitions() -> void:
 	_prev_warmth = warmth
 
 func get_speed_multiplier() -> float:
+	# Se o calor zerou, força a velocidade para 20% (0.20)
+	if warmth <= 0.0:
+		return zero_warmth_speed_mult
+
 	var mult: float = 1.0
 	if energy < 25.0:
 		mult *= 0.72
@@ -171,7 +199,7 @@ func _check_collapse() -> bool:
 		monologue_requested.emit("My legs won't move... I can't stay awake...", 1)
 		player_collapsed.emit("EXHAUSTION")
 		return true
-	if warmth <= 0.0:
+	if _has_hit_zero_warmth and _hypothermia_death_timer >= hypothermia_grace_duration:
 		is_dead = true
 		monologue_requested.emit("I can't feel my hands... everything is going numb...", 1)
 		player_collapsed.emit("HYPOTHERMIA")
@@ -188,7 +216,6 @@ func _evaluate_zero_reminders(delta: float) -> void:
 	var is_dehydrated: bool = hydration <= 0.0
 
 	if not is_starving and not is_dehydrated:
-		# Mantém zerado para disparar imediatamente na hora que algum bater 0
 		_zero_reminder_timer = 0.0
 		return
 
@@ -217,7 +244,7 @@ func _evaluate_monologues() -> void:
 	elif food <= 20.0 and food > 0.0 and not _warned_flags["food_20"]:
 		_warned_flags["food_20"] = true
 		_emit_status_line("I'm very hungry, I think I'll pass out.", 3)
-	elif warmth <= 20.0 and not _warned_flags["warm_20"]:
+	elif warmth <= 20.0 and warmth > 0.0 and not _warned_flags["warm_20"]:
 		_warned_flags["warm_20"] = true
 		_emit_status_line("I'm freezing... I have to find shelter or fire.", 3)
 	elif radiation >= 75.0 and not _warned_flags["rad_75"]:
