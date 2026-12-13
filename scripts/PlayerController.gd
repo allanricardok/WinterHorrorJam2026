@@ -95,10 +95,10 @@ func _physics_process(delta: float) -> void:
 	var is_moving: bool = input_dir != Vector2.ZERO
 
 	# Verifica se pode sprintar (não está bloqueada pela trava de 5s e tem energia geral > 5)
-	var has_general_energy: bool = not stats or stats.energy > 5.0
+	# Verifica se pode sprintar (não está bloqueada pela trava de 5s, tem energia > 5 e calor > 0)
+	var can_move_fast: bool = not stats or (stats.energy > 5.0 and stats.warmth > 0.0)
 	var wants_sprint: bool = Input.is_key_pressed(KEY_SHIFT) and input_dir.y < 0.0
-	var is_sprinting: bool = wants_sprint and not is_sprint_exhausted and has_general_energy and sprint_stamina > 0.0
-
+	var is_sprinting: bool = wants_sprint and not is_sprint_exhausted and can_move_fast and sprint_stamina > 0.0
 	_update_sprint_stamina(delta, is_sprinting)
 
 	if stats:

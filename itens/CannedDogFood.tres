@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://duysr8kfj2uy8"]
+
+[ext_resource type="PackedScene" uid="uid://dq4vff6i6npxg" path="res://itens/food_dog_soup.tscn" id="1_v2ovi"]
+[ext_resource type="Script" uid="uid://b3whty48474hm" path="res://scripts/survival/ItemData.gd" id="2_5qvaf"]
+
+[resource]
+script = ExtResource("2_5qvaf")
+item_name = "Canned Dog Food"
+world_look_text = "Dog Food. Still sealed. Someone told me it's full of protein"
+inventory_select_text = "Cold dog food, uh"
+consume_text = "I forced down the dog food."
+food_change = 30.0
+hydration_change = 5.0
+energy_change = 10.0
+radiation_change = 2.0
+hand_model_scene = ExtResource("1_v2ovi")
+hand_offset = Vector3(0.4, -0.2, -0.45)
+hand_rotation_deg = Vector3(0, -30, 0)
+metadata/_custom_type_script = "uid://b3whty48474hm"

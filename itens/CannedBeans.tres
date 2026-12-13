@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_vvbhw")
 item_name = "Canned Beans"
+world_look_text = "A dented tin of food. Still sealed. Beans?"
 food_change = 30.0
 hydration_change = 2.0
 energy_change = 10.0
