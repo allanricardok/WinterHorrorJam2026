@@ -54,7 +54,7 @@ func _build_ui() -> void:
 	_label.add_theme_color_override("font_color", Color(0.94, 0.92, 0.88, 1.0))
 	_label.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.95))
 	_label.add_theme_constant_override("outline_size", 6)
-	_label.text = "SHEFFIELD — DECEMBER 2027\nFour months after the exchange.\n\nGrandmother died first in the cellar. Then the looters came.\nI wrapped them in black plastic like the leaflets said.\nThere is nothing left here. I have to reach Buxton before the baby comes."
+	_label.text = "SHEFFIELD — DECEMBER 2027\nFour months after the exchange.\n\nGrandmother died first in the cellar. Then the looters came and killed Mom and Dad for what little we had left.\nI wrapped them in black plastic like the leaflets said.\nThere is nothing left here. I have to reach Buxton before the baby comes."
 	_label.modulate.a = 0.0
 	_root.add_child(_label)
 

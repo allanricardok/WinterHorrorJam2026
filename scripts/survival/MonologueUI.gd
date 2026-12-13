@@ -107,17 +107,17 @@ func _setup_debug_hud() -> void:
 	_debug_panel.add_child(vbox)
 
 	var title := Label.new()
-	title.text = "DEBUG STATS (F1 para ocultar)"
+	title.text = "DEBUG STATS (F1 to hide)"
 	title.add_theme_font_size_override("font_size", 9)
 	title.modulate = Color(0.8, 0.8, 0.7)
 	vbox.add_child(title)
 
 	var metrics := [
-		["energy", "Energia", Color(0.35, 0.82, 0.45)],
-		["food", "Alimentação", Color(0.85, 0.68, 0.25)],
-		["hydration", "Hidratação", Color(0.28, 0.65, 0.92)],
-		["warmth", "Calor", Color(0.95, 0.42, 0.20)],
-		["radiation", "Radiação", Color(0.85, 0.22, 0.35)]
+		["energy", "Energy", Color(0.35, 0.82, 0.45)],
+		["food", "Food", Color(0.85, 0.68, 0.25)],
+		["hydration", "Hydration", Color(0.28, 0.65, 0.92)],
+		["warmth", "Warmth", Color(0.95, 0.42, 0.20)],
+		["radiation", "Radiation", Color(0.85, 0.22, 0.35)]
 	]
 
 	for m in metrics:
@@ -153,7 +153,7 @@ func _setup_debug_hud() -> void:
 		_debug_bars[key] = bar
 
 	_debug_state_label = Label.new()
-	_debug_state_label.text = "Estado: Normal | Vel: 100%"
+	_debug_state_label.text = "State: Normal | Speed: 100%"
 	_debug_state_label.add_theme_font_size_override("font_size", 9)
 	_debug_state_label.modulate = Color(0.75, 0.9, 0.75)
 	vbox.add_child(_debug_state_label)
@@ -163,35 +163,35 @@ func _on_stats_updated(energy: float, food: float, hydration: float, warmth: flo
 		return
 
 	_debug_bars["energy"].value = energy
-	_debug_labels["energy"].text = "Energia: %.1f / 100" % energy
+	_debug_labels["energy"].text = "Energy: %.1f / 100" % energy
 
 	_debug_bars["food"].value = food
-	_debug_labels["food"].text = "Alimentação: %.1f / 100" % food
+	_debug_labels["food"].text = "Food: %.1f / 100" % food
 
 	_debug_bars["hydration"].value = hydration
-	_debug_labels["hydration"].text = "Hidratação: %.1f / 100" % hydration
+	_debug_labels["hydration"].text = "Hydration: %.1f / 100" % hydration
 
 	_debug_bars["warmth"].value = warmth
-	_debug_labels["warmth"].text = "Calor: %.1f / 100" % warmth
+	_debug_labels["warmth"].text = "Warmth: %.1f / 100" % warmth
 
 	_debug_bars["radiation"].value = radiation
-	_debug_labels["radiation"].text = "Radiação: %.1f / 100" % radiation
+	_debug_labels["radiation"].text = "Radiation: %.1f / 100" % radiation
 
 	if stats and _debug_state_label:
 		var flags: Array[String] = []
 		if stats.is_sprinting:
-			flags.append("CORRENDO")
+			flags.append("SPRINTING")
 		elif stats.is_moving:
-			flags.append("ANDANDO")
+			flags.append("WALKING")
 		else:
-			flags.append("PARADO")
+			flags.append("IDLE")
 
 		if stats.is_sprint_exhausted:
-			flags.append("SEM FÔLEGO (BLOQUEADO)")
+			flags.append("OUT OF BREATH (LOCKED)")
 		if stats.is_near_fire:
-			flags.append("FOGUEIRA")
+			flags.append("FIRE")
 		if stats.is_sheltered:
-			flags.append("ABRIGO")
+			flags.append("SHELTER")
 
 		var clock_str: String = ""
 		var tc := get_tree().get_first_node_in_group("time_controller")
@@ -200,7 +200,7 @@ func _on_stats_updated(energy: float, food: float, hydration: float, warmth: flo
 
 		var speed_pct: int = int(stats.get_speed_multiplier() * 100.0)
 		var stam_pct: int = int(stats.sprint_stamina)
-		_debug_state_label.text = "Estado: %s\nFôlego Sprint: %d%% | Vel: %d%%%s\n[G] Comer neve cinza" % [", ".join(flags), stam_pct, speed_pct, clock_str]
+		_debug_state_label.text = "State: %s\nSprint Breath: %d%% | Speed: %d%%%s\n[G] Eat grey snow" % [", ".join(flags), stam_pct, speed_pct, clock_str]
 		
 func show_monologue(text: String, priority: int = 2) -> void:
 	if text.strip_edges() == "":
