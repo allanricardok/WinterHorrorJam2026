@@ -251,7 +251,7 @@ func _play_ending_2() -> void:
 	tw.tween_callback(func(): _button_box.visible = true)
 
 func _play_ending_3() -> void:
-	_image_rect.texture = TEX_ENDING_3
+	_image_rect.texture = TEX_ENDING_2
 	_title_label.text = "Threads (2027)"
 
 	var tw := create_tween()
