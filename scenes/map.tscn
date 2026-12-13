@@ -4384,7 +4384,7 @@ script = ExtResource("31_end01")
 script = ExtResource("32_cold01")
 
 [node name="BuxtonBarn" parent="." instance=ExtResource("33_barn01")]
-transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, -306, 18.86, 444)
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -306, 18.86, 444)
 
 [node name="CorridorShelters" type="Node3D" parent="."]
 

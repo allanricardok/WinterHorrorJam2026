@@ -50,7 +50,7 @@ func _build_ui() -> void:
 	_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_label.add_theme_font_override("font", FONT_DOC)
-	_label.add_theme_font_size_override("font_size", 20)
+	_label.add_theme_font_size_override("font_size", 14)
 	_label.add_theme_color_override("font_color", Color(0.94, 0.92, 0.88, 1.0))
 	_label.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.95))
 	_label.add_theme_constant_override("outline_size", 6)
@@ -64,7 +64,7 @@ func _build_ui() -> void:
 	_hint.offset_bottom = -16
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hint.add_theme_font_override("font", FONT_DOC)
-	_hint.add_theme_font_size_override("font_size", 15)
+	_hint.add_theme_font_size_override("font_size", 11)
 	_hint.add_theme_color_override("font_color", Color(0.75, 0.72, 0.64, 0.85))
 	_hint.text = "[ PRESS SPACE OR CLICK TO STEP OUTSIDE ]"
 	_hint.modulate.a = 0.0

@@ -67,29 +67,29 @@ func _build_ui() -> void:
 
 	_title_label = Label.new()
 	_title_label.set_anchors_preset(Control.PRESET_CENTER)
-	_title_label.offset_left = -400
-	_title_label.offset_right = 400
+	_title_label.offset_left = -280
+	_title_label.offset_right = 280
 	_title_label.offset_top = -60
 	_title_label.offset_bottom = 60
 	_title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_title_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_title_label.add_theme_font_override("font", FONT_DOC)
-	_title_label.add_theme_font_size_override("font_size", 42)
+	_title_label.add_theme_font_size_override("font_size", 29)
 	_title_label.add_theme_color_override("font_color", Color(0.95, 0.95, 0.92, 1.0))
 	_title_label.modulate.a = 0.0
 	_root_control.add_child(_title_label)
 
 	_doc_label = Label.new()
 	_doc_label.set_anchors_preset(Control.PRESET_CENTER)
-	_doc_label.offset_left = -380
-	_doc_label.offset_right = 380
+	_doc_label.offset_left = -280
+	_doc_label.offset_right = 280
 	_doc_label.offset_top = -110
 	_doc_label.offset_bottom = 80
 	_doc_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_doc_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_doc_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_doc_label.add_theme_font_override("font", FONT_DOC)
-	_doc_label.add_theme_font_size_override("font_size", 22)
+	_doc_label.add_theme_font_size_override("font_size", 15)
 	_doc_label.add_theme_color_override("font_color", Color(0.92, 0.92, 0.90, 1.0))
 	_doc_label.modulate.a = 0.0
 	_root_control.add_child(_doc_label)
@@ -132,7 +132,7 @@ func _build_ui() -> void:
 	p_title.text = "PAUSED"
 	p_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	p_title.add_theme_font_override("font", FONT_DOC)
-	p_title.add_theme_font_size_override("font_size", 32)
+	p_title.add_theme_font_size_override("font_size", 22)
 	p_vbox.add_child(p_title)
 
 	var resume_btn := _make_button("RESUME")
@@ -152,7 +152,7 @@ func _make_button(label_text: String) -> Button:
 	btn.text = label_text
 	btn.custom_minimum_size = Vector2(200, 44)
 	btn.add_theme_font_override("font", FONT_DOC)
-	btn.add_theme_font_size_override("font_size", 20)
+	btn.add_theme_font_size_override("font_size", 14)
 	return btn
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -108,7 +108,7 @@ func _setup_debug_hud() -> void:
 
 	var title := Label.new()
 	title.text = "DEBUG STATS (F1 para ocultar)"
-	title.add_theme_font_size_override("font_size", 12)
+	title.add_theme_font_size_override("font_size", 9)
 	title.modulate = Color(0.8, 0.8, 0.7)
 	vbox.add_child(title)
 
@@ -131,7 +131,7 @@ func _setup_debug_hud() -> void:
 
 		var lbl := Label.new()
 		lbl.text = "%s: 100.0" % label_name
-		lbl.add_theme_font_size_override("font_size", 13)
+		lbl.add_theme_font_size_override("font_size", 9)
 		row.add_child(lbl)
 		_debug_labels[key] = lbl
 
@@ -154,7 +154,7 @@ func _setup_debug_hud() -> void:
 
 	_debug_state_label = Label.new()
 	_debug_state_label.text = "Estado: Normal | Vel: 100%"
-	_debug_state_label.add_theme_font_size_override("font_size", 12)
+	_debug_state_label.add_theme_font_size_override("font_size", 9)
 	_debug_state_label.modulate = Color(0.75, 0.9, 0.75)
 	vbox.add_child(_debug_state_label)
 
