@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/survival/ShelterZone.gd" id="1_shelter"]
+[ext_resource type="Texture2D" uid="uid://bel0bwferqpr6" path="res://assets/debri.jpg" id="2_stone"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_Drystone"]
+albedo_color = Color(0.52, 0.51, 0.49, 1)
+albedo_texture = ExtResource("2_stone")
+uv1_scale = Vector3(2, 1.2, 2)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="Mesh_WallLong"]
+material = SubResource("Mat_Drystone")
+size = Vector3(6.5, 2.1, 0.65)
+
+[sub_resource type="BoxMesh" id="Mesh_WallShort"]
+material = SubResource("Mat_Drystone")
+size = Vector3(0.65, 2.1, 4.2)
+
+[sub_resource type="BoxShape3D" id="Shape_ShelterZone"]
+size = Vector3(6.0, 3.0, 4.2)
+
+[node name="DrystoneShelter" type="Node3D"]
+
+[node name="BackWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, -2.0)
+mesh = SubResource("Mesh_WallLong")
+
+[node name="SideWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, 1.0, 0.0)
+mesh = SubResource("Mesh_WallShort")
+
+[node name="ShelterZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+script = ExtResource("1_shelter")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ShelterZone"]
+shape = SubResource("Shape_ShelterZone")

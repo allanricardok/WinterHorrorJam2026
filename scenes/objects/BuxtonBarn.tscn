@@ -1,0 +1,119 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/survival/BuxtonBarnGoal.gd" id="1_goal"]
+[ext_resource type="Texture2D" uid="uid://bel0bwferqpr6" path="res://assets/debri.jpg" id="2_stone"]
+[ext_resource type="Texture2D" path="res://DownloadedAssets/PSX_Horror_Props_FREE_DEMO/Textures/World_Shift_Stages/wood_planks_dark_worn_128.png" id="3_wood"]
+[ext_resource type="Texture2D" path="res://DownloadedAssets/PSX_Horror_Props_FREE_DEMO/Textures/World_Shift_Stages/metal_sheet_rusty_worn_128.png" id="4_metal"]
+[ext_resource type="AudioStream" path="res://DownloadedAssets/Voxel_Winter_Christmas_Pack_DEMO/Audio/WAV/fireplace_crackle_loop.wav" id="5_fire"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_Stone"]
+albedo_color = Color(0.55, 0.54, 0.52, 1)
+albedo_texture = ExtResource("2_stone")
+uv1_scale = Vector3(2.5, 1.5, 2.5)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="Mat_Wood"]
+albedo_color = Color(0.65, 0.62, 0.58, 1)
+albedo_texture = ExtResource("3_wood")
+uv1_scale = Vector3(2, 2, 2)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="Mat_Roof"]
+albedo_color = Color(0.58, 0.52, 0.48, 1)
+albedo_texture = ExtResource("4_metal")
+uv1_scale = Vector3(2, 2, 2)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="Mat_Straw"]
+albedo_color = Color(0.32, 0.27, 0.2, 1)
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="Mat_Flame"]
+shading_mode = 0
+albedo_color = Color(1, 0.62, 0.18, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_SideWall"]
+material = SubResource("Mat_Stone")
+size = Vector3(0.5, 4.2, 10.0)
+
+[sub_resource type="BoxMesh" id="Mesh_BackWall"]
+material = SubResource("Mat_Wood")
+size = Vector3(8.5, 4.2, 0.5)
+
+[sub_resource type="BoxMesh" id="Mesh_FrontPillar"]
+material = SubResource("Mat_Wood")
+size = Vector3(2.6, 4.2, 0.5)
+
+[sub_resource type="BoxMesh" id="Mesh_RoofPanel"]
+material = SubResource("Mat_Roof")
+size = Vector3(5.2, 0.22, 10.6)
+
+[sub_resource type="BoxShape3D" id="Shape_Goal"]
+size = Vector3(7.0, 4.0, 8.5)
+
+[node name="BuxtonBarn" type="Node3D"]
+
+[node name="FloorStraw" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("Mesh_BackWall")
+surface_material_override/0 = SubResource("Mat_Straw")
+
+[node name="LeftWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 2.1, 0)
+mesh = SubResource("Mesh_SideWall")
+
+[node name="RightWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0, 2.1, 0)
+mesh = SubResource("Mesh_SideWall")
+
+[node name="BackWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 4.8)
+mesh = SubResource("Mesh_BackWall")
+
+[node name="FrontLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 2.1, -4.8)
+mesh = SubResource("Mesh_FrontPillar")
+
+[node name="FrontRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 2.1, -4.8)
+mesh = SubResource("Mesh_FrontPillar")
+
+[node name="RoofLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.927184, 0.374607, 0, -0.374607, 0.927184, 0, 0, 0, 1, -2.1, 4.7, 0)
+mesh = SubResource("Mesh_RoofPanel")
+
+[node name="RoofRightCollapsed" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.866025, -0.5, 0, 0.5, 0.866025, 0, 0, 0, 1, 2.2, 4.2, 1.2)
+mesh = SubResource("Mesh_RoofPanel")
+
+[node name="CampfireBeacon" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.8)
+light_color = Color(1, 0.56, 0.16, 1)
+light_energy = 3.2
+omni_range = 24.0
+omni_attenuation = 1.2
+
+[node name="FlameEmber" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.12, 0, 0, 0, 0.16, 0, 0, 0, 0.12, 0, 0.4, 0.8)
+mesh = SubResource("Mesh_FrontPillar")
+surface_material_override/0 = SubResource("Mat_Flame")
+
+[node name="BarnFireAudio" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0.8)
+stream = ExtResource("5_fire")
+volume_db = -4.0
+unit_size = 5.0
+max_distance = 25.0
+autoplay = true
+
+[node name="BuxtonBarnGoal" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0.5)
+script = ExtResource("1_goal")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BuxtonBarnGoal"]
+shape = SubResource("Shape_Goal")
+
+[connection signal="finished" from="BarnFireAudio" to="BarnFireAudio" method="play"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=178 format=4 uid="uid://twy6pnt6ct6l"]
+[gd_scene load_steps=183 format=4 uid="uid://twy6pnt6ct6l"]
 
 [ext_resource type="Script" uid="uid://j1gptcxv6ava" path="res://scripts/HeightMapTerrain.gd" id="1_gldc4"]
 [ext_resource type="Texture2D" uid="uid://bmxaxuofmqvbk" path="res://assets/Gemini_Generated_Image_6abycm6abycm6aby.jpeg" id="2_0cso3"]
@@ -34,7 +34,11 @@
 [ext_resource type="Script" path="res://scripts/survival/TimeController.gd" id="30_time01"]
 [ext_resource type="Script" path="res://scripts/survival/EndingEvaluator.gd" id="31_end01"]
 [ext_resource type="Script" path="res://scripts/survival/ColdOpenIntro.gd" id="32_cold01"]
-[ext_resource type="Script" path="res://scripts/survival/BuxtonBarnGoal.gd" id="33_barn01"]
+[ext_resource type="PackedScene" path="res://scenes/objects/BuxtonBarn.tscn" id="33_barn01"]
+[ext_resource type="PackedScene" path="res://scenes/objects/DrystoneShelter.tscn" id="34_shel01"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ContaminatedPool.tscn" id="35_pool01"]
+[ext_resource type="PackedScene" path="res://scenes/objects/SilentSurvivor.tscn" id="36_surv01"]
+[ext_resource type="Script" path="res://scripts/survival/LandmarkTrigger.gd" id="37_land01"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_2lpho"]
 
@@ -2041,6 +2045,9 @@ albedo_texture = ExtResource("28_mniao")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_buxton_barn"]
 size = Vector3(12, 6, 12)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_landmark"]
+radius = 28.0
 
 [node name="Map" type="Node3D"]
 
@@ -4376,11 +4383,132 @@ script = ExtResource("31_end01")
 [node name="ColdOpenIntro" type="CanvasLayer" parent="."]
 script = ExtResource("32_cold01")
 
-[node name="BuxtonBarnGoal" type="Area3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -306, 20.86, 444)
-script = ExtResource("33_barn01")
+[node name="BuxtonBarn" parent="." instance=ExtResource("33_barn01")]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, -306, 18.86, 444)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="BuxtonBarnGoal"]
-shape = SubResource("BoxShape3D_buxton_barn")
+[node name="CorridorShelters" type="Node3D" parent="."]
+
+[node name="DrystoneShelter_East" parent="CorridorShelters" instance=ExtResource("34_shel01")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 275, 17.3, -335)
+
+[node name="DrystoneShelter_Village1" parent="CorridorShelters" instance=ExtResource("34_shel01")]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, 132, 17.1, -210)
+
+[node name="DrystoneShelter_Bend" parent="CorridorShelters" instance=ExtResource("34_shel01")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 155, 17.2, -90)
+
+[node name="DrystoneShelter_Valley" parent="CorridorShelters" instance=ExtResource("34_shel01")]
+transform = Transform3D(-0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, -0.866025, 25, 17.1, 68)
+
+[node name="DrystoneShelter_HighMoors" parent="CorridorShelters" instance=ExtResource("34_shel01")]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, -180, 18.5, -90)
+
+[node name="DrystoneShelter_Winnats" parent="CorridorShelters" instance=ExtResource("34_shel01")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -438, 17.1, -290)
+
+[node name="DrystoneShelter_WestRoad" parent="CorridorShelters" instance=ExtResource("34_shel01")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -525, 17.1, 30)
+
+[node name="DrystoneShelter_Fairfield" parent="CorridorShelters" instance=ExtResource("34_shel01")]
+transform = Transform3D(-0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, -0.707107, -420, 18.3, 366)
+
+[node name="ContaminatedWaterPools" type="Node3D" parent="."]
+
+[node name="LadybowerPool1" parent="ContaminatedWaterPools" instance=ExtResource("35_pool01")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 152, 17.1, -110)
+
+[node name="HopeValleyPool2" parent="ContaminatedWaterPools" instance=ExtResource("35_pool01")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95, 17.1, 20)
+
+[node name="DoveHolesPool3" parent="ContaminatedWaterPools" instance=ExtResource("35_pool01")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -530, 17.1, 160)
+
+[node name="SilentSurvivors" type="Node3D" parent="."]
+
+[node name="Survivor_Sheffield" parent="SilentSurvivors" instance=ExtResource("36_surv01")]
+transform = Transform3D(0.7, 0, 0.714, 0, 1, 0, -0.714, 0, 0.7, 365, 16.0, -378)
+proximity_monologue = "They didn't even look up... Just staring into the ash."
+
+[node name="Survivor_Hathersage" parent="SilentSurvivors" instance=ExtResource("36_surv01")]
+transform = Transform3D(-0.5, 0, 0.866, 0, 1, 0, -0.866, 0, -0.5, 112, 17.3, -268)
+proximity_monologue = "Someone's shivering by the ruined wall. Better keep moving."
+
+[node name="Survivor_Hope" parent="SilentSurvivors" instance=ExtResource("36_surv01")]
+transform = Transform3D(0.2, 0, -0.98, 0, 1, 0, 0.98, 0, 0.2, 92, 17.1, 66)
+proximity_monologue = "Nobody talks anymore. Everyone's saving their breath."
+
+[node name="Survivor_Highway" parent="SilentSurvivors" instance=ExtResource("36_surv01")]
+transform = Transform3D(-0.9, 0, -0.436, 0, 1, 0, 0.436, 0, -0.9, -150, 17.1, -30)
+proximity_monologue = "A figure picking through the frozen topsoil..."
+
+[node name="Survivor_Castleton" parent="SilentSurvivors" instance=ExtResource("36_surv01")]
+transform = Transform3D(0.8, 0, -0.6, 0, 1, 0, 0.6, 0, 0.8, -376, 17.1, -304)
+proximity_monologue = "They watched me pass in silence. I kept my head down."
+
+[node name="Survivor_WestRoad" parent="SilentSurvivors" instance=ExtResource("36_surv01")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -508, 17.3, -42)
+proximity_monologue = "Just another ghost under a torn coat."
+
+[node name="Survivor_Fairfield" parent="SilentSurvivors" instance=ExtResource("36_surv01")]
+transform = Transform3D(-0.6, 0, 0.8, 0, 1, 0, -0.8, 0, -0.6, -458, 18.3, 330)
+proximity_monologue = "So close to Buxton now... Nobody here can help me."
+
+[node name="LandmarkTriggers" type="Node3D" parent="."]
+
+[node name="Landmark_StanageEdge" type="Area3D" parent="LandmarkTriggers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 300, 17, -335)
+script = ExtResource("37_land01")
+landmark_monologue = "Past the Sheffield outskirts... The moorland wind is brutal out here."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LandmarkTriggers/Landmark_StanageEdge"]
+shape = SubResource("SphereShape3D_landmark")
+
+[node name="Landmark_Ladybower" type="Area3D" parent="LandmarkTriggers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145, 17, -155)
+script = ExtResource("37_land01")
+landmark_monologue = "Down into Hope Valley... The water here is poisoned with fallout."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LandmarkTriggers/Landmark_Ladybower"]
+shape = SubResource("SphereShape3D_landmark")
+
+[node name="Landmark_HopeVillage" type="Area3D" parent="LandmarkTriggers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84, 17, 72)
+script = ExtResource("37_land01")
+landmark_monologue = "Hope Village... Half the roofs are gone. Still a long way to Buxton."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LandmarkTriggers/Landmark_HopeVillage"]
+shape = SubResource("SphereShape3D_landmark")
+
+[node name="Landmark_PeakForestHighway" type="Area3D" parent="LandmarkTriggers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -156, 17, -24)
+script = ExtResource("37_land01")
+landmark_monologue = "The high moor road... No cover from the sky or the wind."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LandmarkTriggers/Landmark_PeakForestHighway"]
+shape = SubResource("SphereShape3D_landmark")
+
+[node name="Landmark_WinnatsPass" type="Area3D" parent="LandmarkTriggers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -384, 17, -312)
+script = ExtResource("37_land01")
+landmark_monologue = "Castleton and the pass ahead... The cold cuts right through me."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LandmarkTriggers/Landmark_WinnatsPass"]
+shape = SubResource("SphereShape3D_landmark")
+
+[node name="Landmark_DoveHoles" type="Area3D" parent="LandmarkTriggers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -530, 17, 100)
+script = ExtResource("37_land01")
+landmark_monologue = "Dove Holes... The road finally turns toward Buxton."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LandmarkTriggers/Landmark_DoveHoles"]
+shape = SubResource("SphereShape3D_landmark")
+
+[node name="Landmark_Fairfield" type="Area3D" parent="LandmarkTriggers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -430, 18.5, 360)
+script = ExtResource("37_land01")
+landmark_monologue = "Buxton outskirts... There's an old stone barn at the end of this road."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LandmarkTriggers/Landmark_Fairfield"]
+shape = SubResource("SphereShape3D_landmark")
 
 [connection signal="finished" from="AmbiencePlayer" to="AmbiencePlayer" method="play"]

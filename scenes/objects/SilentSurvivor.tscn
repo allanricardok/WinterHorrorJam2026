@@ -1,0 +1,64 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/survival/SilentSurvivor.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_Coat"]
+albedo_color = Color(0.431, 0.4, 0.373, 1)
+roughness = 0.95
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="Mat_DarkCloth"]
+albedo_color = Color(0.18, 0.2, 0.22, 1)
+roughness = 0.95
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="Mat_Skin"]
+albedo_color = Color(0.58, 0.53, 0.49, 1)
+roughness = 0.9
+texture_filter = 0
+
+[sub_resource type="CylinderMesh" id="Mesh_Coat"]
+material = SubResource("Mat_Coat")
+top_radius = 0.24
+bottom_radius = 0.36
+height = 1.05
+radial_segments = 7
+
+[sub_resource type="SphereMesh" id="Mesh_Head"]
+material = SubResource("Mat_Skin")
+radius = 0.16
+height = 0.32
+radial_segments = 7
+rings = 5
+
+[sub_resource type="CylinderMesh" id="Mesh_Legs"]
+material = SubResource("Mat_DarkCloth")
+top_radius = 0.18
+bottom_radius = 0.16
+height = 0.65
+radial_segments = 6
+
+[sub_resource type="SphereShape3D" id="Shape_Proximity"]
+radius = 8.5
+
+[node name="SilentSurvivor" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Legs" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
+mesh = SubResource("Mesh_Legs")
+
+[node name="Coat" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+mesh = SubResource("Mesh_Coat")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.66, 0.05)
+mesh = SubResource("Mesh_Head")
+
+[node name="ProximityArea" type="Area3D" parent="."]
+monitoring = true
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ProximityArea"]
+shape = SubResource("Shape_Proximity")

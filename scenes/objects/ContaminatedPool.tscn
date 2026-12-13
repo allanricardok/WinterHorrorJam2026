@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/survival/ContaminatedWaterSource.gd" id="1_water"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_MurkyPool"]
+albedo_color = Color(0.14, 0.16, 0.15, 0.92)
+roughness = 0.25
+metallic = 0.15
+texture_filter = 0
+
+[sub_resource type="CylinderMesh" id="Mesh_Pool"]
+material = SubResource("Mat_MurkyPool")
+top_radius = 4.2
+bottom_radius = 4.5
+height = 0.25
+radial_segments = 12
+
+[sub_resource type="CylinderShape3D" id="Shape_Pool"]
+height = 1.6
+radius = 4.4
+
+[node name="ContaminatedPool" type="Area3D"]
+script = ExtResource("1_water")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("Mesh_Pool")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Shape_Pool")
