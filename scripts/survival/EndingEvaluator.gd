@@ -252,7 +252,7 @@ func _play_ending_2() -> void:
 
 func _play_ending_3() -> void:
 	_image_rect.texture = TEX_ENDING_3
-	_title_label.text = "You did not make it."
+	_title_label.text = "Threads (2027)"
 
 	var tw := create_tween()
 	tw.tween_interval(1.5)
