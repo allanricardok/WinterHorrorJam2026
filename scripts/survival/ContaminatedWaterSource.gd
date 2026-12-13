@@ -9,10 +9,17 @@ extends Area3D
 @export var drink_cooldown: float = 4.0
 
 var _cooldown_timer: float = 0.0
+var _snapped: bool = false
 
 func _ready() -> void:
 	monitorable = true
 	monitoring = false
+
+func _physics_process(_delta: float) -> void:
+	if not _snapped:
+		_snapped = true
+		set_physics_process(false)
+		GroundSnap.snap_node_to_terrain(self, -0.03)
 
 func _process(delta: float) -> void:
 	if _cooldown_timer > 0.0:

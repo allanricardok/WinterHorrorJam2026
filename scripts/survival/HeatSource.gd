@@ -12,6 +12,7 @@ const SFX_FIRE_CRACKLE := preload("res://DownloadedAssets/Voxel_Winter_Christmas
 
 var _has_narrated: bool = false
 var _fire_audio: AudioStreamPlayer3D = null
+var _snapped: bool = false
 
 func _ready() -> void:
 	monitoring = true
@@ -19,6 +20,12 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	_setup_fire_audio()
+
+func _physics_process(_delta: float) -> void:
+	if not _snapped:
+		_snapped = true
+		set_physics_process(false)
+		GroundSnap.snap_node_to_terrain(self, 1.15)
 
 func _setup_fire_audio() -> void:
 	_fire_audio = AudioStreamPlayer3D.new()

@@ -8,6 +8,7 @@ extends Node3D
 var _base_rot_z: float = 0.0
 var _time: float = 0.0
 var _narrated: bool = false
+var _snapped: bool = false
 
 func _ready() -> void:
 	_time = randf() * TAU
@@ -15,6 +16,12 @@ func _ready() -> void:
 	var area := get_node_or_null("ProximityArea")
 	if area is Area3D:
 		area.body_entered.connect(_on_body_entered)
+
+func _physics_process(_delta: float) -> void:
+	if not _snapped:
+		_snapped = true
+		set_physics_process(false)
+		GroundSnap.snap_node_to_terrain(self, -0.02)
 
 func _process(delta: float) -> void:
 	_time += delta

@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/survival/GroundSnap.gd" id="0_snap"]
+[ext_resource type="ArrayMesh" path="res://assets/models/corpse_prone.obj" id="1_mesh"]
+[ext_resource type="Texture2D" path="res://assets/models/survivor_ps1_atlas.png" id="2_atlas"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_CorpseProne"]
+albedo_color = Color(0.76, 0.78, 0.8, 1)
+albedo_texture = ExtResource("2_atlas")
+roughness = 0.98
+texture_filter = 0
+
+[node name="CorpseProne" type="Node3D"]
+script = ExtResource("0_snap")
+y_offset = -0.02
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("Mat_CorpseProne")
+mesh = ExtResource("1_mesh")

@@ -113,7 +113,7 @@ func _release_control() -> void:
 		player.is_control_locked = false
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		if player.has_method("trigger_monologue"):
-			player.trigger_monologue("Three days to Buxton... I have to keep moving.", 2)
+			player.trigger_monologue("Follow the road southwest out of Sheffield... Look for the Buxton signs and stay near the fires.", 2)
 	var tc := get_tree().get_first_node_in_group("time_controller")
 	if tc:
 		tc.is_paused = false

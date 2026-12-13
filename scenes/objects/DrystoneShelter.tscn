@@ -1,5 +1,6 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
+[ext_resource type="Script" path="res://scripts/survival/GroundSnap.gd" id="0_snap"]
 [ext_resource type="Script" path="res://scripts/survival/ShelterZone.gd" id="1_shelter"]
 [ext_resource type="Texture2D" uid="uid://bel0bwferqpr6" path="res://assets/debri.jpg" id="2_stone"]
 
@@ -22,6 +23,8 @@ size = Vector3(0.65, 2.1, 4.2)
 size = Vector3(6.0, 3.0, 4.2)
 
 [node name="DrystoneShelter" type="Node3D"]
+script = ExtResource("0_snap")
+y_offset = -0.05
 
 [node name="BackWall" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, -2.0)

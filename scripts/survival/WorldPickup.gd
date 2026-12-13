@@ -4,6 +4,7 @@ extends Area3D
 @export var item_data: ItemData
 ## Opcional: sobrescreve o texto padrão do ItemData apenas para este objeto específico na cena
 @export var custom_look_text: String = ""
+@export var auto_snap_to_ground: bool = false
 
 @export_group("Flutuação e Rotação")
 ## Altura base acima do chão (metros)
@@ -29,6 +30,7 @@ extends Area3D
 
 var _visual_pivot: Node3D
 var _bob_time: float = 0.0
+var _snapped: bool = false
 
 func _ready() -> void:
 	# Garante que o RayCast3D da câmera detecte este objeto
@@ -41,6 +43,14 @@ func _ready() -> void:
 	_setup_visual_pivot()
 	if glow_enabled:
 		_setup_glow_effects()
+
+func _physics_process(_delta: float) -> void:
+	if _snapped or not auto_snap_to_ground:
+		set_physics_process(false)
+		return
+	_snapped = true
+	set_physics_process(false)
+	GroundSnap.snap_node_to_terrain(self, 0.35)
 
 func _setup_visual_pivot() -> void:
 	_visual_pivot = Node3D.new()

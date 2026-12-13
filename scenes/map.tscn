@@ -1,4 +1,4 @@
-[gd_scene load_steps=183 format=4 uid="uid://twy6pnt6ct6l"]
+[gd_scene load_steps=186 format=4 uid="uid://twy6pnt6ct6l"]
 
 [ext_resource type="Script" uid="uid://j1gptcxv6ava" path="res://scripts/HeightMapTerrain.gd" id="1_gldc4"]
 [ext_resource type="Texture2D" uid="uid://bmxaxuofmqvbk" path="res://assets/Gemini_Generated_Image_6abycm6abycm6aby.jpeg" id="2_0cso3"]
@@ -39,6 +39,9 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/ContaminatedPool.tscn" id="35_pool01"]
 [ext_resource type="PackedScene" path="res://scenes/objects/SilentSurvivor.tscn" id="36_surv01"]
 [ext_resource type="Script" path="res://scripts/survival/LandmarkTrigger.gd" id="37_land01"]
+[ext_resource type="PackedScene" path="res://scenes/objects/CorpseProne.tscn" id="38_corp01"]
+[ext_resource type="PackedScene" path="res://scenes/objects/CorpseSeated.tscn" id="39_corp02"]
+[ext_resource type="PackedScene" path="res://scenes/objects/RoadSign.tscn" id="40_sign01"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_2lpho"]
 
@@ -4453,6 +4456,50 @@ proximity_monologue = "Just another ghost under a torn coat."
 transform = Transform3D(-0.6, 0, 0.8, 0, 1, 0, -0.8, 0, -0.6, -458, 18.3, 330)
 proximity_monologue = "So close to Buxton now... Nobody here can help me."
 
+[node name="RoadsideCorpses" type="Node3D" parent="."]
+
+[node name="Corpse_Sheffield1" parent="RoadsideCorpses" instance=ExtResource("38_corp01")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 405, 17.2, -488)
+
+[node name="Corpse_Sheffield2" parent="RoadsideCorpses" instance=ExtResource("39_corp02")]
+transform = Transform3D(-0.5, 0, 0.866, 0, 1, 0, -0.866, 0, -0.5, 386, 16.5, -412)
+
+[node name="Corpse_Outskirts3" parent="RoadsideCorpses" instance=ExtResource("38_corp01")]
+transform = Transform3D(0.2, 0, -0.98, 0, 1, 0, 0.98, 0, 0.2, 318, 16.0, -342)
+
+[node name="Corpse_RoadEast4" parent="RoadsideCorpses" instance=ExtResource("39_corp02")]
+transform = Transform3D(-0.707, 0, -0.707, 0, 1, 0, 0.707, 0, -0.707, 236, 17.1, -318)
+
+[node name="Corpse_Hathersage5" parent="RoadsideCorpses" instance=ExtResource("38_corp01")]
+transform = Transform3D(0.95, 0, -0.31, 0, 1, 0, 0.31, 0, 0.95, 128, 17.3, -270)
+
+[node name="Corpse_Valley6" parent="RoadsideCorpses" instance=ExtResource("38_corp01")]
+transform = Transform3D(-0.8, 0, 0.6, 0, 1, 0, -0.6, 0, -0.8, 148, 17.1, -162)
+
+[node name="Corpse_Hope7" parent="RoadsideCorpses" instance=ExtResource("39_corp02")]
+transform = Transform3D(0.4, 0, 0.916, 0, 1, 0, -0.916, 0, 0.4, 78, 17.1, 78)
+
+[node name="Corpse_MidSouth8" parent="RoadsideCorpses" instance=ExtResource("38_corp01")]
+transform = Transform3D(-0.98, 0, -0.2, 0, 1, 0, 0.2, 0, -0.98, -42, 17.1, 56)
+
+[node name="Corpse_Highway9" parent="RoadsideCorpses" instance=ExtResource("38_corp01")]
+transform = Transform3D(0.6, 0, -0.8, 0, 1, 0, 0.8, 0, 0.6, -162, 17.1, -18)
+
+[node name="Corpse_Castleton10" parent="RoadsideCorpses" instance=ExtResource("39_corp02")]
+transform = Transform3D(-0.3, 0, 0.954, 0, 1, 0, -0.954, 0, -0.3, -390, 17.1, -306)
+
+[node name="Corpse_Winnats11" parent="RoadsideCorpses" instance=ExtResource("38_corp01")]
+transform = Transform3D(0.75, 0, 0.66, 0, 1, 0, -0.66, 0, 0.75, -496, 17.1, -258)
+
+[node name="Corpse_WestRoad12" parent="RoadsideCorpses" instance=ExtResource("39_corp02")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -522, 17.2, -30)
+
+[node name="Corpse_DoveHoles13" parent="RoadsideCorpses" instance=ExtResource("38_corp01")]
+transform = Transform3D(-0.85, 0, -0.52, 0, 1, 0, 0.52, 0, -0.85, -536, 17.4, 218)
+
+[node name="Corpse_Fairfield14" parent="RoadsideCorpses" instance=ExtResource("39_corp02")]
+transform = Transform3D(0.5, 0, -0.866, 0, 1, 0, 0.866, 0, 0.5, -380, 18.3, 402)
+
 [node name="LandmarkTriggers" type="Node3D" parent="."]
 
 [node name="Landmark_StanageEdge" type="Area3D" parent="LandmarkTriggers"]
@@ -4506,9 +4553,345 @@ shape = SubResource("SphereShape3D_landmark")
 [node name="Landmark_Fairfield" type="Area3D" parent="LandmarkTriggers"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -430, 18.5, 360)
 script = ExtResource("37_land01")
-landmark_monologue = "Buxton outskirts... There's an old stone barn at the end of this road."
+landmark_monologue = "Buxton outskirts... There's smoke rising from the old stone barn ahead. Follow the road."
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="LandmarkTriggers/Landmark_Fairfield"]
 shape = SubResource("SphereShape3D_landmark")
+
+[node name="RoadSigns" type="Node3D" parent="."]
+
+[node name="Sign_SheffieldStart" parent="RoadSigns" instance=ExtResource("40_sign01")]
+transform = Transform3D(0.707, 0, 0.707, 0, 1, 0, -0.707, 0, 0.707, 424, 17.3, -503)
+sign_text = "<- BUXTON  27m"
+
+[node name="Sign_SheffieldExit" parent="RoadSigns" instance=ExtResource("40_sign01")]
+transform = Transform3D(0.707, 0, 0.707, 0, 1, 0, -0.707, 0, 0.707, 360, 15.8, -372)
+sign_text = "A57 BUXTON  24m"
+
+[node name="Sign_Hathersage" parent="RoadSigns" instance=ExtResource("40_sign01")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 130, 17.3, -280)
+sign_text = "HATHERSAGE / BUXTON 19m"
+
+[node name="Sign_HopeValley" parent="RoadSigns" instance=ExtResource("40_sign01")]
+transform = Transform3D(-0.707, 0, 0.707, 0, 1, 0, -0.707, 0, -0.707, 94, 17.1, 68)
+sign_text = "HOPE -> BUXTON 15m"
+
+[node name="Sign_PeakForest" parent="RoadSigns" instance=ExtResource("40_sign01")]
+transform = Transform3D(0.707, 0, 0.707, 0, 1, 0, -0.707, 0, 0.707, -148, 17.1, -20)
+sign_text = "CASTLETON / BUXTON 11m"
+
+[node name="Sign_Castleton" parent="RoadSigns" instance=ExtResource("40_sign01")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -390, 17.1, -305)
+sign_text = "WINNATS -> BUXTON 7m"
+
+[node name="Sign_DoveHoles" parent="RoadSigns" instance=ExtResource("40_sign01")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -532, 17.3, 108)
+sign_text = "DOVE HOLES / BUXTON 3m"
+
+[node name="Sign_BuxtonBarn" parent="RoadSigns" instance=ExtResource("40_sign01")]
+transform = Transform3D(-0.707, 0, -0.707, 0, 1, 0, 0.707, 0, -0.707, -384, 18.3, 398)
+sign_text = "BUXTON BARN  ->"
+
+[node name="RouteFood" type="Node3D" parent="."]
+
+[node name="Food_Outskirts1" type="Area3D" parent="RouteFood"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 338, 16.5, -346)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("19_5u2yt")
+auto_snap_to_ground = true
+axis_tilt_deg = 10.0
+
+[node name="CollisionShape3D" parent="RouteFood/Food_Outskirts1" instance=ExtResource("20_6ek7f")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RouteFood/Food_Outskirts1"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
+mesh = ExtResource("18_4o3w1")
+
+[node name="Food_RoadEast2" type="Area3D" parent="RouteFood"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 232, 18.0, -322)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("22_4qxv8")
+auto_snap_to_ground = true
+axis_tilt_deg = 10.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RouteFood/Food_RoadEast2"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="MeshInstance3D" parent="RouteFood/Food_RoadEast2" instance=ExtResource("22_6ek7f")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
+
+[node name="Food_Hathersage3" type="Area3D" parent="RouteFood"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124, 18.0, -274)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("19_5u2yt")
+auto_snap_to_ground = true
+axis_tilt_deg = 10.0
+
+[node name="CollisionShape3D" parent="RouteFood/Food_Hathersage3" instance=ExtResource("20_6ek7f")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RouteFood/Food_Hathersage3"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
+mesh = ExtResource("18_4o3w1")
+
+[node name="Food_Valley4" type="Area3D" parent="RouteFood"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 146, 18.0, -154)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("22_4qxv8")
+auto_snap_to_ground = true
+axis_tilt_deg = 10.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RouteFood/Food_Valley4"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="MeshInstance3D" parent="RouteFood/Food_Valley4" instance=ExtResource("22_6ek7f")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
+
+[node name="Food_Bend5" type="Area3D" parent="RouteFood"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165, 18.0, -22)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("19_5u2yt")
+auto_snap_to_ground = true
+axis_tilt_deg = 10.0
+
+[node name="CollisionShape3D" parent="RouteFood/Food_Bend5" instance=ExtResource("20_6ek7f")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RouteFood/Food_Bend5"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
+mesh = ExtResource("18_4o3w1")
+
+[node name="Food_Hope6" type="Area3D" parent="RouteFood"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 18.0, 74)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("22_4qxv8")
+auto_snap_to_ground = true
+axis_tilt_deg = 10.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RouteFood/Food_Hope6"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="MeshInstance3D" parent="RouteFood/Food_Hope6" instance=ExtResource("22_6ek7f")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
+
+[node name="Food_MidSouth7" type="Area3D" parent="RouteFood"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 18.0, 62)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("19_5u2yt")
+auto_snap_to_ground = true
+axis_tilt_deg = 10.0
+
+[node name="CollisionShape3D" parent="RouteFood/Food_MidSouth7" instance=ExtResource("20_6ek7f")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RouteFood/Food_MidSouth7"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
+mesh = ExtResource("18_4o3w1")
+
+[node name="Food_Highway8" type="Area3D" parent="RouteFood"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -154, 18.0, -22)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("22_4qxv8")
+auto_snap_to_ground = true
+axis_tilt_deg = 10.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RouteFood/Food_Highway8"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="MeshInstance3D" parent="RouteFood/Food_Highway8" instance=ExtResource("22_6ek7f")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
+
+[node name="Food_MidNorth9" type="Area3D" parent="RouteFood"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -202, 21.0, -154)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("19_5u2yt")
+auto_snap_to_ground = true
+axis_tilt_deg = 10.0
+
+[node name="CollisionShape3D" parent="RouteFood/Food_MidNorth9" instance=ExtResource("20_6ek7f")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RouteFood/Food_MidNorth9"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
+mesh = ExtResource("18_4o3w1")
+
+[node name="Food_CurveNW10" type="Area3D" parent="RouteFood"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -310, 18.5, -262)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("22_4qxv8")
+auto_snap_to_ground = true
+axis_tilt_deg = 10.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RouteFood/Food_CurveNW10"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="MeshInstance3D" parent="RouteFood/Food_CurveNW10" instance=ExtResource("22_6ek7f")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
+
+[node name="Food_Castleton11" type="Area3D" parent="RouteFood"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -382, 18.0, -310)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("19_5u2yt")
+auto_snap_to_ground = true
+axis_tilt_deg = 10.0
+
+[node name="CollisionShape3D" parent="RouteFood/Food_Castleton11" instance=ExtResource("20_6ek7f")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RouteFood/Food_Castleton11"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
+mesh = ExtResource("18_4o3w1")
+
+[node name="Food_Winnats12" type="Area3D" parent="RouteFood"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -490, 18.0, -262)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("22_4qxv8")
+auto_snap_to_ground = true
+axis_tilt_deg = 10.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RouteFood/Food_Winnats12"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="MeshInstance3D" parent="RouteFood/Food_Winnats12" instance=ExtResource("22_6ek7f")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
+
+[node name="Food_WestRoad13" type="Area3D" parent="RouteFood"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -514, 18.0, -34)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("19_5u2yt")
+auto_snap_to_ground = true
+axis_tilt_deg = 10.0
+
+[node name="CollisionShape3D" parent="RouteFood/Food_WestRoad13" instance=ExtResource("20_6ek7f")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RouteFood/Food_WestRoad13"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
+mesh = ExtResource("18_4o3w1")
+
+[node name="Food_DoveHoles14" type="Area3D" parent="RouteFood"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -538, 18.0, 98)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("22_4qxv8")
+auto_snap_to_ground = true
+axis_tilt_deg = 10.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RouteFood/Food_DoveHoles14"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="MeshInstance3D" parent="RouteFood/Food_DoveHoles14" instance=ExtResource("22_6ek7f")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
+
+[node name="Food_BuxtonNorth15" type="Area3D" parent="RouteFood"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -538, 18.5, 230)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("19_5u2yt")
+auto_snap_to_ground = true
+axis_tilt_deg = 10.0
+
+[node name="CollisionShape3D" parent="RouteFood/Food_BuxtonNorth15" instance=ExtResource("20_6ek7f")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RouteFood/Food_BuxtonNorth15"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
+mesh = ExtResource("18_4o3w1")
+
+[node name="Food_Fairfield16" type="Area3D" parent="RouteFood"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -466, 19.0, 326)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("22_4qxv8")
+auto_snap_to_ground = true
+axis_tilt_deg = 10.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RouteFood/Food_Fairfield16"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="MeshInstance3D" parent="RouteFood/Food_Fairfield16" instance=ExtResource("22_6ek7f")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
+
+[node name="RouteIodine" type="Node3D" parent="."]
+
+[node name="Iodine_Easy1_Outskirts" type="Area3D" parent="RouteIodine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 333, 16.5, -350)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("23_6ek7f")
+auto_snap_to_ground = true
+glow_color = Color(0.46, 0.55, 1, 0.78)
+glow_halo_size = 1.25
+ground_light_energy = 0.85
+ground_light_range = 2.4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RouteIodine/Iodine_Easy1_Outskirts"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="Cylinder002" parent="RouteIodine/Iodine_Easy1_Outskirts" instance=ExtResource("25_4o3w1")]
+
+[node name="Iodine_Easy2_Hope" type="Area3D" parent="RouteIodine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 18.0, 70)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("23_6ek7f")
+auto_snap_to_ground = true
+glow_color = Color(0.46, 0.55, 1, 0.78)
+glow_halo_size = 1.25
+ground_light_energy = 0.85
+ground_light_range = 2.4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RouteIodine/Iodine_Easy2_Hope"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="Cylinder002" parent="RouteIodine/Iodine_Easy2_Hope" instance=ExtResource("25_4o3w1")]
+
+[node name="Iodine_Easy3_Castleton" type="Area3D" parent="RouteIodine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -386, 18.0, -314)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("23_6ek7f")
+auto_snap_to_ground = true
+glow_color = Color(0.46, 0.55, 1, 0.78)
+glow_halo_size = 1.25
+ground_light_energy = 0.85
+ground_light_range = 2.4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RouteIodine/Iodine_Easy3_Castleton"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="Cylinder002" parent="RouteIodine/Iodine_Easy3_Castleton" instance=ExtResource("25_4o3w1")]
+
+[node name="Iodine_Mild1_ValleyShelter" type="Area3D" parent="RouteIodine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134, 17.5, -208)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("23_6ek7f")
+auto_snap_to_ground = true
+glow_color = Color(0.46, 0.52, 1, 0.62)
+glow_halo_size = 0.9
+ground_light_energy = 0.55
+ground_light_range = 1.8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RouteIodine/Iodine_Mild1_ValleyShelter"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="Cylinder002" parent="RouteIodine/Iodine_Mild1_ValleyShelter" instance=ExtResource("25_4o3w1")]
+
+[node name="Iodine_Mild2_HighMoors" type="Area3D" parent="RouteIodine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -178, 18.8, -88)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("23_6ek7f")
+auto_snap_to_ground = true
+glow_color = Color(0.46, 0.52, 1, 0.62)
+glow_halo_size = 0.9
+ground_light_energy = 0.55
+ground_light_range = 1.8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RouteIodine/Iodine_Mild2_HighMoors"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="Cylinder002" parent="RouteIodine/Iodine_Mild2_HighMoors" instance=ExtResource("25_4o3w1")]
+
+[node name="Iodine_Mild3_DoveHoles" type="Area3D" parent="RouteIodine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -523, 17.5, 32)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("23_6ek7f")
+auto_snap_to_ground = true
+glow_color = Color(0.46, 0.52, 1, 0.62)
+glow_halo_size = 0.9
+ground_light_energy = 0.55
+ground_light_range = 1.8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RouteIodine/Iodine_Mild3_DoveHoles"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="Cylinder002" parent="RouteIodine/Iodine_Mild3_DoveHoles" instance=ExtResource("25_4o3w1")]
 
 [connection signal="finished" from="AmbiencePlayer" to="AmbiencePlayer" method="play"]
