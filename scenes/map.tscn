@@ -4889,4 +4889,54 @@ shape = SubResource("SphereShape3D_go1em")
 
 [node name="Cylinder002" parent="RouteIodine/Iodine_Mild3_DoveHoles" instance=ExtResource("25_4o3w1")]
 
+[node name="RouteWater" type="Node3D" parent="."]
+
+[node name="Water_Late1_WestRoad" type="Area3D" parent="RouteWater"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -514, 18.0, -38)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("21_mkblt")
+auto_snap_to_ground = true
+glow_color = Color(0.72, 0.9906667, 1, 0.6784314)
+glow_halo_size = 1.0
+ground_light_energy = 0.66
+ground_light_range = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RouteWater/Water_Late1_WestRoad"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="MeshInstance3D" parent="RouteWater/Water_Late1_WestRoad" instance=ExtResource("23_4o3w1")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, -0.34268188, 0)
+
+[node name="Water_Late2_DoveHoles" type="Area3D" parent="RouteWater"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -538, 18.5, 165)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("21_mkblt")
+auto_snap_to_ground = true
+glow_color = Color(0.72, 0.9906667, 1, 0.6784314)
+glow_halo_size = 1.0
+ground_light_energy = 0.66
+ground_light_range = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RouteWater/Water_Late2_DoveHoles"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="MeshInstance3D" parent="RouteWater/Water_Late2_DoveHoles" instance=ExtResource("23_4o3w1")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, -0.34268188, 0)
+
+[node name="Water_Late3_Fairfield" type="Area3D" parent="RouteWater"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -464, 19.0, 326)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("21_mkblt")
+auto_snap_to_ground = true
+glow_color = Color(0.72, 0.9906667, 1, 0.6784314)
+glow_halo_size = 1.0
+ground_light_energy = 0.66
+ground_light_range = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RouteWater/Water_Late3_Fairfield"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="MeshInstance3D" parent="RouteWater/Water_Late3_Fairfield" instance=ExtResource("23_4o3w1")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, -0.34268188, 0)
+
 [connection signal="finished" from="AmbiencePlayer" to="AmbiencePlayer" method="play"]
