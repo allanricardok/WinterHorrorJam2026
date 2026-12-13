@@ -27,13 +27,13 @@ signal time_expired()
 ## Midday Sickly Ochre (#8C7E5A) & Ash Grey (#4A4E52)
 @export var day_ambient_color: Color = Color(0.549, 0.494, 0.353, 1.0)
 @export var day_fog_color: Color = Color(0.290, 0.306, 0.322, 1.0)
-@export var day_ambient_energy: float = 3.2
+@export var day_ambient_energy: float = 3.4
 @export var day_fog_density: float = 0.032
 
 ## Night Cold Slate (#263038) -> soot-stained blackout
-@export var night_ambient_color: Color = Color(0.075, 0.095, 0.118, 1.0)
+@export var night_ambient_color: Color = Color(0.2, 0.1, 0.1, 1.0)
 @export var night_fog_color: Color = Color(0.035, 0.042, 0.052, 1.0)
-@export var night_ambient_energy: float = 0.95
+@export var night_ambient_energy: float = 2
 @export var night_fog_density: float = 0.055
 
 var elapsed_seconds: float = 0.0

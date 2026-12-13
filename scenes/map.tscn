@@ -1,4 +1,4 @@
-[gd_scene load_steps=186 format=4 uid="uid://twy6pnt6ct6l"]
+[gd_scene load_steps=185 format=4 uid="uid://twy6pnt6ct6l"]
 
 [ext_resource type="Script" uid="uid://j1gptcxv6ava" path="res://scripts/HeightMapTerrain.gd" id="1_gldc4"]
 [ext_resource type="Texture2D" uid="uid://bmxaxuofmqvbk" path="res://assets/Gemini_Generated_Image_6abycm6abycm6aby.jpeg" id="2_0cso3"]
@@ -31,17 +31,17 @@
 [ext_resource type="ArrayMesh" uid="uid://dc5jvdlddb0df" path="res://DownloadedAssets/assets/retro_nature_pack/models/OBJ/trees/tree01_winter.obj" id="27_fq663"]
 [ext_resource type="Texture2D" uid="uid://cerro1k46owy5" path="res://DownloadedAssets/assets/retro_nature_pack/textures/trees/tree01_winter.png" id="28_mniao"]
 [ext_resource type="AudioStream" uid="uid://b4y7edyvc7xah" path="res://DownloadedAssets/assets/audio/ambience.wav" id="29_amb01"]
-[ext_resource type="Script" path="res://scripts/survival/TimeController.gd" id="30_time01"]
-[ext_resource type="Script" path="res://scripts/survival/EndingEvaluator.gd" id="31_end01"]
-[ext_resource type="Script" path="res://scripts/survival/ColdOpenIntro.gd" id="32_cold01"]
+[ext_resource type="Script" uid="uid://clln2oygmdufv" path="res://scripts/survival/TimeController.gd" id="30_time01"]
+[ext_resource type="Script" uid="uid://bk6vh4sftetqq" path="res://scripts/survival/EndingEvaluator.gd" id="31_end01"]
+[ext_resource type="Script" uid="uid://v2xhv1t2jr78" path="res://scripts/survival/ColdOpenIntro.gd" id="32_cold01"]
 [ext_resource type="PackedScene" path="res://scenes/objects/BuxtonBarn.tscn" id="33_barn01"]
 [ext_resource type="PackedScene" path="res://scenes/objects/DrystoneShelter.tscn" id="34_shel01"]
 [ext_resource type="PackedScene" path="res://scenes/objects/ContaminatedPool.tscn" id="35_pool01"]
 [ext_resource type="PackedScene" path="res://scenes/objects/SilentSurvivor.tscn" id="36_surv01"]
-[ext_resource type="Script" path="res://scripts/survival/LandmarkTrigger.gd" id="37_land01"]
+[ext_resource type="Script" uid="uid://5oy87xhdbxhd" path="res://scripts/survival/LandmarkTrigger.gd" id="37_land01"]
 [ext_resource type="PackedScene" path="res://scenes/objects/CorpseProne.tscn" id="38_corp01"]
 [ext_resource type="PackedScene" path="res://scenes/objects/CorpseSeated.tscn" id="39_corp02"]
-[ext_resource type="PackedScene" path="res://scenes/objects/RoadSign.tscn" id="40_sign01"]
+[ext_resource type="PackedScene" uid="uid://wkgv5dyqppd4" path="res://scenes/objects/RoadSign.tscn" id="40_sign01"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_2lpho"]
 
@@ -2046,11 +2046,8 @@ albedo_texture = ExtResource("28_mniao")
 transparency = 1
 albedo_texture = ExtResource("28_mniao")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_buxton_barn"]
-size = Vector3(12, 6, 12)
-
 [sub_resource type="SphereShape3D" id="SphereShape3D_landmark"]
-radius = 28.0
+radius = 40.0
 
 [node name="Map" type="Node3D"]
 
@@ -2166,6 +2163,11 @@ debug_color = Color(0, 1.777, 2.074, 1)
 
 [node name="CollisionShape3D18" type="CollisionShape3D" parent="InvisibleWalls/StaticBody3D"]
 transform = Transform3D(0.0015880764, 0, 0.99999875, 0, 1, 0, -0.99999875, 0, 0.0015880764, -922.12103, 29.69318, 331.35577)
+shape = SubResource("BoxShape3D_2cfcp")
+debug_color = Color(0, 1.777, 2.074, 1)
+
+[node name="CollisionShape3D23" type="CollisionShape3D" parent="InvisibleWalls/StaticBody3D"]
+transform = Transform3D(0.9953778, 0, -0.09603662, 0, 1, 0, 0.09603662, 0, 0.9953778, -891.5256, 29.69318, 459.40906)
 shape = SubResource("BoxShape3D_2cfcp")
 debug_color = Color(0, 1.777, 2.074, 1)
 
@@ -3276,7 +3278,7 @@ mesh = SubResource("ArrayMesh_obawj")
 skeleton = NodePath("")
 
 [node name="Cube_035_Material_001_2" type="MeshInstance3D" parent="Sheffield2/casebre"]
-transform = Transform3D(0.16336036, -0.98656636, -1.6073199e-07, 0.98656636, 0.16336036, -1.3630583e-07, 1.6073196e-07, -1.3630583e-07, 0.9999992, 11.958633, -70.88506, 0.056738615)
+transform = Transform3D(0.75008786, -0.6613379, -1.0774562e-07, 0.6613379, 0.75008786, -4.071577e-08, 1.0774552e-07, -4.0715786e-08, 0.999999, 4.6023865, -106.015015, 0.6157353)
 mesh = SubResource("ArrayMesh_obawj")
 skeleton = NodePath("")
 
@@ -3958,6 +3960,974 @@ transform = Transform3D(-307.92096, -67.293785, -185.50146, 2.3227782, 342.54178
 mesh = SubResource("ArrayMesh_s8nu7")
 skeleton = NodePath("")
 
+[node name="Sheffield3" type="Node3D" parent="."]
+transform = Transform3D(0.04076498, -6.4286277e-18, -0.028951965, 0, 0.049999993, -1.1102229e-17, 0.028951965, 9.051644e-18, 0.04076498, -187.24373, 17.474712, -13.744675)
+
+[node name="sobrado5" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-13.943169, -99.02318, -1.6132912e-05, 6.595689e-13, -1.6292059e-05, 99.99997, -99.02318, 13.943169, 2.2716345e-06, 1298.8414, 82.0578, 113.39746)
+
+[node name="Cube_001_Material_003_0" type="MeshInstance3D" parent="Sheffield3/sobrado5"]
+mesh = SubResource("ArrayMesh_fc5jf")
+skeleton = NodePath("")
+
+[node name="Cube" type="Node3D" parent="Sheffield3/sobrado5"]
+transform = Transform3D(1, 0, 0, 0, 1, 2.646978e-23, 0, -2.646978e-23, 1, -0.17523336, 2.624289, -0.0058330297)
+
+[node name="Cube_Material_001_0" type="MeshInstance3D" parent="Sheffield3/sobrado5/Cube"]
+mesh = SubResource("ArrayMesh_i60aw")
+skeleton = NodePath("")
+
+[node name="Cube_002" type="Node3D" parent="Sheffield3/sobrado5"]
+transform = Transform3D(1, 0, 0, 0, 1, 2.646978e-23, 0, -2.646978e-23, 1, -0.29159498, -0.074248314, 0.61917704)
+
+[node name="Cube_002_Material_001_0" type="MeshInstance3D" parent="Sheffield3/sobrado5/Cube_002"]
+mesh = SubResource("ArrayMesh_0xcog")
+skeleton = NodePath("")
+
+[node name="Cube_003" type="Node3D" parent="Sheffield3/sobrado5"]
+transform = Transform3D(1, 0, 0, 0, 1, 2.646978e-23, 0, -2.646978e-23, 1, -0.29159498, 0.33353138, 1.3163369)
+
+[node name="Cube_003_Material_003_0" type="MeshInstance3D" parent="Sheffield3/sobrado5/Cube_003"]
+mesh = SubResource("ArrayMesh_wttyr")
+skeleton = NodePath("")
+
+[node name="Cube_004" type="Node3D" parent="Sheffield3/sobrado5"]
+transform = Transform3D(1, 0, 0, 0, 1, 2.646978e-23, 0, -2.646978e-23, 1, -0.29159498, 2.1978526, 1.3163369)
+
+[node name="Cube_004_Material_002_0" type="MeshInstance3D" parent="Sheffield3/sobrado5/Cube_004"]
+mesh = SubResource("ArrayMesh_n2wl2")
+skeleton = NodePath("")
+
+[node name="sobrado4" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(50.726772, -86.17883, -1.4040313e-05, -4.1229735e-14, -1.6292055e-05, 99.99994, -86.17883, -50.726772, -8.264442e-06, -368.55615, 35.40088, -1189.4945)
+
+[node name="Cube_005_Material_003_0" type="MeshInstance3D" parent="Sheffield3/sobrado4"]
+mesh = SubResource("ArrayMesh_tg0l5")
+skeleton = NodePath("")
+
+[node name="Cube_006" type="Node3D" parent="Sheffield3/sobrado4"]
+transform = Transform3D(1, 0, 0, 0, 1, 2.646978e-23, 0, -2.646978e-23, 1, 0.16995716, 0.15163803, 0.8945669)
+
+[node name="Cube_006_Material_001_0" type="MeshInstance3D" parent="Sheffield3/sobrado4/Cube_006"]
+mesh = SubResource("ArrayMesh_noa1c")
+skeleton = NodePath("")
+
+[node name="sobrado3" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(56.034966, 82.82561, 1.3494004e-05, -5.815885e-13, -1.6292066e-05, 99.99999, 82.82561, -56.034966, -9.129254e-06, -2758.6138, 61.49341, -3085.2314)
+
+[node name="Cube_007_Material_002_0" type="MeshInstance3D" parent="Sheffield3/sobrado3"]
+mesh = SubResource("ArrayMesh_g1k1e")
+skeleton = NodePath("")
+
+[node name="Cube_008" type="Node3D" parent="Sheffield3/sobrado3"]
+transform = Transform3D(1, 0, 0, 0, 1, 2.646978e-23, 0, -2.646978e-23, 1, -0.11636162, -0.41511726, 1.0375683)
+
+[node name="Cube_008_Material_002_0" type="MeshInstance3D" parent="Sheffield3/sobrado3/Cube_008"]
+mesh = SubResource("ArrayMesh_ksdp7")
+skeleton = NodePath("")
+
+[node name="sobrado2" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-55.18789, 83.392395, -6.29595e-06, -1.856184e-14, 7.549784e-06, 99.99997, 83.392395, 55.18789, -4.1665685e-06, -2496.6262, 128.54602, -2997.8767)
+
+[node name="Cube_009_Material_001_0" type="MeshInstance3D" parent="Sheffield3/sobrado2"]
+mesh = SubResource("ArrayMesh_8oi0w")
+skeleton = NodePath("")
+
+[node name="Cube_010" type="Node3D" parent="Sheffield3/sobrado2"]
+transform = Transform3D(1, -2.646978e-23, -1.5777218e-30, 2.646978e-23, 1, 1.323489e-23, 1.5777218e-30, -1.323489e-23, 1, 1.6391277e-07, 2.3841858e-07, 1.3101705)
+
+[node name="Cube_010_Material_002_0" type="MeshInstance3D" parent="Sheffield3/sobrado2/Cube_010"]
+mesh = SubResource("ArrayMesh_0i8rx")
+skeleton = NodePath("")
+
+[node name="sobrado6" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(97.33031, 22.952358, -1.7328539e-06, -2.3168864e-13, 7.549788e-06, 99.99999, 22.952358, -97.33031, 7.3482306e-06, -3491.739, -11.526459, -1897.9517)
+
+[node name="Cube_009_Material_001_0" type="MeshInstance3D" parent="Sheffield3/sobrado6"]
+mesh = SubResource("ArrayMesh_8oi0w")
+skeleton = NodePath("")
+
+[node name="Cube_010" type="Node3D" parent="Sheffield3/sobrado6"]
+transform = Transform3D(1, -2.646978e-23, -1.5777218e-30, 2.646978e-23, 1, 1.323489e-23, 1.5777218e-30, -1.323489e-23, 1, 1.6391277e-07, 2.3841858e-07, 1.3101705)
+
+[node name="Cube_010_Material_002_0" type="MeshInstance3D" parent="Sheffield3/sobrado6/Cube_010"]
+mesh = SubResource("ArrayMesh_0i8rx")
+skeleton = NodePath("")
+
+[node name="sobrado7" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(53.39388, 84.5523, -6.383519e-06, 1.2012831e-13, 7.5497837e-06, 99.999954, 84.5523, -53.39388, 4.031124e-06, -7080.7803, 52.76126, -2009.4666)
+
+[node name="Cube_009_Material_001_0" type="MeshInstance3D" parent="Sheffield3/sobrado7"]
+mesh = SubResource("ArrayMesh_8oi0w")
+skeleton = NodePath("")
+
+[node name="Cube_010" type="Node3D" parent="Sheffield3/sobrado7"]
+transform = Transform3D(1, -2.646978e-23, -1.5777218e-30, 2.646978e-23, 1, 1.323489e-23, 1.5777218e-30, -1.323489e-23, 1, 1.6391277e-07, 2.3841858e-07, 1.3101705)
+
+[node name="Cube_010_Material_002_0" type="MeshInstance3D" parent="Sheffield3/sobrado7/Cube_010"]
+mesh = SubResource("ArrayMesh_0i8rx")
+skeleton = NodePath("")
+
+[node name="sobrado8" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-86.4827, -50.20697, 3.7905188e-06, -1.1103274e-13, 7.5497837e-06, 99.999954, -50.20697, 86.4827, -6.529259e-06, -4458.8057, 52.76126, -810.6472)
+
+[node name="Cube_009_Material_001_0" type="MeshInstance3D" parent="Sheffield3/sobrado8"]
+mesh = SubResource("ArrayMesh_8oi0w")
+skeleton = NodePath("")
+
+[node name="Cube_010" type="Node3D" parent="Sheffield3/sobrado8"]
+transform = Transform3D(1, -2.646978e-23, -1.5777218e-30, 2.646978e-23, 1, 1.323489e-23, 1.5777218e-30, -1.323489e-23, 1, 1.6391277e-07, 2.3841858e-07, 1.3101705)
+
+[node name="Cube_010_Material_002_0" type="MeshInstance3D" parent="Sheffield3/sobrado8/Cube_010"]
+mesh = SubResource("ArrayMesh_0i8rx")
+skeleton = NodePath("")
+
+[node name="sobrado9" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(93.115746, 36.461708, -2.752781e-06, -2.033242e-13, 7.549782e-06, 99.99994, 36.461708, -93.115746, 7.0300403e-06, -5915.794, 52.76117, 877.71436)
+
+[node name="Cube_009_Material_001_0" type="MeshInstance3D" parent="Sheffield3/sobrado9"]
+mesh = SubResource("ArrayMesh_8oi0w")
+skeleton = NodePath("")
+
+[node name="Cube_010" type="Node3D" parent="Sheffield3/sobrado9"]
+transform = Transform3D(1, -2.646978e-23, -1.5777218e-30, 2.646978e-23, 1, 1.323489e-23, 1.5777218e-30, -1.323489e-23, 1, 1.6391277e-07, 2.3841858e-07, 1.3101705)
+
+[node name="Cube_010_Material_002_0" type="MeshInstance3D" parent="Sheffield3/sobrado9/Cube_010"]
+mesh = SubResource("ArrayMesh_0i8rx")
+skeleton = NodePath("")
+
+[node name="sobrado" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(100, 2.2888184e-05, 1.8189894e-12, 5.0821977e-21, -1.6292068e-05, 99.99999, 2.2888184e-05, -100, -1.6292068e-05, -1149.915, 97.477325, -839.8496)
+
+[node name="Cube_011_Material_001_0" type="MeshInstance3D" parent="Sheffield3/sobrado"]
+transform = Transform3D(0.41474086, -0.9099399, -1.4824803e-07, 0.9099399, 0.41474086, -9.535088e-08, 1.4824795e-07, -9.535092e-08, 1.0000001, -39.887104, -14.303825, -0.1256752)
+mesh = SubResource("ArrayMesh_xbe48")
+skeleton = NodePath("")
+
+[node name="Predio4" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(49.695827, 86.77742, -6.551515e-06, -9.226478e-14, 7.549779e-06, 99.999954, 86.77742, -49.695827, 3.7519308e-06, -5339.994, 104.240234, -1914.1602)
+
+[node name="Cube_016_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Predio4"]
+mesh = SubResource("ArrayMesh_yfqcp")
+skeleton = NodePath("")
+
+[node name="Cube_015" type="Node3D" parent="Sheffield3/Predio4"]
+transform = Transform3D(1, -2.646978e-23, -1.5777218e-30, 2.646978e-23, 1, 1.323489e-23, 1.5777218e-30, -1.323489e-23, 1, -0.17523336, 2.624289, -0.0058330297)
+
+[node name="Cube_015_Material_001_0" type="MeshInstance3D" parent="Sheffield3/Predio4/Cube_015"]
+mesh = SubResource("ArrayMesh_upxq1")
+skeleton = NodePath("")
+
+[node name="Cube_017" type="Node3D" parent="Sheffield3/Predio4"]
+transform = Transform3D(1, -2.646978e-23, -1.5777218e-30, 2.646978e-23, 1, 1.323489e-23, 1.5777218e-30, -1.323489e-23, 1, -0.29159498, -0.07424836, 0.61917704)
+
+[node name="Cube_017_Material_001_0" type="MeshInstance3D" parent="Sheffield3/Predio4/Cube_017"]
+mesh = SubResource("ArrayMesh_nilqm")
+skeleton = NodePath("")
+
+[node name="Cube_018" type="Node3D" parent="Sheffield3/Predio4"]
+transform = Transform3D(1, -2.646978e-23, -1.5777218e-30, 2.646978e-23, 1, 1.323489e-23, 1.5777218e-30, -1.323489e-23, 1, -0.29159498, 0.33353132, 1.3163369)
+
+[node name="Cube_018_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Predio4/Cube_018"]
+mesh = SubResource("ArrayMesh_p4wi6")
+skeleton = NodePath("")
+
+[node name="Cube_019" type="Node3D" parent="Sheffield3/Predio4"]
+transform = Transform3D(1, -2.646978e-23, -1.5777218e-30, 2.646978e-23, 1, 1.323489e-23, 1.5777218e-30, -1.323489e-23, 1, -0.29159498, 2.1978526, 1.3163369)
+
+[node name="Cube_019_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Predio4/Cube_019"]
+mesh = SubResource("ArrayMesh_enl8l")
+skeleton = NodePath("")
+
+[node name="Predio Quadrado" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-0.14135376, 0.0651809, 0.98781085, 0.00148707, 0.9978423, -0.06563008, -0.9899578, -0.0078081097, -0.14114556, 2868.1587, -59.66162, -216.7207)
+
+[node name="Cube_020" type="Node3D" parent="Sheffield3/Predio Quadrado"]
+transform = Transform3D(-100, -1.509958e-05, 1.1522331e-12, 1.2246466e-14, 7.54979e-06, 100, -1.509958e-05, 100, -7.54979e-06, 695.96387, 70.95764, -227.39063)
+
+[node name="Cube_020_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Predio Quadrado/Cube_020"]
+mesh = SubResource("ArrayMesh_uid4j")
+skeleton = NodePath("")
+
+[node name="Cube_021" type="Node3D" parent="Sheffield3/Predio Quadrado"]
+transform = Transform3D(-100, -1.509958e-05, 1.1522331e-12, 1.2246466e-14, 7.54979e-06, 100, -1.509958e-05, 100, -7.54979e-06, 695.96387, 70.95764, -523.48926)
+
+[node name="Cube_021_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Predio Quadrado/Cube_021"]
+mesh = SubResource("ArrayMesh_horjo")
+skeleton = NodePath("")
+
+[node name="Cube_022" type="Node3D" parent="Sheffield3/Predio Quadrado"]
+transform = Transform3D(-100, -1.509958e-05, 1.1522331e-12, 1.2246466e-14, 7.54979e-06, 100, -1.509958e-05, 100, -7.54979e-06, 740.11914, 211.26505, -227.39063)
+
+[node name="Cube_022_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Predio Quadrado/Cube_022"]
+mesh = SubResource("ArrayMesh_emwff")
+skeleton = NodePath("")
+
+[node name="Cube_023" type="Node3D" parent="Sheffield3/Predio Quadrado"]
+transform = Transform3D(-100, -1.509958e-05, 1.1522331e-12, 1.2246466e-14, 7.54979e-06, 100, -1.509958e-05, 100, -7.54979e-06, 740.11914, 211.26505, -528.1455)
+
+[node name="Cube_023_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Predio Quadrado/Cube_023"]
+mesh = SubResource("ArrayMesh_hnedy")
+skeleton = NodePath("")
+
+[node name="Predio3" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-75.20355, 65.91225, -4.9762325e-06, -4.187467e-14, 7.549782e-06, 99.99997, 65.91225, 75.20355, -5.677709e-06, -1477.6028, 78.7912, -2218.011)
+
+[node name="Cube_027_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Predio3"]
+mesh = SubResource("ArrayMesh_cyt76")
+skeleton = NodePath("")
+
+[node name="Cube_026" type="Node3D" parent="Sheffield3/Predio3"]
+transform = Transform3D(1, -2.646978e-23, -1.5777218e-30, 2.646978e-23, 1, 1.323489e-23, 1.5777218e-30, -1.323489e-23, 1, -0.17523327, 2.624289, -0.0058330297)
+
+[node name="Cube_026_Material_001_0" type="MeshInstance3D" parent="Sheffield3/Predio3/Cube_026"]
+mesh = SubResource("ArrayMesh_ra23b")
+skeleton = NodePath("")
+
+[node name="Cube_028" type="Node3D" parent="Sheffield3/Predio3"]
+transform = Transform3D(1, -2.646978e-23, -1.5777218e-30, 2.646978e-23, 1, 1.323489e-23, 1.5777218e-30, -1.323489e-23, 1, -0.29159495, -0.074248314, 0.61917704)
+
+[node name="Cube_028_Material_001_0" type="MeshInstance3D" parent="Sheffield3/Predio3/Cube_028"]
+mesh = SubResource("ArrayMesh_e313k")
+skeleton = NodePath("")
+
+[node name="Cube_029" type="Node3D" parent="Sheffield3/Predio3"]
+transform = Transform3D(1, -2.646978e-23, -1.5777218e-30, 2.646978e-23, 1, 1.323489e-23, 1.5777218e-30, -1.323489e-23, 1, -0.291595, 0.33353138, 1.3163369)
+
+[node name="Cube_029_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Predio3/Cube_029"]
+mesh = SubResource("ArrayMesh_fmgh0")
+skeleton = NodePath("")
+
+[node name="Cube_030" type="Node3D" parent="Sheffield3/Predio3"]
+transform = Transform3D(1, -2.646978e-23, -1.5777218e-30, 2.646978e-23, 1, 1.323489e-23, 1.5777218e-30, -1.323489e-23, 1, -0.29159483, 2.1978526, 1.3163369)
+
+[node name="Cube_030_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Predio3/Cube_030"]
+mesh = SubResource("ArrayMesh_eg3y6")
+skeleton = NodePath("")
+
+[node name="Casa6" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(56.426064, 82.559616, -6.233079e-06, 5.2666394e-14, 7.5497837e-06, 99.999954, 82.559616, -56.426064, 4.2600514e-06, -5222.8916, 65.19534, -3755.3752)
+
+[node name="Cube_031_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Casa6"]
+mesh = SubResource("ArrayMesh_0bc1v")
+skeleton = NodePath("")
+
+[node name="Casa12" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(10.199352, 99.47848, -7.510419e-06, 3.4334484e-14, 7.5497865e-06, 99.999985, 99.47848, -10.199352, 7.7003074e-07, -8447.2, 77.58609, -2800.5295)
+
+[node name="Cube_031_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Casa12"]
+mesh = SubResource("ArrayMesh_0bc1v")
+skeleton = NodePath("")
+
+[node name="Casa9" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(65.04566, -75.95434, 5.7343896e-06, -7.1092864e-15, 7.5497837e-06, 100, -75.95434, -65.04566, 4.91081e-06, 2574.3594, 19.307617, 406.72217)
+
+[node name="Cube_031_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Casa9"]
+transform = Transform3D(0.54613125, -0.8376998, 6.324453e-08, 0.8376998, 0.54613125, 3.426611e-08, -6.3244514e-08, 3.4266098e-08, 1, 2.649767, 1.6660156, -2.3841858e-07)
+mesh = SubResource("ArrayMesh_0bc1v")
+skeleton = NodePath("")
+
+[node name="casebre" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-59.306805, 80.51526, 1.3117593e-05, 4.4820606e-14, -1.6292062e-05, 99.99999, 80.51526, 59.306805, 9.662298e-06, 1949.0137, 18.019012, -1722.8438)
+
+[node name="Cube_035_Material_001_0" type="MeshInstance3D" parent="Sheffield3/casebre"]
+mesh = SubResource("ArrayMesh_obawj")
+skeleton = NodePath("")
+
+[node name="Cube_035_Material_001_1" type="MeshInstance3D" parent="Sheffield3/casebre"]
+transform = Transform3D(0.90655833, -0.42208025, -6.876558e-08, 0.42208025, 0.90655833, -1.5223542e-08, 6.876556e-08, -1.5223584e-08, 0.99999964, 34.419285, -79.55233, 0.13981605)
+mesh = SubResource("ArrayMesh_obawj")
+skeleton = NodePath("")
+
+[node name="Cube_035_Material_001_2" type="MeshInstance3D" parent="Sheffield3/casebre"]
+transform = Transform3D(0.16336036, -0.98656636, -1.6073199e-07, 0.98656636, 0.16336036, -1.3630583e-07, 1.6073196e-07, -1.3630583e-07, 0.9999992, 11.958633, -70.88506, 0.056738615)
+mesh = SubResource("ArrayMesh_obawj")
+skeleton = NodePath("")
+
+[node name="Cube_035_Material_001_3" type="MeshInstance3D" parent="Sheffield3/casebre"]
+transform = Transform3D(0.47599256, -0.87944907, -1.4328042e-07, 0.87944907, 0.47599256, -8.5371546e-08, 1.4328032e-07, -8.537155e-08, 0.99999887, 56.12406, -37.24151, -0.49745917)
+mesh = SubResource("ArrayMesh_obawj")
+skeleton = NodePath("")
+
+[node name="Cube_035_Material_001_4" type="MeshInstance3D" parent="Sheffield3/casebre"]
+transform = Transform3D(-0.9250901, -0.37974685, -6.186848e-08, 0.37974685, -0.9250901, -3.1363663e-07, 6.18685e-08, -3.1363686e-07, 0.9999987, 82.84396, -35.6641, -0.22711325)
+mesh = SubResource("ArrayMesh_obawj")
+skeleton = NodePath("")
+
+[node name="Cube_035_Material_001_5" type="MeshInstance3D" parent="Sheffield3/casebre"]
+transform = Transform3D(-0.8858713, -0.46392974, -7.5583635e-08, 0.46392974, -0.8858713, -3.0724712e-07, 7.55836e-08, -3.0724726e-07, 0.9999982, 88.46719, -40.41587, 0.05488634)
+mesh = SubResource("ArrayMesh_obawj")
+skeleton = NodePath("")
+
+[node name="Casa5" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-99.09529, -13.42112, -2.1865771e-06, 4.6306817e-13, -1.6292059e-05, 99.99997, -13.42112, 99.09529, 1.6144666e-05, 857.9241, 92.66699, -816.1869)
+
+[node name="Cube_034_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Casa5"]
+mesh = SubResource("ArrayMesh_4kcox")
+skeleton = NodePath("")
+
+[node name="Cube_035" type="Node3D" parent="Sheffield3/Casa5"]
+transform = Transform3D(1, -1.323489e-23, 1e-45, 1.323489e-23, 1, -5.51342e-23, 0, 5.51342e-23, 1, -0.29159546, -0.074248314, 0.61917704)
+
+[node name="Cube_035_Material_001_0" type="MeshInstance3D" parent="Sheffield3/Casa5/Cube_035"]
+mesh = SubResource("ArrayMesh_obawj")
+skeleton = NodePath("")
+
+[node name="Casa7" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(43.93281, -89.83266, -1.463559e-05, 3.4661103e-13, -1.629206e-05, 99.999985, -89.83266, -43.93281, -7.157558e-06, 307.27563, 58.34674, -911.3323)
+
+[node name="Cube_034_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Casa7"]
+transform = Transform3D(0.99999994, 2.9802322e-08, 7.1054274e-15, -2.9802322e-08, 0.99999994, 1.4210855e-14, 0, 7.1054274e-15, 0.9999998, -0.17010498, -0.015380859, 0)
+mesh = SubResource("ArrayMesh_4kcox")
+skeleton = NodePath("")
+
+[node name="Cube_035" type="Node3D" parent="Sheffield3/Casa7"]
+transform = Transform3D(1, -1.323489e-23, 1e-45, 1.323489e-23, 1, -5.51342e-23, 0, 5.51342e-23, 1, -0.29159546, -0.074248314, 0.61917704)
+
+[node name="Cube_035_Material_001_0" type="MeshInstance3D" parent="Sheffield3/Casa7/Cube_035"]
+mesh = SubResource("ArrayMesh_obawj")
+skeleton = NodePath("")
+
+[node name="Casa8" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(74.56509, -66.63368, -1.0855998e-05, 7.6926063e-13, -1.6292053e-05, 99.99992, -66.63368, -74.56509, -1.2148188e-05, -896.1052, 39.7623, -1625.6522)
+
+[node name="Cube_034_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Casa8"]
+mesh = SubResource("ArrayMesh_4kcox")
+skeleton = NodePath("")
+
+[node name="Cube_035" type="Node3D" parent="Sheffield3/Casa8"]
+transform = Transform3D(1, -1.323489e-23, 1e-45, 1.323489e-23, 1, -5.51342e-23, 0, 5.51342e-23, 1, -0.29159546, -0.074248314, 0.61917704)
+
+[node name="Cube_035_Material_001_0" type="MeshInstance3D" parent="Sheffield3/Casa8/Cube_035"]
+mesh = SubResource("ArrayMesh_obawj")
+skeleton = NodePath("")
+
+[node name="Casa4" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(18.7976, 98.21736, -7.4152063e-06, 1.6637276e-13, 7.5497865e-06, 99.99997, 98.21736, -18.7976, 1.4191808e-06, -5615.8643, 49.752075, -1226.2563)
+
+[node name="Cube_040_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Casa4"]
+mesh = SubResource("ArrayMesh_v22v4")
+skeleton = NodePath("")
+
+[node name="Casa13" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-99.884056, -4.814049, 3.6344886e-07, 7.627839e-14, 7.5497846e-06, 99.99997, -4.814049, 99.884056, -7.5410408e-06, -7218.5244, 49.752075, -436.34277)
+
+[node name="Cube_040_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Casa13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 3.5527137e-15, 0, 1, 0, 0, -0.14219618)
+mesh = SubResource("ArrayMesh_v22v4")
+skeleton = NodePath("")
+
+[node name="Casa3" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(73.601456, 67.69652, 6.699639e-05, 5.3872345e-06, -0.0001048228, 99.99994, 67.69652, -73.601456, -8.0798185e-05, -7801.9814, 36.7359, -1505.4104)
+
+[node name="Cube_042_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Casa3"]
+mesh = SubResource("ArrayMesh_ye6kb")
+skeleton = NodePath("")
+
+[node name="Cube_043" type="Node3D" parent="Sheffield3/Casa3"]
+transform = Transform3D(1, 1e-45, -5.293956e-23, 0, 1, 3.3087225e-23, 5.293956e-23, -3.3087225e-23, 1, -0.116360664, -0.41511726, 1.0375683)
+
+[node name="Cube_043_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Casa3/Cube_043"]
+mesh = SubResource("ArrayMesh_57ob0")
+skeleton = NodePath("")
+
+[node name="Casa10" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-79.436104, 60.744522, 6.795362e-05, 5.3872504e-06, -0.00010482284, 99.999954, 60.744522, 79.436104, 7.99948e-05, -3659.5752, 52.413513, 1898.3992)
+
+[node name="Cube_042_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Casa10"]
+mesh = SubResource("ArrayMesh_ye6kb")
+skeleton = NodePath("")
+
+[node name="Cube_043" type="Node3D" parent="Sheffield3/Casa10"]
+transform = Transform3D(1, 1e-45, -5.293956e-23, 0, 1, 3.3087225e-23, 5.293956e-23, -3.3087225e-23, 1, -0.116360664, -0.41511726, 1.0375683)
+
+[node name="Cube_043_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Casa10/Cube_043"]
+mesh = SubResource("ArrayMesh_57ob0")
+skeleton = NodePath("")
+
+[node name="Casa2" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(74.09182, -67.159515, 1.3076438e-05, -5.167334e-13, 1.947071e-05, 99.99997, -67.159515, -74.09182, 1.4426214e-05, 4221.4004, 91.1445, -1538.6804)
+
+[node name="Cube_044_Material_001_0" type="MeshInstance3D" parent="Sheffield3/Casa2"]
+mesh = SubResource("ArrayMesh_n6qeg")
+skeleton = NodePath("")
+
+[node name="Casa11" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-99.86957, -5.105835, 9.941414e-07, -5.0295483e-13, 1.9470715e-05, 99.99999, -5.105835, 99.86957, -1.9445322e-05, -4175.532, 81.34943, 2406.327)
+
+[node name="Cube_044_Material_001_0" type="MeshInstance3D" parent="Sheffield3/Casa11"]
+transform = Transform3D(-0.69037735, 0.7234492, -1.4086076e-07, -0.7234492, -0.69037735, 3.2912854e-07, 1.4086073e-07, 3.2912862e-07, 1, 35.1932, -14.058586, -0.3338313)
+mesh = SubResource("ArrayMesh_n6qeg")
+skeleton = NodePath("")
+
+[node name="Casa1" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(41.766434, -90.86012, 6.8597496e-06, 5.551115e-15, 7.5497874e-06, 99.99999, -90.86012, -41.766434, 3.1532768e-06, 3638.6885, 16.77594, 401.79395)
+
+[node name="Cube_045_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Casa1"]
+transform = Transform3D(1.0000001, -2.9802322e-08, -1.7763568e-15, 2.9802322e-08, 1.0000001, -1.4654944e-14, 0, 1.3322676e-14, 1.0000001, -0.32566833, -0.9869385, -0.49188185)
+mesh = SubResource("ArrayMesh_0fty6")
+skeleton = NodePath("")
+
+[node name="Cube_046" type="Node3D" parent="Sheffield3/Casa1"]
+transform = Transform3D(1, 0, 0, 0, 1, 4.9630837e-24, 0, -4.9630837e-24, 1, 0.16995716, 0.15163755, 0.8945669)
+
+[node name="Cube_046_Material_001_0" type="MeshInstance3D" parent="Sheffield3/Casa1/Cube_046"]
+transform = Transform3D(0.99999994, -5.9604645e-07, 0.00062351045, -5.9604645e-07, 0.99999833, 0.0018894554, -0.0006235003, -0.0018894356, 0.99999815, 0, 0, -0.70131516)
+mesh = SubResource("ArrayMesh_ogqwq")
+skeleton = NodePath("")
+
+[node name="Predio longo" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-24.890297, -96.85284, -3.6695326e-06, 1.1061875e-06, -4.0730483e-06, 99.99994, -96.85284, 24.890297, 2.0851678e-06, -3658.7903, 90.901855, -2495.745)
+
+[node name="Cube_053_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Predio longo"]
+mesh = SubResource("ArrayMesh_q4avl")
+skeleton = NodePath("")
+
+[node name="Cube_052" type="Node3D" parent="Sheffield3/Predio longo"]
+transform = Transform3D(1, 0, -1.6543612e-24, 0, 1, 0, 1.6543612e-24, 0, 1, -0.17523289, 2.6242893, -0.0058330297)
+
+[node name="Cube_052_Material_001_0" type="MeshInstance3D" parent="Sheffield3/Predio longo/Cube_052"]
+mesh = SubResource("ArrayMesh_pg4xf")
+skeleton = NodePath("")
+
+[node name="Cube_054" type="Node3D" parent="Sheffield3/Predio longo"]
+transform = Transform3D(1, 0, -1.6543612e-24, 0, 1, 0, 1.6543612e-24, 0, 1, -0.29159546, -0.074248314, 0.6191771)
+
+[node name="Cube_054_Material_001_0" type="MeshInstance3D" parent="Sheffield3/Predio longo/Cube_054"]
+mesh = SubResource("ArrayMesh_i6itc")
+skeleton = NodePath("")
+
+[node name="Cube_055" type="Node3D" parent="Sheffield3/Predio longo"]
+transform = Transform3D(1, 0, -1.6543612e-24, 0, 1, 0, 1.6543612e-24, 0, 1, -0.29159546, 0.33353138, 1.3163369)
+
+[node name="Cube_055_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Predio longo/Cube_055"]
+mesh = SubResource("ArrayMesh_ro2i7")
+skeleton = NodePath("")
+
+[node name="Cube_056" type="Node3D" parent="Sheffield3/Predio longo"]
+transform = Transform3D(1, 0, -1.6543612e-24, 0, 1, 0, 1.6543612e-24, 0, 1, -0.2915945, 2.1978528, 1.3163369)
+
+[node name="Cube_056_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Predio longo/Cube_056"]
+mesh = SubResource("ArrayMesh_tbnkm")
+skeleton = NodePath("")
+
+[node name="Cube_057" type="Node3D" parent="Sheffield3/Predio longo"]
+transform = Transform3D(1, 0, -1.6543612e-24, 0, 1, 0, 1.6543612e-24, 0, 1, -0.29159546, 0.33353138, 2.0250483)
+
+[node name="Cube_057_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Predio longo/Cube_057"]
+mesh = SubResource("ArrayMesh_4k501")
+skeleton = NodePath("")
+
+[node name="Cube_058" type="Node3D" parent="Sheffield3/Predio longo"]
+transform = Transform3D(1, 0, -1.6543612e-24, 0, 1, 0, 1.6543612e-24, 0, 1, -0.2915945, 2.1978528, 2.038557)
+
+[node name="Cube_058_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Predio longo/Cube_058"]
+mesh = SubResource("ArrayMesh_1udnj")
+skeleton = NodePath("")
+
+[node name="Predio topo" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(140.14377, 27.132992, 7.4175455e-07, 4.4609718e-07, -6.2064846e-06, 142.74619, 27.132992, -140.14377, -6.1781316e-06, -8223.81, 299.96802, -576.7903)
+
+[node name="Cube_059_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Predio topo"]
+mesh = SubResource("ArrayMesh_ycwf4")
+skeleton = NodePath("")
+
+[node name="Cube_060" type="Node3D" parent="Sheffield3/Predio topo"]
+transform = Transform3D(0.9999999, -7.450581e-09, -9.860762e-32, 7.450581e-09, 0.9999999, 1.3234891e-23, 0, -1.323489e-23, 0.99999994, -0.29159355, -0.074248314, 0.61917734)
+
+[node name="Cube_060_Material_001_0" type="MeshInstance3D" parent="Sheffield3/Predio topo/Cube_060"]
+mesh = SubResource("ArrayMesh_0bfpv")
+skeleton = NodePath("")
+
+[node name="Predio base" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(81.71939, -117.04027, -5.344198e-06, 4.4609723e-07, -6.206487e-06, 142.74615, -117.04027, -81.71939, -3.1873299e-06, -5954.1045, 91.90192, 689.522)
+
+[node name="Cube_061_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Predio base"]
+transform = Transform3D(0.4061945, 0.91378653, 4.158639e-08, -0.91378653, 0.4061945, -2.2962478e-08, -3.787499e-08, -2.867386e-08, 0.9999997, -1.8290405, 18.115452, 0.19805408)
+mesh = SubResource("ArrayMesh_3y2es")
+skeleton = NodePath("")
+
+[node name="Predio topo2" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(32.49526, -138.99834, -6.1450874e-06, 4.460978e-07, -6.2064864e-06, 142.74614, -138.99834, -32.49526, -9.784821e-07, 4546.674, 222.73969, -524.24023)
+
+[node name="Cube_059_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Predio topo2"]
+transform = Transform3D(0.83557737, -0.54937303, -2.3372444e-08, 0.54937303, 0.83557737, -8.865807e-09, 2.4400121e-08, -5.432118e-09, 1.0000001, 0, 0, 0)
+mesh = SubResource("ArrayMesh_ycwf4")
+skeleton = NodePath("")
+
+[node name="Cube_060" type="Node3D" parent="Sheffield3/Predio topo2"]
+transform = Transform3D(0.9999999, -7.450581e-09, -9.860762e-32, 7.450581e-09, 0.9999999, 1.3234891e-23, 0, -1.323489e-23, 0.99999994, -0.29159355, -0.074248314, 0.61917734)
+
+[node name="Cube_060_Material_001_0" type="MeshInstance3D" parent="Sheffield3/Predio topo2/Cube_060"]
+mesh = SubResource("ArrayMesh_0bfpv")
+skeleton = NodePath("")
+
+[node name="Predio base2" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(137.61609, 37.92487, 1.2188766e-06, 4.4609774e-07, -6.2064864e-06, 142.74615, 37.92487, -137.61609, -6.1019564e-06, 4546.674, 42.944702, -524.24023)
+
+[node name="Cube_061_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Predio base2"]
+mesh = SubResource("ArrayMesh_3y2es")
+skeleton = NodePath("")
+
+[node name="Poste3" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-25.323126, 31.243374, -2.2583688e-05, -5.575211e-06, 2.0233356e-05, 38.97021, 58.173237, 13.600418, -6.0959746e-06, -2102.1956, 15.649139, -2665.928)
+
+[node name="Cube_012_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Poste3"]
+mesh = SubResource("ArrayMesh_hhn25")
+skeleton = NodePath("")
+
+[node name="Poste1" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-63.15405, 3.264717, 1.6320507e-07, -2.8750383e-13, -1.4894742e-06, 38.9702, 6.078682, 33.918465, 1.6956062e-06, -2531.4436, 15.649139, -2110.0413)
+
+[node name="Cube_062_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Poste1"]
+mesh = SubResource("ArrayMesh_2pkad")
+skeleton = NodePath("")
+
+[node name="Poste" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(20.955278, -32.16294, -3.6260726e-06, -5.328841e-06, -4.360587e-06, 38.970173, -59.885395, -11.254568, -4.7365734e-06, -2960.264, 15.649139, -1276.0247)
+
+[node name="Cube_066_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Poste"]
+transform = Transform3D(1.0000001, -2.9802322e-08, -5.3290705e-15, 5.9604645e-08, 1, -7.1054274e-15, 1.7763568e-15, -8.881784e-16, 1.0000001, 0.79515076, 0.88046265, 0)
+mesh = SubResource("ArrayMesh_dsxu0")
+skeleton = NodePath("")
+
+[node name="Building Base" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(69.83722, -71.57346, -1.5703556e-05, 4.6375358e-06, -1.7415421e-05, 99.99997, -71.57346, -69.83722, -8.8432025e-06, -2110.76, 149.97107, -1671.168)
+
+[node name="Cube_068_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Building Base"]
+mesh = SubResource("ArrayMesh_meoy4")
+skeleton = NodePath("")
+
+[node name="Cube_067" type="Node3D" parent="Sheffield3/Building Base"]
+transform = Transform3D(1, 1.110223e-16, 1.323489e-23, -1.110223e-16, 1, -6.617445e-24, -1.323489e-23, 6.617445e-24, 1, -0.17523575, 2.624289, -0.7362482)
+
+[node name="Cube_067_Material_001_0" type="MeshInstance3D" parent="Sheffield3/Building Base/Cube_067"]
+mesh = SubResource("ArrayMesh_dbq3l")
+skeleton = NodePath("")
+
+[node name="Cerca" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(3.1097125e-06, 51.835194, 29.046799, -36.500973, -7.8113335e-06, 6.4426513e-06, 6.5523463e-06, -68.11517, 22.104431, -3657.171, -72.201294, -473.47864)
+
+[node name="Plane_Material_006_0" type="MeshInstance3D" parent="Sheffield3/Cerca"]
+mesh = SubResource("ArrayMesh_602h3")
+skeleton = NodePath("")
+
+[node name="Plane_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Cerca"]
+mesh = SubResource("ArrayMesh_l6lsk")
+skeleton = NodePath("")
+
+[node name="Cerca1" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(4.1965882e-07, 68.09851, 22.113747, -36.500988, -4.332177e-06, 3.1186864e-06, 3.6004126e-06, -51.857044, 29.039703, -3546.3398, -74.68463, -595.15735)
+
+[node name="Plane_001_Material_006_0" type="MeshInstance3D" parent="Sheffield3/Cerca1"]
+mesh = SubResource("ArrayMesh_xyg62")
+skeleton = NodePath("")
+
+[node name="Plane_001_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Cerca1"]
+mesh = SubResource("ArrayMesh_5o72p")
+skeleton = NodePath("")
+
+[node name="Cerca3" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(2.1917356e-06, 81.08755, 11.689166, -36.50099, 3.6003667e-06, 2.30221e-06, 1.6892889e-06, -27.411251, 34.578686, -3398.581, -79.59476, -671.4253)
+
+[node name="Plane_005_Material_006_0" type="MeshInstance3D" parent="Sheffield3/Cerca3"]
+mesh = SubResource("ArrayMesh_65kp1")
+skeleton = NodePath("")
+
+[node name="Plane_005_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Cerca3"]
+mesh = SubResource("ArrayMesh_8qc0k")
+skeleton = NodePath("")
+
+[node name="Cerca4" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-1.3010242e-06, -85.17886, 3.5963745, -36.50099, 3.6003642e-06, 2.3022099e-06, -2.4422811e-06, -8.433556, -36.32338, -2.8691406, 6.4127502, -2872.9233)
+
+[node name="Plane_005_Material_006_0" type="MeshInstance3D" parent="Sheffield3/Cerca4"]
+mesh = SubResource("ArrayMesh_65kp1")
+skeleton = NodePath("")
+
+[node name="Plane_005_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Cerca4"]
+mesh = SubResource("ArrayMesh_8qc0k")
+skeleton = NodePath("")
+
+[node name="Cerca15" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-1.3010242e-06, -85.17886, 3.5963745, -36.50099, 3.600364e-06, 2.3022099e-06, -2.4422811e-06, -8.433559, -36.32338, -172.18457, 6.4127197, -2883.5122)
+
+[node name="Plane_005_Material_006_0" type="MeshInstance3D" parent="Sheffield3/Cerca15"]
+mesh = SubResource("ArrayMesh_65kp1")
+skeleton = NodePath("")
+
+[node name="Plane_005_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Cerca15"]
+mesh = SubResource("ArrayMesh_8qc0k")
+skeleton = NodePath("")
+
+[node name="Cerca9" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(2.2545978e-06, -2.5954094, 36.484207, -36.50099, 3.6003646e-06, 2.3022099e-06, -1.6044285e-06, -85.556, -1.1067734, -352.6577, -66.70178, -1832.7793)
+
+[node name="Plane_005_Material_006_0" type="MeshInstance3D" parent="Sheffield3/Cerca9"]
+mesh = SubResource("ArrayMesh_65kp1")
+skeleton = NodePath("")
+
+[node name="Plane_005_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Cerca9"]
+mesh = SubResource("ArrayMesh_8qc0k")
+skeleton = NodePath("")
+
+[node name="Cerca10" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(4.232527e-08, -70.47746, 20.713978, -36.50099, 3.600364e-06, 2.3022087e-06, -2.7668775e-06, -48.574577, -30.054173, -1673.0781, -22.557922, -1642.7922)
+
+[node name="Plane_005_Material_006_0" type="MeshInstance3D" parent="Sheffield3/Cerca10"]
+mesh = SubResource("ArrayMesh_65kp1")
+skeleton = NodePath("")
+
+[node name="Plane_005_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Cerca10"]
+mesh = SubResource("ArrayMesh_8qc0k")
+skeleton = NodePath("")
+
+[node name="Cerca5" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(2.6896182e-06, 62.90368, 24.75424, -36.50099, 3.600364e-06, 2.3022099e-06, 6.5065717e-07, -58.04903, 26.82443, 1789.3965, -6.894928, -2187.2385)
+
+[node name="Plane_005_Material_006_0" type="MeshInstance3D" parent="Sheffield3/Cerca5"]
+mesh = SubResource("ArrayMesh_65kp1")
+skeleton = NodePath("")
+
+[node name="Plane_005_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Cerca5"]
+mesh = SubResource("ArrayMesh_8qc0k")
+skeleton = NodePath("")
+
+[node name="Cerca16" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(2.6896182e-06, 62.903687, 24.75424, -36.50099, 3.600364e-06, 2.3022099e-06, 6.5065717e-07, -58.04902, 26.82443, 1661.9912, -7.800354, -2073.251)
+
+[node name="Plane_005_Material_006_0" type="MeshInstance3D" parent="Sheffield3/Cerca16"]
+mesh = SubResource("ArrayMesh_65kp1")
+skeleton = NodePath("")
+
+[node name="Plane_005_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Cerca16"]
+mesh = SubResource("ArrayMesh_8qc0k")
+skeleton = NodePath("")
+
+[node name="Cerca17" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(2.6896182e-06, 62.90369, 24.75424, -36.50099, 3.600364e-06, 2.3022099e-06, 6.5065717e-07, -58.04902, 26.82443, 1530.7129, -7.8003845, -1963.7046)
+
+[node name="Plane_005_Material_006_0" type="MeshInstance3D" parent="Sheffield3/Cerca17"]
+mesh = SubResource("ArrayMesh_65kp1")
+skeleton = NodePath("")
+
+[node name="Plane_005_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Cerca17"]
+mesh = SubResource("ArrayMesh_8qc0k")
+skeleton = NodePath("")
+
+[node name="Cerca11" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(4.7459218e-07, -62.01207, 25.160007, -36.50099, 3.6003617e-06, 2.3022103e-06, -2.7262006e-06, -59.00056, -26.44423, 1228.293, -0.05886841, -726.9885)
+
+[node name="Plane_005_Material_006_0" type="MeshInstance3D" parent="Sheffield3/Cerca11"]
+mesh = SubResource("ArrayMesh_65kp1")
+skeleton = NodePath("")
+
+[node name="Plane_005_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Cerca11"]
+mesh = SubResource("ArrayMesh_8qc0k")
+skeleton = NodePath("")
+
+[node name="Cerca12" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-4.3218972e-07, 62.921036, -24.746222, -36.50099, 3.6003619e-06, 2.3022103e-06, 2.733243e-06, 58.030247, 26.831846, -2526.0757, -69.176025, -1572.7343)
+
+[node name="Plane_005_Material_006_0" type="MeshInstance3D" parent="Sheffield3/Cerca12"]
+transform = Transform3D(0.9861845, -0.16564034, -0.0017934995, 0.16564035, 0.98618615, -0.0001495817, 0.0017935011, -0.00014956109, 0.99999833, 0, 0, 0)
+mesh = SubResource("ArrayMesh_65kp1")
+skeleton = NodePath("")
+
+[node name="Plane_005_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Cerca12"]
+transform = Transform3D(0.97555727, -0.21973109, -0.0023793085, 0.075018495, 0.34320357, -0.93626004, 0.20654212, 0.91319716, 0.3512987, 1.7422109, -0.002204895, 1.120163)
+mesh = SubResource("ArrayMesh_8qc0k")
+skeleton = NodePath("")
+
+[node name="Cerca13" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-8.788433e-07, 52.442593, -28.847872, -36.50099, 3.6003617e-06, 2.3022103e-06, 2.6239363e-06, 67.648674, 22.36345, -3878.6453, -27.012878, 752.44543)
+
+[node name="Plane_005_Material_006_0" type="MeshInstance3D" parent="Sheffield3/Cerca13"]
+mesh = SubResource("ArrayMesh_65kp1")
+skeleton = NodePath("")
+
+[node name="Plane_005_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Cerca13"]
+mesh = SubResource("ArrayMesh_8qc0k")
+skeleton = NodePath("")
+
+[node name="Cerca18" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-1.4580837e-07, 68.61092, -21.82385, -36.50099, 3.600362e-06, 2.3022103e-06, 2.763358e-06, 51.177242, 29.258219, -3487.5486, -27.012878, 332.2964)
+
+[node name="Plane_005_Material_006_0" type="MeshInstance3D" parent="Sheffield3/Cerca18"]
+mesh = SubResource("ArrayMesh_65kp1")
+skeleton = NodePath("")
+
+[node name="Plane_005_Material_003_0" type="MeshInstance3D" parent="Sheffield3/Cerca18"]
+mesh = SubResource("ArrayMesh_8qc0k")
+skeleton = NodePath("")
+
+[node name="Cerca14" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(2.4334195e-06, 75.668205, 17.062208, -36.50099, 3.6003617e-06, 2.3022103e-06, 1.3175259e-06, -40.01109, 32.2677, -3916.8433, -7.8328857, 1889.1086)
+
+[node name="Plane_005_Material_006_0" type="MeshInstance3D" parent="Sheffield3/Cerca14"]
+mesh = SubResource("ArrayMesh_65kp1")
+skeleton = NodePath("")
+
+[node name="Cerca6" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-2.2894694e-06, 0.70594406, -36.49976, -36.50099, 3.600362e-06, 2.3022103e-06, 1.5542621e-06, 85.59243, 0.3010559, -307.9082, -67.697845, -1066.7253)
+
+[node name="Plane_005_Material_006_0" type="MeshInstance3D" parent="Sheffield3/Cerca6"]
+mesh = SubResource("ArrayMesh_65kp1")
+skeleton = NodePath("")
+
+[node name="Cerca7" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-2.2894694e-06, 0.70594406, -36.49976, -36.50099, 3.6003617e-06, 2.3022103e-06, 1.5542621e-06, 85.59243, 0.3010559, -309.13135, -67.34415, -1237.6453)
+
+[node name="Plane_005_Material_006_0" type="MeshInstance3D" parent="Sheffield3/Cerca7"]
+mesh = SubResource("ArrayMesh_65kp1")
+skeleton = NodePath("")
+
+[node name="Cerca8" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-2.2894694e-06, 0.70594406, -36.49976, -36.50099, 3.6003617e-06, 2.3022103e-06, 1.5542621e-06, 85.59243, 0.3010559, -598.61914, -6.894928, -660.8628)
+
+[node name="Plane_005_Material_006_0" type="MeshInstance3D" parent="Sheffield3/Cerca8"]
+transform = Transform3D(0.99999964, 0, -7.1054274e-15, 8.881784e-15, 0.9999999, 0, -2.1316282e-14, 0, 0.9999999, 2.181942, -4.245674, 2.1024323)
+mesh = SubResource("ArrayMesh_65kp1")
+skeleton = NodePath("")
+
+[node name="Fios_Poste" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-87.43996, -48.520676, -7.905022e-06, -5.223603e-15, -1.629206e-05, 99.999954, -48.520676, 87.43996, 1.4245779e-05, -2186.4543, 260.11707, -2562.38)
+
+[node name="Plane_009_��������������_0" type="MeshInstance3D" parent="Sheffield3/Fios_Poste"]
+mesh = SubResource("ArrayMesh_hijil")
+skeleton = NodePath("")
+
+[node name="Plane_009_��������������_1" type="MeshInstance3D" parent="Sheffield3/Fios_Poste"]
+transform = Transform3D(0.24494272, 0.14287053, -0.9589536, -0.87932944, 0.44936088, -0.1576556, 0.40839133, 0.88185155, 0.23569815, -1.5346527, -3.0529938, -5.369028)
+mesh = SubResource("ArrayMesh_hijil")
+skeleton = NodePath("")
+
+[node name="Fios_Poste2" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(92.891884, 46.90738, 1.6185544e-06, 3.3910906e-14, -5.5373534e-06, 99.99994, 37.028244, -117.675476, -4.0604336e-06, -2884.8914, 260.11682, -1477.5186)
+
+[node name="Plane_009_��������������_0" type="MeshInstance3D" parent="Sheffield3/Fios_Poste2"]
+mesh = SubResource("ArrayMesh_hijil")
+skeleton = NodePath("")
+
+[node name="Debri" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(365.72495, 8.185452e-12, 0, 0, 365.7249, 2.7611455e-05, 0, -2.7611466e-05, 365.72495, 3679.9316, -125.59708, -349.40283)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="node_0_001_Material_002_1" type="MeshInstance3D" parent="Sheffield3/Debri"]
+transform = Transform3D(0.13924226, 7.476241e-08, -0.99025834, -7.476241e-08, 1, 6.498539e-08, 0.99025834, 6.4985386e-08, 0.13924226, -0.7641678, 2.9802322e-07, -1.0200472)
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri9" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(207.35403, 2.2744687e-05, -301.26245, 6.68939e-14, 365.7249, 2.7611455e-05, 301.26245, -1.5654789e-05, 207.35403, -458.96533, -76.154144, -2039.2346)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri9"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri10" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(196.15509, 77.52478, -298.77725, -103.3985, 350.05276, 22.945648, 290.83792, 72.164116, 209.66739, 51.723633, -129.41583, -1719.4546)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri10"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri2" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(365.72495, 4.5474735e-12, 0, 0, 365.7249, 2.7611459e-05, 0, -2.7611466e-05, 365.72495, 1539.2988, -52.23123, -295.31885)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri2"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri3" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(170.70471, 2.4419185e-05, -323.44186, 7.181852e-14, 365.7249, 2.761146e-05, 323.44186, -1.2887847e-05, 170.70471, 1034.604, -35.258118, -1467.8677)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri3"]
+transform = Transform3D(1.0000001, -1.7763568e-15, 0, -1.7763568e-15, 1, 0, 0, 0, 1.0000001, 0.02900219, -5.9604645e-08, 0.14396667)
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri4" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(343.56976, 123.649796, -20.62326, -123.64979, 324.37253, -115.09968, -20.62323, 115.09968, 346.52777, 779.6201, -86.132904, -1805.8899)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri4"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri5" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(365.72495, 8.185452e-12, 0, 0, 365.7249, 2.7611455e-05, 0, -2.7611466e-05, 365.72495, 1835.1797, -107.79901, -1853.1902)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri5"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri11" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(245.29121, -2.0480242e-05, 271.26917, -6.0233855e-14, 365.7249, 2.7611455e-05, -271.26917, -1.8518977e-05, 245.29121, 890.27637, -166.94597, 229.52637)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri11"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri6" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(365.72495, 3.637979e-12, 0, 0, 365.7249, 2.761146e-05, 0, -2.7611466e-05, 365.72495, -304.30518, -42.69513, -2980.719)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri6"]
+transform = Transform3D(1, 0, 0, -3.5527137e-15, 0.99999994, 0, 0, -3.5527137e-15, 1, -15.782425, -4.172325e-07, 1.1321802)
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri7" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(365.72495, 5.456968e-12, 0, 0, 365.7249, 2.7611457e-05, 0, -2.7611466e-05, 365.72495, 246.84521, -105.42886, -1134.4329)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri7"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri13" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(365.72495, 5.456968e-12, 0, 0, 365.7249, 2.7611457e-05, 0, -2.7611466e-05, 365.72495, -1990.9414, -99.066864, -3458.3186)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri13"]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, -3.5527137e-15, 0, -7.1054274e-15, 1, -4.0105734, -1.7881393e-07, 2.5407643)
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri14" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(228.42267, 2.1563592e-05, -285.61835, 6.342001e-14, 365.7249, 2.7611455e-05, 285.61835, -1.7245431e-05, 228.42267, 582.1846, -152.46732, -751.1687)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri14"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri8" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(152.63522, -23.467783, 331.52148, 32.738785, 364.0994, 10.700711, -330.73462, 25.211031, 154.05765, -1363.0786, -103.26074, -1474.8525)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri8"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri12" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(341.96954, -36.96788, 124.27761, 8.128261, 355.96753, 83.52069, -129.40442, -75.33359, 333.66776, 1072.3447, -114.17627, -2507.6777)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri12"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri15" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(350.12878, 16.49282, -104.36759, 8.1282625, 355.96753, 83.52069, 105.34948, -82.278564, 340.4211, -1248.8955, -114.17627, -2702.4004)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri15"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri16" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-254.22015, 65.54606, -254.61853, 8.128261, 355.96753, 83.52066, 262.79416, 52.397404, -248.89462, -2698.517, -114.17627, -1663.942)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri16"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri17" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-333.47028, -69.190704, -133.28494, -103.60298, 340.975, 82.20134, 108.7137, 112.70882, -330.5039, -3400.4666, -171.81155, 238.41077)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri17"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri18" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-333.47028, -69.19075, -133.28488, -103.602974, 340.975, 82.20134, 108.71371, 112.70877, -330.50397, -698.6201, -100.53189, -3703.2065)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri18"]
+transform = Transform3D(1, -2.6077032e-08, 0, 5.2154064e-08, 1, -1.4901161e-08, -2.9802322e-08, 0, 1.0000001, 15.7568035, 2.7984564, 8.251063)
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri19" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-333.47028, -69.19074, -133.28488, -103.602974, 340.975, 82.20134, 108.71371, 112.70878, -330.50397, -2067.6387, -132.48187, -2745.6296)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri19"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri30" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(40.394577, 96.74145, -350.37717, -103.602974, 340.975, 82.20134, 348.4098, 90.17604, 65.06581, -2099.2456, -114.99545, -2539.5063)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri30"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri20" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-219.42542, -160.36665, 244.72386, -144.99983, 325.29263, 83.15288, -254.13025, -47.136703, -258.74808, -2398.1328, -132.48187, 124.81641)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri20"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri21" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-265.12997, -58.322575, 245.06999, -146.36667, 325.23697, -80.94646, -205.03049, -156.76099, -259.11987, -2619.8262, -132.48187, 240.85059)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri21"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri24" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-31.85788, -94.50617, 351.86423, -103.602974, 340.975, 82.20134, -349.29388, -92.51603, -56.473648, -5089.712, -132.48195, 2935.3662)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri24"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri25" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(296.5521, 81.60888, 197.86723, -144.99982, 325.29263, 83.15284, -157.4375, -145.87428, 296.12314, -5110.3506, -132.48195, 3309.8247)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri25"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri26" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(258.84174, 165.80402, 198.15283, -146.3666, 325.2368, -80.94642, -212.9139, -22.012825, 296.54315, -4669.2285, -132.48195, 3081.7976)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri26"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri27" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(255.95892, 132.10147, -225.3642, -103.602974, 340.975, 82.20131, 239.8044, 6.3114204, 276.0592, -3034.1582, -132.48195, 1384.8071)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri27"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri28" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-116.932175, 35.979485, -344.6549, -144.99979, 325.29263, 83.15284, 314.73254, 163.23233, -89.74032, -3267.6208, -132.48195, 1091.3091)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri28"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri29" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-51.88443, -109.25154, -345.14752, -146.3666, 325.2368, -80.94641, 331.11838, 126.64771, -89.86433, -3445.6538, -132.48195, 1554.8711)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri29"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri22" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-286.3597, -167.25058, -154.20746, -146.36662, 325.23694, -80.94646, 174.15378, -1.6650772, -321.59363, -2011.0342, -132.48172, -503.6765)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri22"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
+[node name="Debri23" type="Node3D" parent="Sheffield3"]
+transform = Transform3D(-307.92096, -67.293785, -185.50146, 2.3227782, 342.54178, -128.11845, 197.3166, -109.04707, -287.97504, -3417.7795, -108.291336, -2064.9849)
+
+[node name="node_0_001_Material_002_0" type="MeshInstance3D" parent="Sheffield3/Debri23"]
+mesh = SubResource("ArrayMesh_s8nu7")
+skeleton = NodePath("")
+
 [node name="Items" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 420.09412, 21.832516, -505.8943)
 
@@ -4245,6 +5215,66 @@ shape = SubResource("SphereShape3D_go1em")
 [node name="MeshInstance3D" parent="Items/Water16" instance=ExtResource("23_4o3w1")]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, -0.34268188, 0)
 
+[node name="Water17" type="Area3D" parent="Items"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -630.5023, -1.3482475, 374.99362)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("21_mkblt")
+glow_color = Color(0.72, 0.9906667, 1, 0.6784314)
+glow_halo_size = 1.0
+ground_light_energy = 0.66
+ground_light_range = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Items/Water17"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="MeshInstance3D" parent="Items/Water17" instance=ExtResource("23_4o3w1")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, -0.34268188, 0)
+
+[node name="Water18" type="Area3D" parent="Items"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -719.0552, -3.016121, 218.2402)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("21_mkblt")
+glow_color = Color(0.72, 0.9906667, 1, 0.6784314)
+glow_halo_size = 1.0
+ground_light_energy = 0.66
+ground_light_range = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Items/Water18"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="MeshInstance3D" parent="Items/Water18" instance=ExtResource("23_4o3w1")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, -0.34268188, 0)
+
+[node name="Water19" type="Area3D" parent="Items"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -817.47296, -2.7240982, 329.8606)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("21_mkblt")
+glow_color = Color(0.72, 0.9906667, 1, 0.6784314)
+glow_halo_size = 1.0
+ground_light_energy = 0.66
+ground_light_range = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Items/Water19"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="MeshInstance3D" parent="Items/Water19" instance=ExtResource("23_4o3w1")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, -0.34268188, 0)
+
+[node name="Water20" type="Area3D" parent="Items"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -878.609, -3.478304, 264.42078)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("21_mkblt")
+glow_color = Color(0.72, 0.9906667, 1, 0.6784314)
+glow_halo_size = 1.0
+ground_light_energy = 0.66
+ground_light_range = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Items/Water20"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="MeshInstance3D" parent="Items/Water20" instance=ExtResource("23_4o3w1")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, -0.34268188, 0)
+
 [node name="Iodine" type="Area3D" parent="Items"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -316.55002, -7.157295, 293.46033)
 script = ExtResource("18_y2ir2")
@@ -4286,6 +5316,90 @@ ground_light_range = 2.0
 shape = SubResource("SphereShape3D_go1em")
 
 [node name="Cylinder002" parent="Items/Iodine3" instance=ExtResource("25_4o3w1")]
+
+[node name="Iodine4" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 189.13983, 14.6752205, -289.453)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("23_6ek7f")
+glow_color = Color(0.45999998, 0.49599993, 1, 0.6745098)
+glow_halo_size = 1.0
+ground_light_energy = 0.6
+ground_light_range = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Iodine4"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="Cylinder002" parent="Iodine4" instance=ExtResource("25_4o3w1")]
+
+[node name="Iodine5" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185.57158, 17.340708, -60.131607)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("23_6ek7f")
+glow_color = Color(0.45999998, 0.49599993, 1, 0.6745098)
+glow_halo_size = 1.0
+ground_light_energy = 0.6
+ground_light_range = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Iodine5"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="Cylinder002" parent="Iodine5" instance=ExtResource("25_4o3w1")]
+
+[node name="Iodine6" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -124.07942, 18.35783, 41.994827)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("23_6ek7f")
+glow_color = Color(0.45999998, 0.49599993, 1, 0.6745098)
+glow_halo_size = 1.0
+ground_light_energy = 0.6
+ground_light_range = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Iodine6"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="Cylinder002" parent="Iodine6" instance=ExtResource("25_4o3w1")]
+
+[node name="Iodine7" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -266.90274, 17.509678, -186.69786)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("23_6ek7f")
+glow_color = Color(0.45999998, 0.49599993, 1, 0.6745098)
+glow_halo_size = 1.0
+ground_light_energy = 0.6
+ground_light_range = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Iodine7"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="Cylinder002" parent="Iodine7" instance=ExtResource("25_4o3w1")]
+
+[node name="Iodine8" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -417.29077, 19.105951, -251.70747)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("23_6ek7f")
+glow_color = Color(0.45999998, 0.49599993, 1, 0.6745098)
+glow_halo_size = 1.0
+ground_light_energy = 0.6
+ground_light_range = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Iodine8"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="Cylinder002" parent="Iodine8" instance=ExtResource("25_4o3w1")]
+
+[node name="Iodine10" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -334.47803, 17.913385, -308.42004)
+script = ExtResource("18_y2ir2")
+item_data = ExtResource("23_6ek7f")
+glow_color = Color(0.45999998, 0.49599993, 1, 0.6745098)
+glow_halo_size = 1.0
+ground_light_energy = 0.6
+ground_light_range = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Iodine10"]
+shape = SubResource("SphereShape3D_go1em")
+
+[node name="Cylinder002" parent="Iodine10" instance=ExtResource("25_4o3w1")]
 
 [node name="HeatSources" type="Node3D" parent="."]
 
@@ -4361,9 +5475,412 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -468, 19.5, 324)
 [node name="HeatSource_BuxtonApproach" parent="HeatSources" instance=ExtResource("25_5u2yt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -372, 19.5, 408)
 
-[node name="Tree01Winter" type="MeshInstance3D" parent="."]
+[node name="Trees" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 409.9801, 17.521122, -501.76346)
+
+[node name="Tree01Winter" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, 0, 0)
 mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter2" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -5.2676697, 0, 25.472351)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter3" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 35.889282, -2.1959934, 70.71741)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter4" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -21.690582, -3.830552, 77.94528)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter5" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -32.717194, -3.830552, 94.6532)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter6" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -54.97757, -1.647479, 68.1366)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter7" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -75.418304, -0.6585789, 93.40015)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter8" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -64.65854, -2.3546753, 114.66391)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter9" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -139.82147, 0.38022614, 119.91525)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter10" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -150.84808, 0.09218216, 136.62317)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter11" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -173.10846, 0.21840668, 110.10657)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter12" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -193.5492, 0.46400833, 135.37012)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter13" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -182.78943, -0.07062912, 156.63388)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter14" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -148.26437, 0.14674759, 206.40952)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter15" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -159.29099, -0.39488602, 223.11743)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter16" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -181.55136, -0.12785721, 196.60083)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter17" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -201.9921, -2.2208357, 224.39792)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter18" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -191.23233, -2.8214502, 243.12814)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter19" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -299.91525, -3.830552, 364.21808)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter20" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -310.94186, -4.1951475, 380.926)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter21" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -333.20224, -3.830552, 354.4094)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter22" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -353.64297, -1.9630842, 379.67294)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter23" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -342.8832, -2.4544983, 400.9367)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter24" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -311.3304, -2.5422258, 459.52933)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter25" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -322.35703, -1.9978285, 476.23724)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter26" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -344.6174, -0.6371994, 449.72064)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter27" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -365.05814, 0.17349625, 474.9842)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter28" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -354.29837, 0.37192154, 496.24796)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter29" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -250.18375, 0.19247437, 594.40826)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter30" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -261.21036, 0.05809784, 611.1162)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter31" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -283.47073, 0.06415558, 584.5996)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter32" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -303.91147, -0.03226471, 609.86316)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter33" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -293.1517, 0.45328522, 631.1269)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter34" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -447.49225, 0.3171234, 446.55756)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter35" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -458.51886, 1.7044716, 463.2655)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter36" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -480.77924, 1.8096428, 436.7489)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter37" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -501.21997, 2.842636, 462.01245)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter38" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -490.4602, 2.6647987, 483.27618)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter39" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.0794244, 0, -1.4404315, 0, 1.8, 0, 1.4404315, 0, 1.0794244, -645.1947, 3.4180984, 387.52795)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter40" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.0794244, 0, -1.4404315, 0, 1.8, 0, 1.4404315, 0, 1.0794244, -665.1776, 7.485256, 388.72345)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter41" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.0794244, 0, -1.4404315, 0, 1.8, 0, 1.4404315, 0, 1.0794244, -657.307, 6.1420593, 355.0083)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter42" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.0794244, 0, -1.4404315, 0, 1.8, 0, 1.4404315, 0, 1.0794244, -689.78186, 3.491928, 353.80087)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter43" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.0794244, 0, -1.4404315, 0, 1.8, 0, 1.4404315, 0, 1.0794244, -700.34546, 6.6294594, 375.16272)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter44" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.0794244, 0, -1.4404315, 0, 1.8, 0, 1.4404315, 0, 1.0794244, -711.3967, -0.39666367, 215.46548)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter45" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.0794244, 0, -1.4404315, 0, 1.8, 0, 1.4404315, 0, 1.0794244, -731.37964, -0.39666367, 216.66098)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter46" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.0794244, 0, -1.4404315, 0, 1.8, 0, 1.4404315, 0, 1.0794244, -723.50903, -0.39666367, 182.94583)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter47" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.0794244, 0, -1.4404315, 0, 1.8, 0, 1.4404315, 0, 1.0794244, -755.9839, -0.39666367, 181.73843)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter48" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.0794244, 0, -1.4404315, 0, 1.8, 0, 1.4404315, 0, 1.0794244, -766.5475, 0.11088753, 200.50284)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter49" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.0794244, 0, -1.4404315, 0, 1.8, 0, 1.4404315, 0, 1.0794244, -820.7703, 0.4986725, 303.81787)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter50" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.0794244, 0, -1.4404315, 0, 1.8, 0, 1.4404315, 0, 1.0794244, -840.75323, 0.4986725, 305.01337)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter51" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.0794244, 0, -1.4404315, 0, 1.8, 0, 1.4404315, 0, 1.0794244, -832.8826, 0.4986725, 271.29822)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter52" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.0794244, 0, -1.4404315, 0, 1.8, 0, 1.4404315, 0, 1.0794244, -865.3575, 0.4986725, 270.09082)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter53" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.0794244, 0, -1.4404315, 0, 1.8, 0, 1.4404315, 0, 1.0794244, -875.9211, 0.49866486, 291.45264)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter54" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.0794244, 0, -1.4404315, 0, 1.8, 0, 1.4404315, 0, 1.0794244, -911.7419, -0.5073967, 277.48215)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter55" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.0794244, 0, -1.4404315, 0, 1.8, 0, 1.4404315, 0, 1.0794244, -931.7248, -1.8268414, 278.67764)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter56" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.0794244, 0, -1.4404315, 0, 1.8, 0, 1.4404315, 0, 1.0794244, -923.8542, -0.38440323, 244.9625)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter57" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.0794244, 0, -1.4404315, 0, 1.8, 0, 1.4404315, 0, 1.0794244, -956.32904, -1.8268414, 243.7551)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
+surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="Tree01Winter58" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1.0794244, 0, -1.4404315, 0, 1.8, 0, 1.4404315, 0, 1.0794244, -966.89264, -1.826849, 265.1169)
+mesh = ExtResource("27_fq663")
+skeleton = NodePath("../..")
 surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
 surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
 
@@ -4382,7 +5899,7 @@ script = ExtResource("31_end01")
 script = ExtResource("32_cold01")
 
 [node name="BuxtonBarn" parent="." instance=ExtResource("33_barn01")]
-transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -306, 18.86, 444)
+transform = Transform3D(0.051642638, 0, -1.4991107, 0, 1.5, 0, 1.4991107, 0, 0.051642638, -528.7752, 15.783144, -151.17464)
 
 [node name="CorridorShelters" type="Node3D" parent="."]
 
@@ -4390,7 +5907,7 @@ transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 275, 17.3, -335)
 
 [node name="DrystoneShelter_Village1" parent="CorridorShelters" instance=ExtResource("34_shel01")]
-transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, 132, 17.1, -210)
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, 132, 15.366341, -210)
 
 [node name="DrystoneShelter_Bend" parent="CorridorShelters" instance=ExtResource("34_shel01")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 155, 17.2, -90)
@@ -4399,7 +5916,7 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 155, 17.2, -90)
 transform = Transform3D(-0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, -0.866025, 25, 17.1, 68)
 
 [node name="DrystoneShelter_HighMoors" parent="CorridorShelters" instance=ExtResource("34_shel01")]
-transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, -180, 18.5, -90)
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, -180, 17.598732, -90)
 
 [node name="DrystoneShelter_Winnats" parent="CorridorShelters" instance=ExtResource("34_shel01")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -438, 17.1, -290)
@@ -4424,7 +5941,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -530, 17.1, 160)
 [node name="SilentSurvivors" type="Node3D" parent="."]
 
 [node name="Survivor_Sheffield" parent="SilentSurvivors" instance=ExtResource("36_surv01")]
-transform = Transform3D(0.7, 0, 0.714, 0, 1, 0, -0.714, 0, 0.7, 365, 16.0, -378)
+transform = Transform3D(0.7, 0, 0.714, 0, 1, 0, -0.714, 0, 0.7, 365, 16, -378)
 proximity_monologue = "They didn't even look up... Just staring into the ash."
 
 [node name="Survivor_Hathersage" parent="SilentSurvivors" instance=ExtResource("36_surv01")]
@@ -4460,7 +5977,7 @@ transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 405, 17.2, -488)
 transform = Transform3D(-0.5, 0, 0.866, 0, 1, 0, -0.866, 0, -0.5, 386, 16.5, -412)
 
 [node name="Corpse_Outskirts3" parent="RoadsideCorpses" instance=ExtResource("38_corp01")]
-transform = Transform3D(0.2, 0, -0.98, 0, 1, 0, 0.98, 0, 0.2, 318, 16.0, -342)
+transform = Transform3D(0.2, 0, -0.98, 0, 1, 0, 0.98, 0, 0.2, 318, 16, -342)
 
 [node name="Corpse_RoadEast4" parent="RoadsideCorpses" instance=ExtResource("39_corp02")]
 transform = Transform3D(-0.707, 0, -0.707, 0, 1, 0, 0.707, 0, -0.707, 236, 17.1, -318)
@@ -4506,7 +6023,7 @@ landmark_monologue = "Past the Sheffield outskirts... The moorland wind is bruta
 shape = SubResource("SphereShape3D_landmark")
 
 [node name="Landmark_Ladybower" type="Area3D" parent="LandmarkTriggers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145, 17, -155)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131.03845, 17, -235.3066)
 script = ExtResource("37_land01")
 landmark_monologue = "Down into Hope Valley... The water here is poisoned with fallout."
 
@@ -4514,7 +6031,7 @@ landmark_monologue = "Down into Hope Valley... The water here is poisoned with f
 shape = SubResource("SphereShape3D_landmark")
 
 [node name="Landmark_HopeVillage" type="Area3D" parent="LandmarkTriggers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84, 17, 72)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145.1641, 17, 16.102707)
 script = ExtResource("37_land01")
 landmark_monologue = "Hope Village... Half the roofs are gone. Still a long way to Buxton."
 
@@ -4522,7 +6039,7 @@ landmark_monologue = "Hope Village... Half the roofs are gone. Still a long way 
 shape = SubResource("SphereShape3D_landmark")
 
 [node name="Landmark_PeakForestHighway" type="Area3D" parent="LandmarkTriggers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -156, 17, -24)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.021896, 17, 52.78596)
 script = ExtResource("37_land01")
 landmark_monologue = "The high moor road... No cover from the sky or the wind."
 
@@ -4530,7 +6047,7 @@ landmark_monologue = "The high moor road... No cover from the sky or the wind."
 shape = SubResource("SphereShape3D_landmark")
 
 [node name="Landmark_WinnatsPass" type="Area3D" parent="LandmarkTriggers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -384, 17, -312)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -174.76787, 17, -74.458206)
 script = ExtResource("37_land01")
 landmark_monologue = "Castleton and the pass ahead... The cold cuts right through me."
 
@@ -4538,7 +6055,7 @@ landmark_monologue = "Castleton and the pass ahead... The cold cuts right throug
 shape = SubResource("SphereShape3D_landmark")
 
 [node name="Landmark_DoveHoles" type="Area3D" parent="LandmarkTriggers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -530, 17, 100)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -312.29013, 17, -271.0133)
 script = ExtResource("37_land01")
 landmark_monologue = "Dove Holes... The road finally turns toward Buxton."
 
@@ -4546,7 +6063,7 @@ landmark_monologue = "Dove Holes... The road finally turns toward Buxton."
 shape = SubResource("SphereShape3D_landmark")
 
 [node name="Landmark_Fairfield" type="Area3D" parent="LandmarkTriggers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -430, 18.5, 360)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -494.75342, 18.499992, -195.01212)
 script = ExtResource("37_land01")
 landmark_monologue = "Buxton outskirts... There's smoke rising from the old stone barn ahead. Follow the road."
 
@@ -4556,36 +6073,52 @@ shape = SubResource("SphereShape3D_landmark")
 [node name="RoadSigns" type="Node3D" parent="."]
 
 [node name="Sign_SheffieldStart" parent="RoadSigns" instance=ExtResource("40_sign01")]
-transform = Transform3D(0.707, 0, 0.707, 0, 1, 0, -0.707, 0, 0.707, 424, 17.3, -503)
-sign_text = "<- BUXTON  27m"
+transform = Transform3D(-0.7852632, 0, 0.61891824, 0, 1, 0, -0.61891824, 0, -0.7852632, 420.94577, 17.3, -493.8327)
+sign_text = "<- BUXTON  8km"
+
+[node name="Sign_SheffieldStart2" parent="RoadSigns" instance=ExtResource("40_sign01")]
+transform = Transform3D(-0.65419334, 0, -0.7561277, 0, 1, 0, 0.7561277, 0, -0.65419334, 490.4451, 16.601223, -427.1066)
+sign_text = "BUXTON  7km ->"
 
 [node name="Sign_SheffieldExit" parent="RoadSigns" instance=ExtResource("40_sign01")]
-transform = Transform3D(0.707, 0, 0.707, 0, 1, 0, -0.707, 0, 0.707, 360, 15.8, -372)
-sign_text = "A57 BUXTON  24m"
+transform = Transform3D(0.707, 0, 0.707, 0, 1, 0, -0.707, 0, 0.707, 355.06415, 13.775171, -378.0518)
+sign_text = "<- A57 BUXTON  6km"
+
+[node name="Sign_SheffieldExit2" parent="RoadSigns" instance=ExtResource("40_sign01")]
+transform = Transform3D(0.8857543, 0, 0.4638291, 0, 1, 0, -0.4638291, 0, 0.8857543, 317.52963, 13.775171, -342.26376)
+sign_text = "<- A57 BUXTON  6km"
 
 [node name="Sign_Hathersage" parent="RoadSigns" instance=ExtResource("40_sign01")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 130, 17.3, -280)
-sign_text = "HATHERSAGE / BUXTON 19m"
+transform = Transform3D(0.20090696, 0, 0.9796103, 0, 1, 0, -0.9796103, 0, 0.20090696, 136.0095, 17.3, -279.87924)
+sign_text = "BUXTON 5.5km"
 
 [node name="Sign_HopeValley" parent="RoadSigns" instance=ExtResource("40_sign01")]
 transform = Transform3D(-0.707, 0, 0.707, 0, 1, 0, -0.707, 0, -0.707, 94, 17.1, 68)
-sign_text = "HOPE -> BUXTON 15m"
+sign_text = "HOPE -> BUXTON 4.5km"
+
+[node name="Sign_HopeValley2" parent="RoadSigns" instance=ExtResource("40_sign01")]
+transform = Transform3D(-0.98529476, 0, 0.16997749, 0, 1, 0, -0.16997749, 0, -0.98529476, 154.36354, 17.099997, -54.781834)
+sign_text = "HOPE -> BUXTON 5km"
 
 [node name="Sign_PeakForest" parent="RoadSigns" instance=ExtResource("40_sign01")]
-transform = Transform3D(0.707, 0, 0.707, 0, 1, 0, -0.707, 0, 0.707, -148, 17.1, -20)
-sign_text = "CASTLETON / BUXTON 11m"
+transform = Transform3D(-0.23749748, 0, 0.9712328, 0, 1, 0, -0.9712328, 0, -0.23749748, 39.15551, 17.1, 63.120087)
+sign_text = "CASTLETON / BUXTON 4km"
 
 [node name="Sign_Castleton" parent="RoadSigns" instance=ExtResource("40_sign01")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -390, 17.1, -305)
-sign_text = "WINNATS -> BUXTON 7m"
+transform = Transform3D(0.88150954, 0, 0.47216615, 0, 1, 0, -0.47216615, 0, 0.88150954, -172.49232, 17.100004, -49.387817)
+sign_text = "WINNATS -> BUXTON 3km"
 
 [node name="Sign_DoveHoles" parent="RoadSigns" instance=ExtResource("40_sign01")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -532, 17.3, 108)
-sign_text = "DOVE HOLES / BUXTON 3m"
+transform = Transform3D(0.5570931, 0, 0.83045006, 0, 1, 0, -0.83045006, 0, 0.5570931, -264.81693, 17.3, -239.16907)
+sign_text = "HOLES / BUXTON 2km"
 
 [node name="Sign_BuxtonBarn" parent="RoadSigns" instance=ExtResource("40_sign01")]
-transform = Transform3D(-0.707, 0, -0.707, 0, 1, 0, 0.707, 0, -0.707, -384, 18.3, 398)
+transform = Transform3D(-0.025475085, 0, 0.9995244, 0, 1, 0, -0.9995244, 0, -0.025475085, -483.71075, 18.300014, -119.09707)
 sign_text = "BUXTON BARN  ->"
+
+[node name="Sign_BuxtonBarn2" parent="RoadSigns" instance=ExtResource("40_sign01")]
+transform = Transform3D(-0.025475085, 0, 0.9995244, 0, 1, 0, -0.9995244, 0, -0.025475085, -472.96466, 18.300014, -288.91943)
+sign_text = "<- BUXTON BARN"
 
 [node name="RouteFood" type="Node3D" parent="."]
 
@@ -4603,7 +6136,7 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
 mesh = ExtResource("18_4o3w1")
 
 [node name="Food_RoadEast2" type="Area3D" parent="RouteFood"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 232, 18.0, -322)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 232, 18, -322)
 script = ExtResource("18_y2ir2")
 item_data = ExtResource("22_4qxv8")
 auto_snap_to_ground = true
@@ -4613,10 +6146,10 @@ axis_tilt_deg = 10.0
 shape = SubResource("SphereShape3D_go1em")
 
 [node name="MeshInstance3D" parent="RouteFood/Food_RoadEast2" instance=ExtResource("22_6ek7f")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0)
 
 [node name="Food_Hathersage3" type="Area3D" parent="RouteFood"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124, 18.0, -274)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124, 18, -271.41055)
 script = ExtResource("18_y2ir2")
 item_data = ExtResource("19_5u2yt")
 auto_snap_to_ground = true
@@ -4629,7 +6162,7 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
 mesh = ExtResource("18_4o3w1")
 
 [node name="Food_Valley4" type="Area3D" parent="RouteFood"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 146, 18.0, -154)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 146, 18, -154)
 script = ExtResource("18_y2ir2")
 item_data = ExtResource("22_4qxv8")
 auto_snap_to_ground = true
@@ -4639,23 +6172,10 @@ axis_tilt_deg = 10.0
 shape = SubResource("SphereShape3D_go1em")
 
 [node name="MeshInstance3D" parent="RouteFood/Food_Valley4" instance=ExtResource("22_6ek7f")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
-
-[node name="Food_Bend5" type="Area3D" parent="RouteFood"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165, 18.0, -22)
-script = ExtResource("18_y2ir2")
-item_data = ExtResource("19_5u2yt")
-auto_snap_to_ground = true
-axis_tilt_deg = 10.0
-
-[node name="CollisionShape3D" parent="RouteFood/Food_Bend5" instance=ExtResource("20_6ek7f")]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="RouteFood/Food_Bend5"]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
-mesh = ExtResource("18_4o3w1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0)
 
 [node name="Food_Hope6" type="Area3D" parent="RouteFood"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 18.0, 74)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 18, 74)
 script = ExtResource("18_y2ir2")
 item_data = ExtResource("22_4qxv8")
 auto_snap_to_ground = true
@@ -4665,10 +6185,10 @@ axis_tilt_deg = 10.0
 shape = SubResource("SphereShape3D_go1em")
 
 [node name="MeshInstance3D" parent="RouteFood/Food_Hope6" instance=ExtResource("22_6ek7f")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0)
 
 [node name="Food_MidSouth7" type="Area3D" parent="RouteFood"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 18.0, 62)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 18, 62)
 script = ExtResource("18_y2ir2")
 item_data = ExtResource("19_5u2yt")
 auto_snap_to_ground = true
@@ -4681,7 +6201,7 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
 mesh = ExtResource("18_4o3w1")
 
 [node name="Food_Highway8" type="Area3D" parent="RouteFood"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -154, 18.0, -22)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -154, 18, 13.455288)
 script = ExtResource("18_y2ir2")
 item_data = ExtResource("22_4qxv8")
 auto_snap_to_ground = true
@@ -4691,10 +6211,10 @@ axis_tilt_deg = 10.0
 shape = SubResource("SphereShape3D_go1em")
 
 [node name="MeshInstance3D" parent="RouteFood/Food_Highway8" instance=ExtResource("22_6ek7f")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0)
 
 [node name="Food_MidNorth9" type="Area3D" parent="RouteFood"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -202, 21.0, -154)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -188.90271, 21, -154)
 script = ExtResource("18_y2ir2")
 item_data = ExtResource("19_5u2yt")
 auto_snap_to_ground = true
@@ -4717,10 +6237,10 @@ axis_tilt_deg = 10.0
 shape = SubResource("SphereShape3D_go1em")
 
 [node name="MeshInstance3D" parent="RouteFood/Food_CurveNW10" instance=ExtResource("22_6ek7f")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0)
 
 [node name="Food_Castleton11" type="Area3D" parent="RouteFood"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -382, 18.0, -310)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -382, 18, -310)
 script = ExtResource("18_y2ir2")
 item_data = ExtResource("19_5u2yt")
 auto_snap_to_ground = true
@@ -4733,7 +6253,7 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
 mesh = ExtResource("18_4o3w1")
 
 [node name="Food_Winnats12" type="Area3D" parent="RouteFood"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -490, 18.0, -262)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -497.07434, 18, -270.17697)
 script = ExtResource("18_y2ir2")
 item_data = ExtResource("22_4qxv8")
 auto_snap_to_ground = true
@@ -4743,10 +6263,10 @@ axis_tilt_deg = 10.0
 shape = SubResource("SphereShape3D_go1em")
 
 [node name="MeshInstance3D" parent="RouteFood/Food_Winnats12" instance=ExtResource("22_6ek7f")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0)
 
 [node name="Food_WestRoad13" type="Area3D" parent="RouteFood"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -514, 18.0, -34)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -514, 18, -34)
 script = ExtResource("18_y2ir2")
 item_data = ExtResource("19_5u2yt")
 auto_snap_to_ground = true
@@ -4759,7 +6279,7 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
 mesh = ExtResource("18_4o3w1")
 
 [node name="Food_DoveHoles14" type="Area3D" parent="RouteFood"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -538, 18.0, 98)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -538, 18, 98)
 script = ExtResource("18_y2ir2")
 item_data = ExtResource("22_4qxv8")
 auto_snap_to_ground = true
@@ -4769,7 +6289,7 @@ axis_tilt_deg = 10.0
 shape = SubResource("SphereShape3D_go1em")
 
 [node name="MeshInstance3D" parent="RouteFood/Food_DoveHoles14" instance=ExtResource("22_6ek7f")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0)
 
 [node name="Food_BuxtonNorth15" type="Area3D" parent="RouteFood"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -538, 18.5, 230)
@@ -4785,7 +6305,7 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
 mesh = ExtResource("18_4o3w1")
 
 [node name="Food_Fairfield16" type="Area3D" parent="RouteFood"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -466, 19.0, 326)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -466, 19, 326)
 script = ExtResource("18_y2ir2")
 item_data = ExtResource("22_4qxv8")
 auto_snap_to_ground = true
@@ -4795,7 +6315,7 @@ axis_tilt_deg = 10.0
 shape = SubResource("SphereShape3D_go1em")
 
 [node name="MeshInstance3D" parent="RouteFood/Food_Fairfield16" instance=ExtResource("22_6ek7f")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -0.03, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0)
 
 [node name="RouteIodine" type="Node3D" parent="."]
 
@@ -4815,7 +6335,7 @@ shape = SubResource("SphereShape3D_go1em")
 [node name="Cylinder002" parent="RouteIodine/Iodine_Easy1_Outskirts" instance=ExtResource("25_4o3w1")]
 
 [node name="Iodine_Easy2_Hope" type="Area3D" parent="RouteIodine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 18.0, 70)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 18, 70)
 script = ExtResource("18_y2ir2")
 item_data = ExtResource("23_6ek7f")
 auto_snap_to_ground = true
@@ -4830,7 +6350,7 @@ shape = SubResource("SphereShape3D_go1em")
 [node name="Cylinder002" parent="RouteIodine/Iodine_Easy2_Hope" instance=ExtResource("25_4o3w1")]
 
 [node name="Iodine_Easy3_Castleton" type="Area3D" parent="RouteIodine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -386, 18.0, -314)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -386, 18, -314)
 script = ExtResource("18_y2ir2")
 item_data = ExtResource("23_6ek7f")
 auto_snap_to_ground = true
@@ -4844,21 +6364,6 @@ shape = SubResource("SphereShape3D_go1em")
 
 [node name="Cylinder002" parent="RouteIodine/Iodine_Easy3_Castleton" instance=ExtResource("25_4o3w1")]
 
-[node name="Iodine_Mild1_ValleyShelter" type="Area3D" parent="RouteIodine"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134, 17.5, -208)
-script = ExtResource("18_y2ir2")
-item_data = ExtResource("23_6ek7f")
-auto_snap_to_ground = true
-glow_color = Color(0.46, 0.52, 1, 0.62)
-glow_halo_size = 0.9
-ground_light_energy = 0.55
-ground_light_range = 1.8
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RouteIodine/Iodine_Mild1_ValleyShelter"]
-shape = SubResource("SphereShape3D_go1em")
-
-[node name="Cylinder002" parent="RouteIodine/Iodine_Mild1_ValleyShelter" instance=ExtResource("25_4o3w1")]
-
 [node name="Iodine_Mild2_HighMoors" type="Area3D" parent="RouteIodine"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -178, 18.8, -88)
 script = ExtResource("18_y2ir2")
@@ -4866,7 +6371,6 @@ item_data = ExtResource("23_6ek7f")
 auto_snap_to_ground = true
 glow_color = Color(0.46, 0.52, 1, 0.62)
 glow_halo_size = 0.9
-ground_light_energy = 0.55
 ground_light_range = 1.8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RouteIodine/Iodine_Mild2_HighMoors"]
@@ -4881,7 +6385,6 @@ item_data = ExtResource("23_6ek7f")
 auto_snap_to_ground = true
 glow_color = Color(0.46, 0.52, 1, 0.62)
 glow_halo_size = 0.9
-ground_light_energy = 0.55
 ground_light_range = 1.8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RouteIodine/Iodine_Mild3_DoveHoles"]
@@ -4892,7 +6395,7 @@ shape = SubResource("SphereShape3D_go1em")
 [node name="RouteWater" type="Node3D" parent="."]
 
 [node name="Water_Late1_WestRoad" type="Area3D" parent="RouteWater"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -514, 18.0, -38)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -514, 18, -38)
 script = ExtResource("18_y2ir2")
 item_data = ExtResource("21_mkblt")
 auto_snap_to_ground = true
@@ -4924,7 +6427,7 @@ shape = SubResource("SphereShape3D_go1em")
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, -0.34268188, 0)
 
 [node name="Water_Late3_Fairfield" type="Area3D" parent="RouteWater"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -464, 19.0, 326)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -464, 19, 326)
 script = ExtResource("18_y2ir2")
 item_data = ExtResource("21_mkblt")
 auto_snap_to_ground = true

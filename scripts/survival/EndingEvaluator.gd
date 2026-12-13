@@ -13,6 +13,19 @@ enum EndingType {
 @export var min_food_for_live_birth: float = 25.0
 @export var min_hydration_for_live_birth: float = 25.0
 
+@export_group("Mensagens Durante o Fade (5 Segundos)")
+## Mensagem exibida durante o fade do Final 1 (Chegou bem ao celeiro)
+@export_multiline var msg_fade_ending_1: String = "December 25th.\n\nYou reached the ruined barn outside Buxton. Sheltered from the ash and wind, labor begins."
+## Mensagem exibida durante o fade do Final 2 (Chegou exausta/irradiada ao celeiro)
+@export_multiline var msg_fade_ending_2: String = "You collapse onto the frozen straw inside the Buxton barn. Poisoned by fallout and hunger, labor begins."
+## Mensagem exibida durante o fade do Final 3 (Morreu no caminho ou acabou o tempo)
+@export_multiline var msg_fade_ending_3: String = "Your strength gives out. You sink into the frozen mud and ash, unable to rise again."
+
+@export_group("Mensagens Finais (Após a Imagem)")
+@export_multiline var doc_text_ending_1: String = "With fuel supplies exhausted, hypothermia, respiratory infections, and persistent radiation fall heavily upon the very young and the old.\n\nIn the first few winters, millions simply disappear."
+@export var title_text_ending_2: String = "THREADS (2027)"
+@export var title_text_ending_3: String = "You did not make it."
+
 @export_group("Cenas")
 @export var main_menu_scene_path: String = "res://scenes/MainMenu.tscn"
 
@@ -26,6 +39,7 @@ var _is_paused: bool = false
 
 var _root_control: Control
 var _bg_rect: ColorRect
+var _transition_label: Label
 var _image_rect: TextureRect
 var _doc_label: Label
 var _title_label: Label
@@ -57,6 +71,22 @@ func _build_ui() -> void:
 	_bg_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_bg_rect.color = Color(0.0, 0.0, 0.0, 1.0)
 	_root_control.add_child(_bg_rect)
+
+	# Texto exibido sobre o fundo escurecendo durante os 5 segundos antes da imagem
+	_transition_label = Label.new()
+	_transition_label.set_anchors_preset(Control.PRESET_CENTER)
+	_transition_label.offset_left = -300
+	_transition_label.offset_right = 300
+	_transition_label.offset_top = -90
+	_transition_label.offset_bottom = 90
+	_transition_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_transition_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_transition_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_transition_label.add_theme_font_override("font", FONT_DOC)
+	_transition_label.add_theme_font_size_override("font_size", 17)
+	_transition_label.add_theme_color_override("font_color", Color(0.92, 0.92, 0.90, 1.0))
+	_transition_label.modulate.a = 0.0
+	_root_control.add_child(_transition_label)
 
 	_image_rect = TextureRect.new()
 	_image_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -207,6 +237,7 @@ func trigger_ending(ending: EndingType) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_root_control.visible = true
 	_bg_rect.modulate.a = 0.0
+	_transition_label.modulate.a = 0.0
 	_image_rect.modulate.a = 0.0
 	_title_label.modulate.a = 0.0
 	_doc_label.modulate.a = 0.0
@@ -220,12 +251,22 @@ func trigger_ending(ending: EndingType) -> void:
 		EndingType.HORRIBLE_ENDING:
 			_play_ending_3()
 
+## Executa exatamente 5.0 segundos de fade para preto com a mensagem antes da imagem
+func _append_five_second_intro(tw: Tween, message: String) -> void:
+	_transition_label.text = message
+	# Escurece a tela ao longo de 3.5s
+	tw.tween_property(_bg_rect, "modulate:a", 1.0, 3.5)
+	# Em paralelo, exibe o texto após 0.3s, mantém legível e apaga até completar 5.0s
+	tw.parallel().tween_property(_transition_label, "modulate:a", 1.0, 1.0).set_delay(0.3)
+	tw.parallel().tween_property(_transition_label, "modulate:a", 0.0, 1.0).set_delay(4.0)
+
 func _play_ending_1() -> void:
 	_image_rect.texture = TEX_ENDING_1
-	_doc_label.text = "With fuel supplies exhausted, hypothermia, respiratory infections, and persistent radiation fall heavily upon the very young and the old.\n\nIn the first few winters, millions simply disappear."
+	_doc_label.text = doc_text_ending_1
 
 	var tw := create_tween()
-	tw.tween_property(_bg_rect, "modulate:a", 1.0, 1.2)
+	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_append_five_second_intro(tw, msg_fade_ending_1)
 	tw.tween_property(_image_rect, "modulate:a", 1.0, 1.5)
 	tw.tween_interval(4.5)
 	tw.tween_property(_image_rect, "modulate:a", 0.0, 1.8)
@@ -235,13 +276,14 @@ func _play_ending_1() -> void:
 
 func _play_ending_2() -> void:
 	_image_rect.texture = TEX_ENDING_2
-	_title_label.text = "THREADS (2027)"
+	_title_label.text = title_text_ending_2
 
 	var tw := create_tween()
-	tw.tween_property(_bg_rect, "modulate:a", 1.0, 1.0)
+	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_append_five_second_intro(tw, msg_fade_ending_2)
 	tw.tween_property(_image_rect, "modulate:a", 1.0, 1.5)
 	tw.tween_interval(4.5)
-	# Hard cut to black & silence
+	# Corte seco para o preto e silêncio
 	tw.tween_callback(_silence_ambience)
 	tw.tween_callback(func():
 		_image_rect.modulate.a = 0.0
@@ -251,12 +293,12 @@ func _play_ending_2() -> void:
 	tw.tween_callback(func(): _button_box.visible = true)
 
 func _play_ending_3() -> void:
-	_image_rect.texture = TEX_ENDING_2
-	_title_label.text = "Threads (2027)"
+	_image_rect.texture = TEX_ENDING_3
+	_title_label.text = title_text_ending_3
 
 	var tw := create_tween()
-	tw.tween_interval(1.5)
-	tw.tween_property(_bg_rect, "modulate:a", 1.0, 1.2)
+	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_append_five_second_intro(tw, msg_fade_ending_3)
 	tw.tween_property(_image_rect, "modulate:a", 1.0, 1.4)
 	tw.tween_interval(3.5)
 	tw.tween_callback(func():

@@ -49,6 +49,7 @@ shape = SubResource("1_capsule_shape")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head"]
+current = true
 fov = 70.0
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="."]
@@ -63,7 +64,7 @@ draw_pass_1 = SubResource("QuadMesh_3li8b")
 [node name="SurvivalStats" type="Node3D" parent="."]
 script = ExtResource("2_v6fml")
 warmth = 80.0
-energy_drain_rate = 0.3
+energy_drain_rate = 0.38
 food_drain_rate = 0.45
 hydration_drain_rate = 0.52
 idle_hydration_mult = 0.1
@@ -80,6 +81,7 @@ camera = NodePath("../Head/Camera3D")
 stats = NodePath("../SurvivalStats")
 
 [node name="MonologueUI" parent="." instance=ExtResource("4_mdl7e")]
+show_debug_hud = false
 
 [node name="SomaticPostProcess" type="CanvasLayer" parent="."]
 script = ExtResource("5_post")
