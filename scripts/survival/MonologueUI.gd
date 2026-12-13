@@ -22,6 +22,8 @@ extends CanvasLayer
 @export_group("Áudio Opcional")
 @export var type_sound: AudioStreamPlayer
 
+const DEFAULT_TYPE_SFX := preload("res://DownloadedAssets/assets/audio/click.wav")
+
 @onready var line1: Label = $MarginContainer/VBoxContainer/VBoxContainerLine1
 @onready var line2: Label = $MarginContainer/VBoxContainer/VBoxContainerLine2
 
@@ -64,6 +66,13 @@ func _ready() -> void:
 			inventory = player.get_node_or_null("InventorySystem")
 
 	_setup_debug_hud()
+
+	if not type_sound:
+		type_sound = AudioStreamPlayer.new()
+		type_sound.name = "TypewriterTick"
+		type_sound.stream = DEFAULT_TYPE_SFX
+		type_sound.volume_db = -20.0
+		add_child(type_sound)
 
 	if stats:
 		stats.monologue_requested.connect(show_monologue)
@@ -181,10 +190,17 @@ func _on_stats_updated(energy: float, food: float, hydration: float, warmth: flo
 			flags.append("SEM FÔLEGO (BLOQUEADO)")
 		if stats.is_near_fire:
 			flags.append("FOGUEIRA")
+		if stats.is_sheltered:
+			flags.append("ABRIGO")
+
+		var clock_str: String = ""
+		var tc := get_tree().get_first_node_in_group("time_controller")
+		if tc and tc.has_method("get_formatted_clock"):
+			clock_str = "\n" + tc.get_formatted_clock()
 
 		var speed_pct: int = int(stats.get_speed_multiplier() * 100.0)
 		var stam_pct: int = int(stats.sprint_stamina)
-		_debug_state_label.text = "Estado: %s\nFôlego Sprint: %d%% | Vel: %d%%" % [", ".join(flags), stam_pct, speed_pct]
+		_debug_state_label.text = "Estado: %s\nFôlego Sprint: %d%% | Vel: %d%%%s\n[G] Comer neve cinza" % [", ".join(flags), stam_pct, speed_pct, clock_str]
 		
 func show_monologue(text: String, priority: int = 2) -> void:
 	if text.strip_edges() == "":

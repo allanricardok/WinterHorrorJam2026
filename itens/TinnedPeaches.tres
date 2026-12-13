@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+
+[ext_resource type="PackedScene" uid="uid://cbj7eafnfe4rs" path="res://itens/food_canned_soup_2.tscn" id="1_mesh"]
+[ext_resource type="Script" uid="uid://b3whty48474hm" path="res://scripts/survival/ItemData.gd" id="2_script"]
+
+[resource]
+script = ExtResource("2_script")
+item_name = "Tinned Peaches"
+world_look_text = "A dented tin of peaches. The seal still holds."
+inventory_select_text = "Tinned peaches in syrup. Precious calories."
+consume_text = "Sweet syrup and cold fruit... It's the best thing I've eaten in weeks."
+food_change = 25.0
+hydration_change = 12.0
+energy_change = 14.0
+warmth_change = 0.0
+radiation_change = 0.0
+is_consumable = true
+hand_model_scene = ExtResource("1_mesh")
+hand_scale = Vector3(0.24, 0.24, 0.24)
+hand_offset = Vector3(0.36, -0.22, -0.45)
+hand_rotation_deg = Vector3(0, -25, 0)

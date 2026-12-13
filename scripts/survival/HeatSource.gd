@@ -8,13 +8,28 @@ extends Area3D
 ## Frase narrada na primeira vez que o jogador entra na área de calor
 @export var enter_monologue: String = "Some warmth is still radiating from here."
 
+const SFX_FIRE_CRACKLE := preload("res://DownloadedAssets/Voxel_Winter_Christmas_Pack_DEMO/Audio/WAV/fireplace_crackle_loop.wav")
+
 var _has_narrated: bool = false
+var _fire_audio: AudioStreamPlayer3D = null
 
 func _ready() -> void:
 	monitoring = true
 	monitorable = false
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+	_setup_fire_audio()
+
+func _setup_fire_audio() -> void:
+	_fire_audio = AudioStreamPlayer3D.new()
+	_fire_audio.name = "FireCrackleAudio3D"
+	_fire_audio.stream = SFX_FIRE_CRACKLE
+	_fire_audio.volume_db = -6.0
+	_fire_audio.unit_size = 3.5
+	_fire_audio.max_distance = 14.0
+	_fire_audio.autoplay = true
+	_fire_audio.finished.connect(_fire_audio.play)
+	add_child(_fire_audio)
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.has_method("set_near_heat_source"):

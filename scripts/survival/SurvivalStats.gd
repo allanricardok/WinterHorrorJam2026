@@ -51,8 +51,13 @@ var is_sprint_exhausted: bool = false
 var is_near_fire: bool = false
 var fire_warmth_mult: float = 1.0
 var fire_energy_mult: float = 1.0
+var is_sheltered: bool = false
+var shelter_warmth_drain_mult: float = 1.0
+var shelter_radiation_mult: float = 1.0
 var is_dead: bool = false
 
+var _time_controller: TimeController = null
+var _snow_cooldown: float = 0.0
 var _cooldown_timer: float = 0.0
 var _zero_reminder_timer: float = 0.0
 var _alternate_zero_warning: bool = false
@@ -67,13 +72,38 @@ var _warned_flags: Dictionary = {
 
 func _ready() -> void:
 	_prev_warmth = warmth
+	_resolve_time_controller.call_deferred()
+
+func _resolve_time_controller() -> void:
+	if _time_controller and is_instance_valid(_time_controller):
+		return
+	var node := get_tree().get_first_node_in_group("time_controller")
+	if node is TimeController:
+		_time_controller = node
+		if not _time_controller.time_expired.is_connected(_on_time_expired):
+			_time_controller.time_expired.connect(_on_time_expired)
+
+func _on_time_expired() -> void:
+	if is_dead:
+		return
+	is_dead = true
+	monologue_requested.emit("Three days... I can't go any further...", 1)
+	player_collapsed.emit("TIME_EXPIRED")
 
 func _process(delta: float) -> void:
 	if is_dead:
 		return
 
+	if not _time_controller:
+		_resolve_time_controller()
+
 	if _cooldown_timer > 0.0:
 		_cooldown_timer -= delta
+	if _snow_cooldown > 0.0:
+		_snow_cooldown -= delta
+
+	var night_cold_mult: float = _time_controller.night_cold_multiplier if _time_controller else 1.0
+	var daylight_rad_mult: float = _time_controller.get_radiation_multiplier() if _time_controller else 1.0
 
 	# Define o multiplicador de acordo com o estado: Correndo > Andando > Parado
 	var f_mult: float = idle_food_mult
@@ -95,13 +125,16 @@ func _process(delta: float) -> void:
 	elif is_sprinting:
 		warmth = clampf(warmth + (sprint_warmth_gain_rate * delta), 0.0, 100.0)
 	else:
-		var w_mult: float = 1.0 if is_moving else idle_warmth_mult
+		var w_mult: float = (1.0 if is_moving else idle_warmth_mult) * night_cold_mult
+		if is_sheltered:
+			w_mult *= shelter_warmth_drain_mult
 		warmth = clampf(warmth - (warmth_drain_rate * w_mult * delta), 0.0, 100.0)
 
 	_check_warmth_transitions()
 
-	# 3. Radiação
-	radiation = clampf(radiation + (ambient_radiation_rate * delta), 0.0, 100.0)
+	# 3. Radiação (exposição atmosférica diurna, reduzida à noite ou em abrigo)
+	var rad_mult: float = daylight_rad_mult * (shelter_radiation_mult if is_sheltered else 1.0)
+	radiation = clampf(radiation + (ambient_radiation_rate * rad_mult * delta), 0.0, 100.0)
 
 	# 4. Energia
 	if is_near_fire and not is_moving:
@@ -155,17 +188,55 @@ func _check_warmth_transitions() -> void:
 
 	_prev_warmth = warmth
 
+func eat_contaminated_snow() -> bool:
+	if is_dead or _snow_cooldown > 0.0:
+		return false
+	_snow_cooldown = 3.5
+	hydration = clampf(hydration + 18.0, 0.0, 100.0)
+	warmth = clampf(warmth - 8.0, 0.0, 100.0)
+	radiation = clampf(radiation + 14.0, 0.0, 100.0)
+	_check_warmth_transitions()
+	_reset_recovered_flags()
+	monologue_requested.emit("I scooped up grey snow... It tastes like ash and metal.", 2)
+	stats_updated.emit(energy, food, hydration, warmth, radiation)
+	_check_collapse()
+	return true
+
+func drink_contaminated_water(hyd_gain: float, warmth_loss: float, rad_spike: float, text: String) -> void:
+	if is_dead:
+		return
+	hydration = clampf(hydration + hyd_gain, 0.0, 100.0)
+	warmth = clampf(warmth - warmth_loss, 0.0, 100.0)
+	radiation = clampf(radiation + rad_spike, 0.0, 100.0)
+	_check_warmth_transitions()
+	_reset_recovered_flags()
+	monologue_requested.emit(text, 2)
+	stats_updated.emit(energy, food, hydration, warmth, radiation)
+	_check_collapse()
+
 func get_speed_multiplier() -> float:
 	var mult: float = 1.0
+	if hydration < 35.0:
+		mult *= 0.85
 	if energy < 25.0:
 		mult *= 0.72
 	if warmth < 20.0:
-		mult *= 0.80
+		mult *= 0.75
 	if radiation > 75.0:
 		mult *= 0.75
 	return mult
 
 func _check_collapse() -> bool:
+	if food <= 0.0:
+		is_dead = true
+		monologue_requested.emit("My stomach gave out... I have nothing left in me...", 1)
+		player_collapsed.emit("STARVATION")
+		return true
+	if hydration <= 0.0:
+		is_dead = true
+		monologue_requested.emit("My throat is sealed shut... I can't stand...", 1)
+		player_collapsed.emit("DEHYDRATION")
+		return true
 	if energy <= 0.0:
 		is_dead = true
 		monologue_requested.emit("My legs won't move... I can't stay awake...", 1)

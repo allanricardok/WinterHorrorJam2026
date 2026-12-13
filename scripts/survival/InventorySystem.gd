@@ -3,6 +3,8 @@ extends Node
 
 signal monologue_requested(text: String, priority: int)
 signal inventory_changed(items: Array[ItemData], selected_index: int)
+signal item_picked_up(item: ItemData)
+signal item_consumed(item: ItemData)
 
 @export_group("Configuração do Inventário")
 @export var max_slots: int = 5
@@ -19,6 +21,7 @@ var _raycast: RayCast3D
 var _hand_holder: Node3D
 var _current_hand_visual: Node3D
 var _hovered_pickup: WorldPickup = null
+var _hovered_water: ContaminatedWaterSource = null
 var _last_looked_id: int = -1
 var _look_cooldown: float = 0.0
 
@@ -67,11 +70,16 @@ func _update_hovered_object() -> void:
 		return
 	var collider := _raycast.get_collider()
 	var pickup: WorldPickup = null
+	var water: ContaminatedWaterSource = null
 
 	if collider is WorldPickup:
 		pickup = collider
 	elif collider and collider.get_parent() is WorldPickup:
 		pickup = collider.get_parent()
+	elif collider is ContaminatedWaterSource:
+		water = collider
+	elif collider and collider.get_parent() is ContaminatedWaterSource:
+		water = collider.get_parent()
 
 	if pickup != _hovered_pickup:
 		_hovered_pickup = pickup
@@ -81,6 +89,15 @@ func _update_hovered_object() -> void:
 				_last_looked_id = obj_id
 				_look_cooldown = 3.0
 				monologue_requested.emit(_hovered_pickup.get_look_text(), 2)
+
+	if water != _hovered_water:
+		_hovered_water = water
+		if _hovered_water:
+			var w_id: int = _hovered_water.get_instance_id()
+			if w_id != _last_looked_id or _look_cooldown <= 0.0:
+				_last_looked_id = w_id
+				_look_cooldown = 3.0
+				monologue_requested.emit(_hovered_water.get_look_text(), 2)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if stats and stats.is_dead:
@@ -94,18 +111,23 @@ func _unhandled_input(event: InputEvent) -> void:
 			_cycle_selection(-1)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			_cycle_selection(1)
-		# Botão Esquerdo: EXCLUSIVO para pegar objetos no mundo (evita misclick de consumo)
+		# Botão Esquerdo: EXCLUSIVO para pegar objetos no mundo (ou beber água contaminada)
 		elif event.button_index == MOUSE_BUTTON_LEFT:
 			if _hovered_pickup:
 				_try_pickup(_hovered_pickup)
+			elif _hovered_water and stats:
+				_hovered_water.drink(stats)
 		# Botão Direito: EXCLUSIVO para usar/consumir o item selecionado na mão
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
 			_try_use_selected()
 
-	# Tecla E também coleta o item mirado
+	# Tecla E também coleta o item mirado ou bebe água contaminada
 	elif event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_E and _hovered_pickup:
-			_try_pickup(_hovered_pickup)
+		if event.keycode == KEY_E:
+			if _hovered_pickup:
+				_try_pickup(_hovered_pickup)
+			elif _hovered_water and stats:
+				_hovered_water.drink(stats)
 
 func _cycle_selection(direction: int) -> void:
 	if items.is_empty():
@@ -137,6 +159,7 @@ func _try_pickup(pickup: WorldPickup) -> void:
 
 	var slot_tag: String = "[%d/%d] " % [selected_index + 1, items.size()]
 	monologue_requested.emit("Picked up: " + data.item_name + " " + slot_tag, 2)
+	item_picked_up.emit(data)
 	inventory_changed.emit(items, selected_index)
 
 func _try_use_selected() -> void:
@@ -152,6 +175,7 @@ func _try_use_selected() -> void:
 		stats.apply_item(item)
 
 	monologue_requested.emit(item.consume_text, 2)
+	item_consumed.emit(item)
 	items.remove_at(selected_index)
 
 	if items.is_empty():

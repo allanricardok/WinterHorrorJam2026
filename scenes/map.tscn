@@ -1,4 +1,4 @@
-[gd_scene load_steps=175 format=4 uid="uid://twy6pnt6ct6l"]
+[gd_scene load_steps=181 format=4 uid="uid://twy6pnt6ct6l"]
 
 [ext_resource type="Script" uid="uid://j1gptcxv6ava" path="res://scripts/HeightMapTerrain.gd" id="1_gldc4"]
 [ext_resource type="Texture2D" uid="uid://bmxaxuofmqvbk" path="res://assets/Gemini_Generated_Image_6abycm6abycm6aby.jpeg" id="2_0cso3"]
@@ -24,11 +24,16 @@
 [ext_resource type="Resource" uid="uid://byiuwmqt3o21c" path="res://itens/MurkyWater.tres" id="21_mkblt"]
 [ext_resource type="Texture2D" uid="uid://chp71vopsus6w" path="res://DownloadedAssets/PSX_Horror_Props_FREE_DEMO/Textures/metal_sheet_rusty_128.png" id="22_4o3w1"]
 [ext_resource type="Texture2D" uid="uid://c60eow8tynl6q" path="res://DownloadedAssets/PSX_Horror_Props_FREE_DEMO/Textures/metal_dark_industrial_128.png" id="23_4qxv8"]
-[ext_resource type="Resource" uid="uid://dcd7uj1efyjd4" path="res://itens/Penis.tres" id="23_6ek7f"]
+[ext_resource type="Resource" path="res://itens/TinnedPeaches.tres" id="23_6ek7f"]
 [ext_resource type="ArrayMesh" uid="uid://bgshb0apwpu1m" path="res://DownloadedAssets/Voxel_Winter_Christmas_Pack_DEMO/Models/OBJ/candy_cane.obj" id="24_4qxv8"]
 [ext_resource type="PackedScene" uid="uid://cron2ij77tw7s" path="res://scenes/HeatSource.tscn" id="25_5u2yt"]
 [ext_resource type="ArrayMesh" uid="uid://dc5jvdlddb0df" path="res://DownloadedAssets/assets/retro_nature_pack/models/OBJ/trees/tree01_winter.obj" id="27_fq663"]
 [ext_resource type="Texture2D" uid="uid://cerro1k46owy5" path="res://DownloadedAssets/assets/retro_nature_pack/textures/trees/tree01_winter.png" id="28_mniao"]
+[ext_resource type="AudioStream" uid="uid://b4y7edyvc7xah" path="res://DownloadedAssets/assets/audio/ambience.wav" id="29_amb01"]
+[ext_resource type="Script" path="res://scripts/survival/TimeController.gd" id="30_time01"]
+[ext_resource type="Script" path="res://scripts/survival/EndingEvaluator.gd" id="31_end01"]
+[ext_resource type="Script" path="res://scripts/survival/ColdOpenIntro.gd" id="32_cold01"]
+[ext_resource type="Script" path="res://scripts/survival/BuxtonBarnGoal.gd" id="33_barn01"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_2lpho"]
 
@@ -2100,6 +2105,9 @@ albedo_texture = ExtResource("28_mniao")
 transparency = 1
 albedo_texture = ExtResource("28_mniao")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_buxton_barn"]
+size = Vector3(12, 6, 12)
+
 [node name="Map" type="Node3D"]
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
@@ -4055,8 +4063,88 @@ mesh = ExtResource("24_4qxv8")
 [node name="HeatSource" parent="HeatSources" instance=ExtResource("25_5u2yt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 434.31857, 18.463682, -498.59338)
 
+[node name="HeatSource_SheffieldExit" parent="HeatSources" instance=ExtResource("25_5u2yt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 395, 17.65, -420)
+
+[node name="HeatSource_SheffieldOutskirts" parent="HeatSources" instance=ExtResource("25_5u2yt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 336, 16.44, -348)
+
+[node name="HeatSource_RoadEast1" parent="HeatSources" instance=ExtResource("25_5u2yt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 228, 18.23, -324)
+
+[node name="HeatSource_Village1North" parent="HeatSources" instance=ExtResource("25_5u2yt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 18.48, -276)
+
+[node name="HeatSource_RoadBend1" parent="HeatSources" instance=ExtResource("25_5u2yt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 144, 18.23, -156)
+
+[node name="HeatSource_RoadBend2" parent="HeatSources" instance=ExtResource("25_5u2yt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168, 18.48, -24)
+
+[node name="HeatSource_Village2South" parent="HeatSources" instance=ExtResource("25_5u2yt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84, 18.23, 72)
+
+[node name="HeatSource_RoadMidSouth" parent="HeatSources" instance=ExtResource("25_5u2yt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 18.23, 60)
+
+[node name="HeatSource_YellowStrip" parent="HeatSources" instance=ExtResource("25_5u2yt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -156, 18.23, -24)
+
+[node name="HeatSource_RoadMidNorth" parent="HeatSources" instance=ExtResource("25_5u2yt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -204, 21.54, -156)
+
+[node name="HeatSource_RoadCurveNW" parent="HeatSources" instance=ExtResource("25_5u2yt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -312, 18.99, -264)
+
+[node name="HeatSource_TownNW_East" parent="HeatSources" instance=ExtResource("25_5u2yt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -384, 18.23, -312)
+
+[node name="HeatSource_TownNW_West" parent="HeatSources" instance=ExtResource("25_5u2yt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -492, 18.23, -264)
+
+[node name="HeatSource_WestRoad1" parent="HeatSources" instance=ExtResource("25_5u2yt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -516, 17.46, -144)
+
+[node name="HeatSource_WestRoadVillage" parent="HeatSources" instance=ExtResource("25_5u2yt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -516, 18.48, -36)
+
+[node name="HeatSource_WestRoad2" parent="HeatSources" instance=ExtResource("25_5u2yt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -540, 18.23, 96)
+
+[node name="HeatSource_BuxtonNorth" parent="HeatSources" instance=ExtResource("25_5u2yt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -540, 18.74, 228)
+
+[node name="HeatSource_BuxtonSouth" parent="HeatSources" instance=ExtResource("25_5u2yt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -468, 19.5, 324)
+
+[node name="HeatSource_BuxtonApproach" parent="HeatSources" instance=ExtResource("25_5u2yt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -372, 19.5, 408)
+
 [node name="Tree01Winter" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 409.9801, 17.521122, -501.76346)
 mesh = ExtResource("27_fq663")
 surface_material_override/0 = SubResource("StandardMaterial3D_081xv")
 surface_material_override/1 = SubResource("StandardMaterial3D_12q1p")
+
+[node name="AmbiencePlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("29_amb01")
+volume_db = -12.0
+autoplay = true
+
+[node name="TimeController" type="Node" parent="."]
+script = ExtResource("30_time01")
+
+[node name="EndingEvaluator" type="CanvasLayer" parent="."]
+script = ExtResource("31_end01")
+
+[node name="ColdOpenIntro" type="CanvasLayer" parent="."]
+script = ExtResource("32_cold01")
+
+[node name="BuxtonBarnGoal" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -306, 20.86, 444)
+script = ExtResource("33_barn01")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BuxtonBarnGoal"]
+shape = SubResource("BoxShape3D_buxton_barn")
+
+[connection signal="finished" from="AmbiencePlayer" to="AmbiencePlayer" method="play"]

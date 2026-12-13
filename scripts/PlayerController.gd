@@ -29,8 +29,10 @@ extends CharacterBody3D
 @onready var stats: SurvivalStats = $SurvivalStats
 
 var _bob_timer: float = 0.0
+var _somatic_time: float = 0.0
 var _camera_pitch: float = 0.0
 var _is_collapsed: bool = false
+var is_control_locked: bool = false
 
 # Estado do fôlego (0.0 a 100.0)
 var sprint_stamina: float = 100.0
@@ -38,6 +40,7 @@ var is_sprint_exhausted: bool = false
 var _recovery_delay_timer: float = 0.0
 
 func _ready() -> void:
+	add_to_group("player")
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	floor_max_angle = deg_to_rad(50.0)
 	floor_snap_length = 0.4
@@ -46,6 +49,9 @@ func _ready() -> void:
 		stats.player_collapsed.connect(_on_player_collapsed)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_control_locked:
+		return
+
 	if event.is_action_pressed("ui_cancel"):
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -54,6 +60,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if _is_collapsed:
 		return
+
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_G and is_on_floor() and stats:
+			stats.eat_contaminated_snow()
 
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.relative.x * mouse_sensitivity)
@@ -65,7 +75,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 
-	if _is_collapsed:
+	if _is_collapsed or is_control_locked:
 		velocity.x = lerpf(velocity.x, 0.0, 5.0 * delta)
 		velocity.z = lerpf(velocity.z, 0.0, 5.0 * delta)
 		move_and_slide()
@@ -111,6 +121,7 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	_update_head_bob(delta)
+	_update_somatic_camera(delta)
 
 func _update_sprint_stamina(delta: float, is_sprinting: bool) -> void:
 	var drain_per_sec: float = 100.0 / maxf(0.1, max_sprint_duration)
@@ -154,11 +165,50 @@ func _update_head_bob(delta: float) -> void:
 		_bob_timer = 0.0
 		camera.position = camera.position.lerp(Vector3.ZERO, 8.0 * delta)
 
+func _update_somatic_camera(delta: float) -> void:
+	if not stats or not camera:
+		return
+	_somatic_time += delta
+
+	var target_roll: float = 0.0
+	var jitter := Vector3.ZERO
+
+	# Hypothermia: irregular shivering / tremor below 40 warmth
+	if stats.warmth < 40.0:
+		var cold_f: float = clampf((40.0 - stats.warmth) / 40.0, 0.0, 1.0)
+		var burst: float = maxf(0.0, sin(_somatic_time * 3.1) * sin(_somatic_time * 7.7))
+		var amp: float = cold_f * (0.004 + 0.008 * burst)
+		jitter = Vector3(
+			sin(_somatic_time * 43.0) * amp,
+			cos(_somatic_time * 51.0) * amp * 0.7,
+			0.0
+		)
+		target_roll += sin(_somatic_time * 37.0) * cold_f * 0.012
+
+	# Radiation sickness: slow disorienting nausea sway above 35 radiation
+	if stats.radiation > 35.0:
+		var rad_f: float = clampf((stats.radiation - 35.0) / 65.0, 0.0, 1.0)
+		target_roll += sin(_somatic_time * 1.15) * rad_f * 0.065
+		head.rotation.x = clampf(
+			_camera_pitch + cos(_somatic_time * 0.85) * rad_f * 0.035,
+			deg_to_rad(-max_look_angle),
+			deg_to_rad(max_look_angle)
+		)
+
+	camera.position += jitter
+	camera.rotation.z = lerpf(camera.rotation.z, target_roll, 6.0 * delta)
+
 func set_near_heat_source(active: bool, warmth_mult: float, energy_mult: float) -> void:
 	if stats:
 		stats.is_near_fire = active
 		stats.fire_warmth_mult = warmth_mult
 		stats.fire_energy_mult = energy_mult
+
+func set_in_shelter(active: bool, warmth_drain_mult: float, rad_mult: float) -> void:
+	if stats:
+		stats.is_sheltered = active
+		stats.shelter_warmth_drain_mult = warmth_drain_mult
+		stats.shelter_radiation_mult = rad_mult
 
 func trigger_monologue(text: String, priority: int = 2) -> void:
 	if stats:

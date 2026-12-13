@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" uid="uid://b3whty48474hm" path="res://scripts/survival/ItemData.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+item_name = "Sealed Bottled Water"
+world_look_text = "An unopened plastic water bottle, half-frozen."
+inventory_select_text = "Clean bottled water. Safe from the fallout."
+consume_text = "Ice-cold, clean water. My throat finally stops burning."
+food_change = 0.0
+hydration_change = 40.0
+energy_change = 8.0
+warmth_change = -2.0
+radiation_change = 0.0
+is_consumable = true
