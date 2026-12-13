@@ -2164,11 +2164,6 @@ transform = Transform3D(-0.8674271, 0, 0.49756438, 0, 1, 0, -0.49756438, 0, -0.8
 shape = SubResource("BoxShape3D_2cfcp")
 debug_color = Color(0, 1.777, 2.074, 1)
 
-[node name="CollisionShape3D17" type="CollisionShape3D" parent="InvisibleWalls/StaticBody3D"]
-transform = Transform3D(-0.90340257, 0, -0.42879334, 0, 1, 0, 0.42879334, 0, -0.90340257, -901.06354, 29.69318, 556.59467)
-shape = SubResource("BoxShape3D_2cfcp")
-debug_color = Color(0, 1.777, 2.074, 1)
-
 [node name="CollisionShape3D18" type="CollisionShape3D" parent="InvisibleWalls/StaticBody3D"]
 transform = Transform3D(0.0015880764, 0, 0.99999875, 0, 1, 0, -0.99999875, 0, 0.0015880764, -922.12103, 29.69318, 331.35577)
 shape = SubResource("BoxShape3D_2cfcp")

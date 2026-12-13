@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://scripts/survival/GroundSnap.gd" id="0_snap"]
 [ext_resource type="Script" path="res://scripts/survival/BuxtonBarnGoal.gd" id="1_goal"]
@@ -54,6 +54,15 @@ size = Vector3(5.2, 0.22, 10.6)
 
 [sub_resource type="BoxShape3D" id="Shape_Goal"]
 size = Vector3(7.0, 4.0, 8.5)
+
+[sub_resource type="BoxShape3D" id="Shape_SideWall"]
+size = Vector3(0.5, 4.2, 10.0)
+
+[sub_resource type="BoxShape3D" id="Shape_BackWall"]
+size = Vector3(8.5, 4.2, 0.5)
+
+[sub_resource type="BoxShape3D" id="Shape_FrontPillar"]
+size = Vector3(2.6, 4.2, 0.5)
 
 [sub_resource type="StandardMaterial3D" id="Mat_Smoke"]
 transparency = 1
@@ -150,5 +159,27 @@ script = ExtResource("1_goal")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BuxtonBarnGoal"]
 shape = SubResource("Shape_Goal")
+
+[node name="WallColliders" type="StaticBody3D" parent="."]
+
+[node name="LeftWallCol" type="CollisionShape3D" parent="WallColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 2.1, 0)
+shape = SubResource("Shape_SideWall")
+
+[node name="RightWallCol" type="CollisionShape3D" parent="WallColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0, 2.1, 0)
+shape = SubResource("Shape_SideWall")
+
+[node name="BackWallCol" type="CollisionShape3D" parent="WallColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 4.8)
+shape = SubResource("Shape_BackWall")
+
+[node name="FrontLeftCol" type="CollisionShape3D" parent="WallColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 2.1, -4.8)
+shape = SubResource("Shape_FrontPillar")
+
+[node name="FrontRightCol" type="CollisionShape3D" parent="WallColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 2.1, -4.8)
+shape = SubResource("Shape_FrontPillar")
 
 [connection signal="finished" from="BarnFireAudio" to="BarnFireAudio" method="play"]

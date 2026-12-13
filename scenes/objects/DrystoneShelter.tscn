@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/survival/GroundSnap.gd" id="0_snap"]
 [ext_resource type="Script" path="res://scripts/survival/ShelterZone.gd" id="1_shelter"]
@@ -22,6 +22,12 @@ size = Vector3(0.65, 2.1, 4.2)
 [sub_resource type="BoxShape3D" id="Shape_ShelterZone"]
 size = Vector3(6.0, 3.0, 4.2)
 
+[sub_resource type="BoxShape3D" id="Shape_WallLong"]
+size = Vector3(6.5, 2.1, 0.65)
+
+[sub_resource type="BoxShape3D" id="Shape_WallShort"]
+size = Vector3(0.65, 2.1, 4.2)
+
 [node name="DrystoneShelter" type="Node3D"]
 script = ExtResource("0_snap")
 y_offset = -0.05
@@ -40,3 +46,13 @@ script = ExtResource("1_shelter")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ShelterZone"]
 shape = SubResource("Shape_ShelterZone")
+
+[node name="WallColliders" type="StaticBody3D" parent="."]
+
+[node name="BackWallCol" type="CollisionShape3D" parent="WallColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, -2.0)
+shape = SubResource("Shape_WallLong")
+
+[node name="SideWallCol" type="CollisionShape3D" parent="WallColliders"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, 1.0, 0.0)
+shape = SubResource("Shape_WallShort")
