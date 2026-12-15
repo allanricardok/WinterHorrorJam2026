@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://bl52d5y5r1m0e"]
 
 [ext_resource type="Script" uid="uid://b237tibru7ol0" path="res://scripts/survival/MonologueUI.gd" id="1_nw5tc"]
-[ext_resource type="FontFile" uid="uid://x1bp2mnfah40" path="res://assets/Mom«t___.ttf" id="2_nw5tc"]
+[ext_resource type="FontFile" uid="uid://blk3ca1o25a82" path="res://assets/SpecialElite-Regular.ttf" id="2_nw5tc"]
 
 [node name="MonologueUI" type="CanvasLayer"]
 script = ExtResource("1_nw5tc")
@@ -25,21 +25,23 @@ alignment = 2
 [node name="VBoxContainerLine1" type="Label" parent="MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0.36210802, 0.36210802, 0.36210802, 0.64705884)
+theme_override_colors/font_color = Color(0.91, 0.85813004, 0.7371, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.11, 0.11, 0.11, 0.64705884)
 theme_override_constants/outline_size = 10
 theme_override_fonts/font = ExtResource("2_nw5tc")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 36
 vertical_alignment = 1
 autowrap_mode = 1
 
 [node name="VBoxContainerLine2" type="Label" parent="MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0.36210802, 0.36210802, 0.36210802, 0.64705884)
+theme_override_colors/font_color = Color(0.91, 0.85813004, 0.7371, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.11, 0.11, 0.11, 0.64705884)
 theme_override_constants/outline_size = 10
 theme_override_fonts/font = ExtResource("2_nw5tc")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 36
 vertical_alignment = 1
 autowrap_mode = 1

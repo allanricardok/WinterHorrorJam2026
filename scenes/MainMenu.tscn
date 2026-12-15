@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3 uid="uid://bc1h2uuwjdnl3"]
 
-[ext_resource type="Script" path="res://scripts/ui/MainMenu.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/concept_art/road_to_buxton.jpeg" id="2_bg"]
-[ext_resource type="FontFile" uid="uid://x1bp2mnfah40" path="res://assets/Mom«t___.ttf" id="3_font"]
+[ext_resource type="Script" uid="uid://cos5v4rxyecb1" path="res://scripts/ui/MainMenu.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dcg8eduyj2ye7" path="res://assets/concept_art/road_to_buxton.jpeg" id="2_bg"]
+[ext_resource type="FontFile" uid="uid://x1bp2mnfah40" path="res://assets/Mom.ttf" id="3_font"]
 [ext_resource type="AudioStream" uid="uid://b4y7edyvc7xah" path="res://DownloadedAssets/assets/audio/ambience.wav" id="4_amb"]
+[ext_resource type="FontFile" uid="uid://blk3ca1o25a82" path="res://assets/SpecialElite-Regular.ttf" id="4_l72w3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
 bg_color = Color(0.08, 0.09, 0.1, 0.78)
@@ -62,13 +63,13 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
 theme_override_constants/outline_size = 8
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 38
-text = "THREADS (2027)"
+text = "THREADS (2O27)"
 horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="CenterContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.75, 0.72, 0.62, 1)
-theme_override_fonts/font = ExtResource("3_font")
+theme_override_fonts/font = ExtResource("4_l72w3")
 theme_override_font_sizes/font_size = 13
 text = "SHEFFIELD TO BUXTON  —  DECEMBER 2027"
 horizontal_alignment = 1

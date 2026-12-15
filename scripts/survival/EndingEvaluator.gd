@@ -14,11 +14,8 @@ enum EndingType {
 @export var min_hydration_for_live_birth: float = 25.0
 
 @export_group("Mensagens Durante o Fade (5 Segundos)")
-## Mensagem exibida durante o fade do Final 1 (Chegou bem ao celeiro)
 @export_multiline var msg_fade_ending_1: String = "December 25th.\n\nYou reached the ruined barn outside Buxton. Sheltered from the ash and wind, labor begins."
-## Mensagem exibida durante o fade do Final 2 (Chegou exausta/irradiada ao celeiro)
 @export_multiline var msg_fade_ending_2: String = "You collapse onto the frozen straw inside the Buxton barn. Poisoned by fallout and hunger, labor begins."
-## Mensagem exibida durante o fade do Final 3 (Morreu no caminho ou acabou o tempo)
 @export_multiline var msg_fade_ending_3: String = "Your strength gives out. You sink into the frozen mud and ash, unable to rise again."
 
 @export_group("Mensagens Finais (Após a Imagem)")
@@ -32,7 +29,7 @@ enum EndingType {
 const TEX_ENDING_1 := preload("res://assets/concept_art/less_of_3_evils_ending.jpeg")
 const TEX_ENDING_2 := preload("res://assets/concept_art/bad_ending.jpeg")
 const TEX_ENDING_3 := preload("res://assets/concept_art/death.jpeg")
-const FONT_DOC := preload("res://assets/Mom«t___.ttf")
+const FONT_DOC := preload("res://assets/Mom.ttf")
 
 var active_ending: EndingType = EndingType.NONE
 var _is_paused: bool = false
@@ -57,22 +54,23 @@ func _ready() -> void:
 func _connect_player_signals() -> void:
 	var player := get_tree().get_first_node_in_group("player")
 	if player:
-		var stats: SurvivalStats = player.get_node_or_null("SurvivalStats")
-		if stats and not stats.player_collapsed.is_connected(_on_player_collapsed):
+		var stats := player.get_node_or_null("SurvivalStats")
+		if stats and stats.has_signal("player_collapsed") and not stats.player_collapsed.is_connected(_on_player_collapsed):
 			stats.player_collapsed.connect(_on_player_collapsed)
 
 func _build_ui() -> void:
 	_root_control = Control.new()
 	_root_control.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_root_control.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root_control.visible = false
 	add_child(_root_control)
 
 	_bg_rect = ColorRect.new()
 	_bg_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_bg_rect.color = Color(0.0, 0.0, 0.0, 1.0)
+	_bg_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root_control.add_child(_bg_rect)
 
-	# Texto exibido sobre o fundo escurecendo durante os 5 segundos antes da imagem
 	_transition_label = Label.new()
 	_transition_label.set_anchors_preset(Control.PRESET_CENTER)
 	_transition_label.offset_left = -300
@@ -85,6 +83,7 @@ func _build_ui() -> void:
 	_transition_label.add_theme_font_override("font", FONT_DOC)
 	_transition_label.add_theme_font_size_override("font_size", 17)
 	_transition_label.add_theme_color_override("font_color", Color(0.92, 0.92, 0.90, 1.0))
+	_transition_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_transition_label.modulate.a = 0.0
 	_root_control.add_child(_transition_label)
 
@@ -92,6 +91,7 @@ func _build_ui() -> void:
 	_image_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_image_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_image_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_image_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_image_rect.modulate.a = 0.0
 	_root_control.add_child(_image_rect)
 
@@ -106,6 +106,7 @@ func _build_ui() -> void:
 	_title_label.add_theme_font_override("font", FONT_DOC)
 	_title_label.add_theme_font_size_override("font_size", 29)
 	_title_label.add_theme_color_override("font_color", Color(0.95, 0.95, 0.92, 1.0))
+	_title_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_title_label.modulate.a = 0.0
 	_root_control.add_child(_title_label)
 
@@ -121,6 +122,7 @@ func _build_ui() -> void:
 	_doc_label.add_theme_font_override("font", FONT_DOC)
 	_doc_label.add_theme_font_size_override("font_size", 15)
 	_doc_label.add_theme_color_override("font_color", Color(0.92, 0.92, 0.90, 1.0))
+	_doc_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_doc_label.modulate.a = 0.0
 	_root_control.add_child(_doc_label)
 
@@ -187,7 +189,11 @@ func _make_button(label_text: String) -> Button:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if active_ending != EndingType.NONE:
+		# No WebGL, garante que qualquer clique/tecla libere o cursor caso o navegador bloqueie o unlock automático
+		if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		return
+
 	if event.is_action_pressed("ui_cancel"):
 		_toggle_pause()
 		get_viewport().set_input_as_handled()
@@ -203,8 +209,10 @@ func _on_player_collapsed(_reason: String) -> void:
 		return
 	trigger_ending(EndingType.HORRIBLE_ENDING)
 
-func evaluate_barn_arrival(stats: SurvivalStats) -> void:
-	if active_ending != EndingType.NONE or not stats or stats.is_dead:
+func evaluate_barn_arrival(stats) -> void:
+	if active_ending != EndingType.NONE or not stats:
+		return
+	if "is_dead" in stats and stats.is_dead:
 		return
 
 	var healthy_enough: bool = (
@@ -226,13 +234,17 @@ func trigger_ending(ending: EndingType) -> void:
 	_pause_panel.visible = false
 	get_tree().paused = false
 
+	# Atribuição segura: evita erro fatal caso o nome da variável tenha mudado em outros scripts
 	var tc := get_tree().get_first_node_in_group("time_controller")
-	if tc:
+	if tc and "is_paused" in tc:
 		tc.is_paused = true
 
 	var player := get_tree().get_first_node_in_group("player")
 	if player:
-		player.is_control_locked = true
+		if "is_control_locked" in player:
+			player.is_control_locked = true
+		elif "_is_collapsed" in player:
+			player._is_collapsed = true
 
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_root_control.visible = true
@@ -251,12 +263,9 @@ func trigger_ending(ending: EndingType) -> void:
 		EndingType.HORRIBLE_ENDING:
 			_play_ending_3()
 
-## Executa exatamente 5.0 segundos de fade para preto com a mensagem antes da imagem
 func _append_five_second_intro(tw: Tween, message: String) -> void:
 	_transition_label.text = message
-	# Escurece a tela ao longo de 3.5s
 	tw.tween_property(_bg_rect, "modulate:a", 1.0, 3.5)
-	# Em paralelo, exibe o texto após 0.3s, mantém legível e apaga até completar 5.0s
 	tw.parallel().tween_property(_transition_label, "modulate:a", 1.0, 1.0).set_delay(0.3)
 	tw.parallel().tween_property(_transition_label, "modulate:a", 0.0, 1.0).set_delay(4.0)
 
@@ -283,7 +292,6 @@ func _play_ending_2() -> void:
 	_append_five_second_intro(tw, msg_fade_ending_2)
 	tw.tween_property(_image_rect, "modulate:a", 1.0, 1.5)
 	tw.tween_interval(4.5)
-	# Corte seco para o preto e silêncio
 	tw.tween_callback(_silence_ambience)
 	tw.tween_callback(func():
 		_image_rect.modulate.a = 0.0

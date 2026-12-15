@@ -2,7 +2,7 @@ class_name ColdOpenIntro
 extends CanvasLayer
 
 const TEX_HOUSE := preload("res://assets/concept_art/ruths_house_start.jpeg")
-const FONT_DOC := preload("res://assets/Mom«t___.ttf")
+const FONT_DOC := preload("res://assets/Mom.ttf")
 
 @export var enabled: bool = true
 
